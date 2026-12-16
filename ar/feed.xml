@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Renat Sound — ورش عمل أجونوس فوندر بلانيتز بالعربية</title>
+    <link>https://renatsound.github.io/ar/</link>
+    <atom:link href="https://renatsound.github.io/ar/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>ar</language>
+    <description>Aajonus Vonderplanitz · ذكريات الشباب (1998) · الطفولة والمدرسة (2013). استمع إلى الدقائق الخمس الأولى من كل ورشة وابحث عن أي جملة في النص المرفق بالتوقيت.</description>
+    <item>
+      <title>Aajonus Vonderplanitz — ورشة رقم 54 · الطفولة والمدرسة (2013) | Renat Sound</title>
+      <link>https://renatsound.github.io/ar/aajonus-vonderplanitz/workshop-54/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/ar/aajonus-vonderplanitz/workshop-54/</guid>
+      <description>يتحدث فوندر بلانيتز عن أخيه الأكبر وسنواته الأولى في المدرسة. ويروي كيف كان يحفظ العبارات التي يسمعها ثم يكررها في الصف. ٥ دقائق من الأصل صوت بالذكاء الاصطناعي تسجيل أرشيفي. قد يحتوي النص والترجمة على أخطاء. ذكريات المحاضر الشخصية لا تغني عن المشورة الطبية. لم تجد منظمة الصحة العالمية علاقة سببية بين اللقاحات والتوحد.</description>
+      <enclosure url="https://renatsound.github.io/audio/54-ar.mp3" length="2822012" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Aajonus Vonderplanitz — ورشة رقم 1 · ذكريات الشباب (1998) | Renat Sound</title>
+      <link>https://renatsound.github.io/ar/aajonus-vonderplanitz/workshop-1/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/ar/aajonus-vonderplanitz/workshop-1/</guid>
+      <description>يستعيد فوندر بلانيتز ذكريات الدراسة وزياراته الأولى للمستشفى، ويقارن تجربته بقصة بطلة فيلم Safe. ٥ دقائق من الأصل صوت بالذكاء الاصطناعي تسجيل أرشيفي. قد يحتوي النص والترجمة على أخطاء. ذكريات المحاضر الشخصية لا تغني عن المشورة الطبية. لا يوجد دليل على أن النظام الغذائي يشفي من السرطان.</description>
+      <enclosure url="https://renatsound.github.io/audio/01-ar.mp3" length="2243204" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

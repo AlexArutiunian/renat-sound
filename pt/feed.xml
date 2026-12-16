@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Renat Sound — Seminários de Aajonus Vonderplanitz em português</title>
+    <link>https://renatsound.github.io/pt/</link>
+    <atom:link href="https://renatsound.github.io/pt/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>pt</language>
+    <description>Aajonus Vonderplanitz · Memórias da juventude (1998) · Infância e escola (2013). Ouça os primeiros cinco minutos de cada seminário e procure frases na transcrição com marcações de tempo.</description>
+    <item>
+      <title>Aajonus Vonderplanitz — Seminário n.º 54 · Infância e escola (2013) | Renat Sound</title>
+      <link>https://renatsound.github.io/pt/aajonus-vonderplanitz/workshop-54/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/pt/aajonus-vonderplanitz/workshop-54/</guid>
+      <description>Vonderplanitz recorda o irmão mais velho e os primeiros anos de escola. Conta como memorizava frases que ouvia e as repetia nas aulas. 5 min do original Voz por IA Gravação de arquivo. A transcrição e a tradução podem conter erros. As memórias do orador não substituem o aconselhamento médico. A OMS não encontrou uma relação causal entre vacinas e autismo.</description>
+      <enclosure url="https://renatsound.github.io/audio/54-pt.mp3" length="2722292" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Aajonus Vonderplanitz — Seminário n.º 1 · Memórias da juventude (1998) | Renat Sound</title>
+      <link>https://renatsound.github.io/pt/aajonus-vonderplanitz/workshop-1/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/pt/aajonus-vonderplanitz/workshop-1/</guid>
+      <description>Vonderplanitz fala dos tempos de escola e das primeiras visitas ao hospital. Compara a sua experiência com a da protagonista do filme Safe. 5 min do original Voz por IA Gravação de arquivo. A transcrição e a tradução podem conter erros. As memórias do orador não substituem o aconselhamento médico. Não há provas de que uma dieta possa curar o cancro.</description>
+      <enclosure url="https://renatsound.github.io/audio/01-pt.mp3" length="2206388" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

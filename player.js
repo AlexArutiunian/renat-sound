@@ -117,6 +117,7 @@
         }
         const row = document.createElement('button');
         row.dataset.id = id;
+        row.id = id + '/' + version + '/p' + index;
         row.value = index;
         const stamp = document.createElement('span');
         stamp.textContent = time(seconds);
@@ -163,6 +164,11 @@
       }
     }
     versions.value = version;
+    for (const link of document.querySelectorAll('.chapters a')) {
+      const index = Number(link.dataset.index);
+      link.hash = track + '/' + version + '/p' + index;
+      link.querySelector('bdi').textContent = time(start(index));
+    }
     for (const id of ['seek','rewind','forward','speed','share']) label($('#' + id), ui[id]);
     query.placeholder = article ? ui.searchOne : ui.search;
     query.setAttribute('aria-label', query.placeholder);
@@ -447,6 +453,16 @@
     query.value = '';
     change(id, lang, seconds, false);
     lines.querySelector('[aria-current]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+  for (const link of document.querySelectorAll('.chapters a')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      openLink();
+      lines.querySelector('[aria-current]')?.focus({preventScroll:true});
+      play();
+    });
   }
   window.addEventListener('hashchange', openLink);
   render();

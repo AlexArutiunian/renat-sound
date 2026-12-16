@@ -464,3 +464,16 @@ html:has(#compose[open]) { overflow: hidden }
   .language-menu a { font-size: 12px; gap: 6px; padding-inline: 6px }
   .brand { white-space: nowrap }
 }
+
+/* Permanent links to sections in the workshop transcript. */
+.workshop .format { margin-bottom: 12px }
+.chapters { margin-bottom: 21px; color: var(--rust); font-size: 14px; font-weight: 680 }
+.chapters summary { cursor: pointer; padding: 5px 0; width: fit-content }
+.chapters a { display: flex; padding: 10px 0; color: #473830; text-decoration: none; align-items: baseline }
+.chapters bdi { color: var(--rust); flex: 0 0 54px; font-variant-numeric: tabular-nums }
+.chapters a:hover, .formats a:hover { color: var(--rust); text-decoration: underline }
+.about-library { max-width: 77ch; color: #665750; font-size: 15px; line-height: 1.65 }
+.formats { display: flex; gap: 18px; font-size: 13px; color: #695b52; margin: -7px 0 15px }
+.formats a { padding-block: 6px; text-underline-offset: 3px }
+#lines p:target { background: #fce4cf; scroll-margin-block: 15vh }
+#lines p a { color: var(--rust) }

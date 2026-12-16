@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Renat Sound — Aajonus Vonderplanitz 研讨会中文译文与录音</title>
+    <link>https://renatsound.github.io/zh/</link>
+    <atom:link href="https://renatsound.github.io/zh/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>zh</language>
+    <description>Aajonus Vonderplanitz · 青春往事 (1998) · 童年与学校 (2013). 试听两场研讨会开头的五分钟，在带时间戳的文字稿中搜索句子并跳转播放。</description>
+    <item>
+      <title>Aajonus Vonderplanitz — 研讨会 #54 · 童年与学校 (2013) | Renat Sound</title>
+      <link>https://renatsound.github.io/zh/aajonus-vonderplanitz/workshop-54/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/zh/aajonus-vonderplanitz/workshop-54/</guid>
+      <description>Vonderplanitz 回忆了哥哥和刚上学时的生活。他讲述了自己如何记住所听到的话，并在课堂上复述。 原录音前 5 分钟 AI 配音 历史录音。转录和翻译可能有误。 讲者的个人回忆不能替代专业医疗建议。 世界卫生组织未发现疫苗与自闭症之间存在因果关系。</description>
+      <enclosure url="https://renatsound.github.io/audio/54-zh.mp3" length="2619620" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Aajonus Vonderplanitz — 研讨会 #1 · 青春往事 (1998) | Renat Sound</title>
+      <link>https://renatsound.github.io/zh/aajonus-vonderplanitz/workshop-1/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/zh/aajonus-vonderplanitz/workshop-1/</guid>
+      <description>Vonderplanitz 回顾了学生时代和早期就医的经历，并将自己的经历与电影《Safe》中女主角的遭遇作了比较。 原录音前 5 分钟 AI 配音 历史录音。转录和翻译可能有误。 讲者的个人回忆不能替代专业医疗建议。 没有证据表明饮食可以治愈癌症。</description>
+      <enclosure url="https://renatsound.github.io/audio/01-zh.mp3" length="2150036" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

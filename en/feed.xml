@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Renat Sound — Aajonus Vonderplanitz workshop audio and transcripts</title>
+    <link>https://renatsound.github.io/en/</link>
+    <atom:link href="https://renatsound.github.io/en/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en</language>
+    <description>Listen to excerpts from Aajonus Vonderplanitz’s 1998 and 2013 workshops. Search the English transcripts, play a single phrase or switch languages.</description>
+    <item>
+      <title>Aajonus Vonderplanitz — Workshop #54 · Childhood and school (2013) | Renat Sound</title>
+      <link>https://renatsound.github.io/en/aajonus-vonderplanitz/workshop-54/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/en/aajonus-vonderplanitz/workshop-54/</guid>
+      <description>Vonderplanitz remembers growing up with his older brother and starting school. He explains how he learned phrases by ear and repeated them to his classmates. 5 min of original audio Original Archive recording. The transcript and translation may contain errors. The speaker’s recollections are personal accounts, not medical advice. WHO found no causal link between vaccines and autism.</description>
+      <enclosure url="https://renatsound.github.io/audio/54-en.mp3" length="1800452" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Aajonus Vonderplanitz — Workshop #1 · Memories of youth (1998) | Renat Sound</title>
+      <link>https://renatsound.github.io/en/aajonus-vonderplanitz/workshop-1/</link>
+      <guid isPermaLink="true">https://renatsound.github.io/en/aajonus-vonderplanitz/workshop-1/</guid>
+      <description>Vonderplanitz recalls his school years and early hospital visits. Halfway through the excerpt, he compares his experience to that of the lead character in the film Safe. 5 min of original audio Original Archive recording. The transcript and translation may contain errors. The speaker’s recollections are personal accounts, not medical advice. There is no evidence that diet can cure cancer.</description>
+      <enclosure url="https://renatsound.github.io/audio/01-en.mp3" length="2332820" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

@@ -8,7 +8,8 @@
   const hint = panel.querySelector('#draft-hint');
   const explanation = hint.textContent;
   const telegram = tg.href;
-  const email = mail.href;
+  const gmail = mail.href;
+  const emailAddress = panel.querySelector('.gmail');
   const drafts = new Map();
   let activeKey, subject;
 
@@ -16,7 +17,8 @@
     const message = draft.value.trim();
     const text = encodeURIComponent(message.toWellFormed ? message.toWellFormed() : message);
     tg.href = text ? telegram + '?text=' + text : telegram;
-    mail.href = email + '?subject=' + encodeURIComponent(subject) + '&body=' + text;
+    mail.href = gmail + '&su=' + encodeURIComponent(subject) + '&body=' + text;
+    emailAddress.href = mail.href;
     hint.textContent = explanation;
     panel.querySelector('#copy-draft').disabled = !text;
   }

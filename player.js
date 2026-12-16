@@ -16,6 +16,7 @@
       play: 'Слушать', pause: 'Пауза', rewind: 'Назад на 10 секунд', forward: 'Вперёд на 10 секунд',
       seek: 'Позиция в записи', speed: 'Скорость', share: 'Скопировать ссылку на этот момент',
       copied: 'Ссылка скопирована', failed: 'Не удалось загрузить звук. Попробуйте ещё раз.',
+      loading: 'Загружаю аудио…', retry: 'Открываю резервную копию…',
       transcript: 'Расшифровка', single: 'Только одна фраза', return: 'К семинарам',
       search: 'Найти фразу в двух семинарах', empty: 'Совпадений нет. Попробуйте другое слово.',
       notice: 'Архивная запись. В расшифровке и переводе возможны ошибки.',
@@ -29,6 +30,7 @@
       play: 'Play', pause: 'Pause', rewind: 'Back 10 seconds', forward: 'Forward 10 seconds',
       seek: 'Playback position', speed: 'Playback speed', share: 'Copy link to this moment',
       copied: 'Link copied', failed: 'Could not load audio. Please try again.',
+      loading: 'Loading audio…', retry: 'Trying the backup recording…',
       transcript: 'Transcript', single: 'Play one phrase', return: 'Back to workshops',
       search: 'Find a phrase in both workshops', empty: 'No matches. Try another word.',
       notice: 'Archive recording. The transcript and translation may contain errors.',
@@ -57,7 +59,7 @@
   function message(text) {
     clearTimeout(feedback);
     $('#message').textContent = text;
-    feedback = setTimeout(() => $('#message').textContent = '', 3500);
+    if (text) feedback = setTimeout(() => $('#message').textContent = '', 3500);
   }
   function updateButton() {
     $('#toggle').classList.toggle('playing', running());
@@ -141,8 +143,61 @@
 
   // Only load the selected frames in phrase mode. Keep UI times relative to the workshop.
   let pending, objectUrl, offset = 0;
+  let attempt = 0, backup = false, watchdog, loadingTimer, wantsPlayback = false;
   const running = () => !!pending || !audio.paused;
+  function audioUrl() {
+    const path = 'audio/' + track + '-' + version + '.mp3';
+    if (location.protocol === 'file:') return path;
+    if (!backup) return path + '?v=3';
+    // Both Pages sites publish identical MP3s and byte indexes. Keep LAN playback local.
+    if (location.hostname === 'renatsound.github.io') {
+      return 'https://alexarutiunian.github.io/renat-sound/' + path + '?v=3';
+    }
+    if (['alexarutiunian.github.io', 'renatsound.pages.dev'].includes(location.hostname)) {
+      return 'https://renatsound.github.io/' + path + '?v=3';
+    }
+    return path + '?v=3&retry=1';
+  }
+  function stopWatching() {
+    clearTimeout(watchdog);
+    clearTimeout(loadingTimer);
+    if ($('#message').hasAttribute('data-loading')) {
+      $('#message').removeAttribute('data-loading');
+      $('#message').textContent = '';
+    }
+  }
+  function recover() {
+    if (!wantsPlayback) return;
+    const retry = !backup && location.protocol !== 'file:';
+    unload();
+    if (retry) {
+      backup = true;
+      play();
+    } else message(ui.failed);
+  }
+  // A stalled media request may never emit an error. Only a moving clock counts
+  // as progress, since metadata and "playing" can arrive before actual playback.
+  function watchPlayback() {
+    stopWatching();
+    const id = attempt;
+    const from = audio.hasAttribute('src') ? audio.currentTime : position - offset;
+    loadingTimer = setTimeout(() => {
+      if (id !== attempt || !running() || audio.currentTime > from) return;
+      clearTimeout(feedback);
+      $('#message').setAttribute('data-loading', '');
+      $('#message').textContent = backup ? ui.retry : ui.loading;
+    }, 750);
+    watchdog = setTimeout(() => {
+      if (id !== attempt || !running()) return;
+      if (audio.currentTime > from) watchPlayback();
+      else recover();
+    }, backup ? 15000 : 3500);
+  }
   function unload() {
+    wantsPlayback = false;
+    attempt++;
+    stopWatching();
+    backup = false;
     pending?.abort();
     pending = null;
     clearTimeout(stopTimer);
@@ -165,8 +220,12 @@
   }
   async function play() {
     if (position >= length()) jump(0, false);
-    const src = 'audio/' + track + '-' + version + '.mp3' + (location.protocol === 'file:' ? '' : '?v=2');
     if (audio.error) unload();
+    const src = audioUrl();
+    const id = ++attempt;
+    wantsPlayback = true;
+    message('');
+    watchPlayback();
     if (single.checked && !objectUrl && location.protocol !== 'file:') {
       const [, , first, last, base] = transcripts[track][current][version];
       const request = new AbortController();
@@ -184,7 +243,7 @@
         objectUrl = URL.createObjectURL(new Blob([clip], {type: 'audio/mpeg'}));
         offset = base;
       } catch (error) {
-        if (!request.signal.aborted) message(ui.failed);
+        if (!request.signal.aborted && id === attempt) recover();
         return;
       } finally {
         if (pending === request) pending = null;
@@ -193,12 +252,17 @@
     }
     if (!audio.hasAttribute('src')) {
       audio.src = objectUrl || src;
-      audio.currentTime = position - offset;
+      if (position > offset) audio.currentTime = position - offset;
     }
     audio.playbackRate = Number($('#speed').value);
     stopAt = single.checked ? start(current + 1) : null;
     audio.play().catch(error => {
-      if (error.name !== 'AbortError') message(ui.failed);
+      if (id !== attempt || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') {
+        wantsPlayback = false;
+        stopWatching();
+        message(ui.play + ' ▶');
+      } else recover();
     });
   }
   function change(id, language, seconds, resume) {
@@ -221,24 +285,37 @@
     if (stopAt !== null) {
       const remaining = stopAt - (offset + audio.currentTime);
       if (remaining <= .035) {
+        wantsPlayback = false;
         audio.pause();
         jump(stopAt);
         return;
       }
       stopTimer = setTimeout(tick, Math.max(20, (remaining - .025) * 1000 / audio.playbackRate));
     }
+    if (offset + audio.currentTime !== position) watchPlayback();
     updatePosition(offset + audio.currentTime);
   }
 
   audio.ontimeupdate = audio.onplaying = audio.onseeked = audio.onratechange = tick;
-  audio.onplay = audio.onpause = updateButton;
+  audio.onplay = updateButton;
+  audio.onpause = () => {
+    if (!running()) stopWatching();
+    updateButton();
+  };
   audio.onended = () => {
+    wantsPlayback = false;
+    stopWatching();
     const end = stopAt ?? length();
     if (objectUrl) unload();
     updatePosition(end);
   };
-  audio.onerror = () => { if (audio.hasAttribute('src')) message(ui.failed); };
-  $('#toggle').onclick = () => pending ? unload() : audio.paused ? play() : audio.pause();
+  audio.onerror = () => { if (audio.error && audio.hasAttribute('src')) recover(); };
+  $('#toggle').onclick = () => {
+    if (!running()) return play();
+    wantsPlayback = false;
+    if (pending) unload();
+    else audio.pause();
+  };
   $('#rewind').onclick = () => jump(position - 10);
   $('#forward').onclick = () => jump(position + 10);
   seek.oninput = () => jump(+seek.value);

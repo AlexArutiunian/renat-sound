@@ -63,7 +63,7 @@ button {
 button:focus-visible { outline: 2px solid #bd451d; outline-offset: 4px }
 nav, #motion { border: 1px solid #dcd5c9; border-radius: 100px }
 nav { padding: 3px }
-nav button {
+nav a {
   width: 44px;
   height: 32px;
   font-size: 12px;
@@ -72,7 +72,7 @@ nav button {
 }
 button:hover { background-color: #ede6d9 }
 button[aria-pressed="true"] { background-color: #342721; color: #fffaf1 }
-main {
+#home main {
   display: grid;
   grid-template-rows: 1fr min(24svh, 36vw);
   text-align: center;
@@ -115,24 +115,24 @@ footer { font-size: 13px; font-weight: 550; color: #766960 }
 #motion { width: 44px; height: 44px; color: #493a31; display: grid; place-items: center }
 [hidden], #motion[hidden], .paused .pause, #motion:not(.paused) .play { display: none }
 @media (max-aspect-ratio: 4/5) {
-  main { grid-template-rows: 1fr 23svh }
+  #home main { grid-template-rows: 1fr 23svh }
   h1 { font-size: min(18vw, 16svh); margin: .28em 0 .34em }
 }
 @media (max-width: 600px) {
   .brand { font-size: 16px; gap: 7px }
   .brand img { width: 27px; height: 27px }
-  nav button { width: 38px; font-size: 11px }
+  nav a { width: 38px; font-size: 11px }
   .description { font-size: clamp(13px, 3.75vw, 17px) }
   footer { font-size: 12px }
 }
 @media (max-height: 800px) and (orientation: landscape) {
   header, footer { padding-block: 2.8svh }
-  main { grid-template-rows: 1fr 23svh }
+  #home main { grid-template-rows: 1fr 23svh }
   .description { font-size: 16px }
 }
 @media (max-height: 580px) and (orientation: landscape) {
   header, footer { padding-block: 10px }
-  main { grid-template-rows: 1fr 21svh }
+  #home main { grid-template-rows: 1fr 21svh }
   .intro { padding-top: 12px; padding-bottom: 0 }
   h1 { font-size: 16svh }
   .description { font-size: 14px }
@@ -196,7 +196,7 @@ h2 { font: 400 clamp(38px, 9.5vw, 88px)/1.08 Instrument, serif; margin: 32px 0 9
 #speed { font: 650 13px Manrope, sans-serif; padding: 8px; border-radius: 25px; color: inherit; background: #342721; border: 1px solid #705f57; cursor: pointer }
 #message:not(:empty) { position: absolute; top: 95%; right: 0; background: #342721; color: white; padding: 10px 16px; border-radius: 16px; font-size: 14px }
 .transcript-head { margin: 18px 0 }
-h3 { font-size: 25px; letter-spacing: -.04em; margin: 0 }
+.transcript-head :is(h2,h3) { font-size: 25px; letter-spacing: -.04em; margin: 0 }
 .transcript-head label { gap: 8px; font-size: 14px; font-weight: 620; cursor: pointer }
 #single { margin: 0; accent-color: var(--rust); width: 17px; height: 17px }
 .search { background: #fffcf6; border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; color: #75655a }
@@ -231,7 +231,7 @@ mark { background: #ffce80; color: inherit }
   .controls button { width: 37px }
   .dock { padding: 12px 0 }
   h2 { margin-top: 20px }
-  h3 { font-size: clamp(17px, 5vw, 22px) }
+  .transcript-head :is(h2,h3) { font-size: clamp(17px, 5vw, 22px) }
   .transcript-head { margin: 12px 0; flex-wrap: wrap; gap: 8px }
   .transcript-head label { font-size: 12px; gap: 5px }
   #lines button { grid-template-columns: 46px 1fr; padding: 13px 9px; font-size: 15px }
@@ -247,3 +247,38 @@ mark { background: #ffce80; color: inherit }
   #speed { padding: 6px }
 }
 @media (max-height: 480px) { .dock { position: static } }
+.brand, nav a, .record a { text-decoration: none }
+nav a { display: grid; place-items: center; border-radius: 40px }
+nav a[aria-current] { color: #fffaf1; background: #342721 }
+nav a:not([aria-current]):hover { background: #ede6d9 }
+.record { min-width: 0; display: flex; flex-direction: column }
+.record button { width: 100% }
+.record a {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px;
+  padding: 12px 4px 5px; font-size: 14px; font-weight: 650;
+}
+.record a small { margin: 0; color: var(--rust); font-size: 13px }
+.record a:hover small, .next-record a:hover { text-decoration: underline }
+.workshop .catalog { padding-top: 20px }
+.workshop .catalog-head { padding-bottom: 20px; margin-bottom: 34px; border-bottom: 1px solid var(--line); font-size: 14px; color: #695b52 }
+.workshop .eyebrow { display: block; margin-bottom: 12px; font-size: 13px; letter-spacing: .12em }
+.workshop h1 {
+  font: 720 clamp(30px,5vw,54px)/1.14 Manrope,sans-serif;
+  letter-spacing: -.05em; margin: 12px 0 20px; text-wrap: balance;
+}
+.workshop h1 .theme { display: block; color: var(--rust); font-weight: 550; font-size: .82em; margin-top: 5px }
+.abstract { max-width: 68ch; line-height: 1.65; font-size: clamp(16px,2vw,18px) }
+.format { margin: 12px 0 25px; color: #695b52; font-size: 14px; line-height: 1.6 }
+.transcript-head h2 { font-family: inherit; font-weight: 700; line-height: 1.3 }
+.next-record { border-top: 1px solid var(--line); padding-top: 20px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between }
+.next-record a { color: var(--rust); font-weight: 650; font-size: 15px; text-decoration: none }
+#lines p { margin: 14px 0; line-height: 1.65 }
+#lines time { color: var(--rust); margin-right: 10px; font-variant-numeric: tabular-nums }
+noscript audio { max-width: 100% }
+@media (max-width: 690px) {
+  .workshop .catalog-head { font-size: 12px; padding-bottom: 14px; margin-bottom: 22px; gap: 8px; flex-wrap: wrap }
+  .workshop .catalog-head a { font-size: 12px }
+  .workshop .eyebrow { font-size: 11px }
+  .record a { flex-direction: column; font-size: 13px; flex-grow: 1; align-items: flex-start }
+  .record a small { font-size: 12px }
+}

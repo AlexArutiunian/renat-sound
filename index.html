@@ -4,40 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7ef">
-  <title>Renat Sound — аудиотека</title>
-  <meta name="description" content="Подборка книг и лекций от Alexrenat на любом языке. Каждый голос воссоздаёт ИИ, проверяет человек.">
+  <title>Renat Sound — семинары Ааджонуса Вондерпланица на русском</title>
+  <meta name="description" content="Слушайте отрывки семинаров Ааджонуса Вондерпланица 1998 и 2013 годов на русском и английском. Найдите фразу в расшифровке и включите её с нужного места.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://renatsound.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://renatsound.github.io/">
+  <link rel="alternate" hreflang="en" href="https://renatsound.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://renatsound.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Renat Sound">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://renatsound.github.io/">
+  <meta property="og:title" content="Renat Sound — семинары Ааджонуса Вондерпланица на русском">
+  <meta property="og:description" content="Слушайте отрывки семинаров Ааджонуса Вондерпланица 1998 и 2013 годов на русском и английском. Найдите фразу в расшифровке и включите её с нужного места.">
+  <meta property="og:image" content="https://renatsound.github.io/cards/ru-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Renat Sound — семинары Ааджонуса Вондерпланица на русском">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Renat Sound — семинары Ааджонуса Вондерпланица на русском">
+  <meta name="twitter:description" content="Слушайте отрывки семинаров Ааджонуса Вондерпланица 1998 и 2013 годов на русском и английском. Найдите фразу в расшифровке и включите её с нужного места.">
+  <meta name="twitter:image" content="https://renatsound.github.io/cards/ru-home.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://renatsound.github.io/#site","name":"Renat Sound","url":"https://renatsound.github.io/","inLanguage":["ru","en"]},{"@type":"CollectionPage","@id":"https://renatsound.github.io/#page","url":"https://renatsound.github.io/","name":"Renat Sound — семинары Ааджонуса Вондерпланица на русском","description":"Слушайте отрывки семинаров Ааджонуса Вондерпланица 1998 и 2013 годов на русском и английском. Найдите фразу в расшифровке и включите её с нужного места.","inLanguage":"ru","isPartOf":{"@id":"https://renatsound.github.io/#site"},"image":"https://renatsound.github.io/cards/ru-home.png","mainEntity":{"@type":"ItemList","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://renatsound.github.io/aajonus-vonderplanitz/seminar-54/","name":"Семинар №54 — Детство и школа"},{"@type":"ListItem","position":2,"url":"https://renatsound.github.io/aajonus-vonderplanitz/seminar-1/","name":"Семинар №1 — Воспоминания о юности"}]}}]}</script>
   <script>
-    // The browser must receive this HTML before it can switch hosts.
     if (location.hostname === 'renatsound.pages.dev') {
-      const mirror = 'https://renatsound.github.io/';
+      const mirror = document.querySelector('link[rel="canonical"]').href;
       async function checkMirror(event) {
         if (!event.target.matches?.('link[rel="stylesheet"], script[src]')) return;
         window.removeEventListener('error', checkMirror, true);
         try {
           const result = await fetch(mirror, { credentials: 'omit', redirect: 'error' });
-          if (result.ok && (await result.text()).includes('<title>Renat Sound')) {
+          if (result.ok && (await result.text()).includes('content="Renat Sound"')) {
             location.replace(mirror + location.hash);
           }
-        } catch {
-          // Keep the readable announcement if the mirror is also unavailable.
-        }
+        } catch { /* The static text is still available. */ }
       }
       window.addEventListener('error', checkMirror, true);
     }
   </script>
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="tracks.js?v=2"></script>
-  <script defer src="page.js?v=2"></script>
-  <script defer src="player.js?v=4"></script>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=dd3bbb82d0">
+  <script defer src="./tracks.js?v=8516e30ef7"></script>
+  <script defer src="./page.js?v=988deb4ba9"></script>
+  <script defer src="./player.js?v=628509a6e4"></script>
+  <noscript><style>body:not([data-track]) :is(.transcript-head,.note),.choice,.dock,.transcript-head label,.search,#tracks button{display:none}</style></noscript>
 </head>
-<body>
+<body data-root="./">
   <div id="home">
   <header>
-    <div class="brand" lang="en"><img src="mark.svg?v=2" alt="" width="34" height="34">Renat Sound</div>
-    <nav aria-label="Язык" hidden>
-      <button lang="ru" aria-label="Русский" aria-pressed="true" value="ru">RU</button>
-      <button lang="en" aria-label="English" aria-pressed="false" value="en">EN</button>
+    <a class="brand" lang="en" href="./"><img src="./mark.svg" alt="" width="34" height="34">Renat Sound</a>
+    <nav aria-label="Язык страницы">
+      <a lang="ru" hreflang="ru" aria-label="Русский" href="./" aria-current="page">RU</a>
+      <a lang="en" hreflang="en" aria-label="English" href="./en/">EN</a>
     </nav>
   </header>
   <main>
@@ -65,14 +85,20 @@
   <section id="collection" aria-labelledby="artist" tabindex="-1">
     <div class="catalog">
       <div class="catalog-head">
-        <span class="eyebrow" data-label="selection">Подборка Alexrenat</span>
-        <a class="back" href="#home"><span data-label="back">Наверх</span> ↑</a>
+        <span class="eyebrow">Подборка Alexrenat</span>
+        <a class="back" href="#home">Наверх ↑</a>
       </div>
       <h2 id="artist" lang="en">Aajonus <em>Vonderplanitz</em></h2>
-      <p class="details" data-label="details">Первые пять минут двух семинаров</p>
+      <p class="details">Первые пять минут двух семинаров. Выберите запись или откройте текст с таймкодами.</p>
       <div id="tracks">
-        <button value="54"><span><b></b><small></small></span><i>5:00</i></button>
-        <button value="01"><span><b></b><small></small></span><i>5:00</i></button>
+        <div class="record">
+          <button value="54" aria-pressed="true"><span><b>Семинар №54</b><small>22 июня 2013 г.</small></span><i>4:34</i></button>
+          <a href="./aajonus-vonderplanitz/seminar-54/"><span>Детство и школа</span><small>Текст семинара №54 ↗</small></a>
+        </div>
+        <div class="record">
+          <button value="01" aria-pressed="false"><span><b>Семинар №1</b><small>27 июня 1998 г.</small></span><i>4:17</i></button>
+          <a href="./aajonus-vonderplanitz/seminar-1/"><span>Воспоминания о юности</span><small>Текст семинара №1 ↗</small></a>
+        </div>
       </div>
       <div class="choice">
         <span data-label="audioLang">Язык лекции</span>
@@ -81,7 +107,6 @@
           <button value="en" lang="en">English <small data-label="original">Оригинал</small></button>
         </div>
       </div>
-      <noscript>Включите JavaScript в браузере, чтобы открыть плеер.</noscript>
       <div class="dock">
         <audio preload="none"></audio>
         <div class="controls">
@@ -95,8 +120,8 @@
           <button id="forward">+10</button>
           <div class="timeline">
             <span id="elapsed">0:00</span>
-            <input id="seek" type="range" min="0" max="300" value="0" step=".1">
-            <span id="duration">5:00</span>
+            <input id="seek" type="range" min="0" max="274.01" value="0" step=".1">
+            <span id="duration">4:34</span>
           </div>
           <select id="speed">
             <option value="0.75">0.75×</option><option value="1" selected>1×</option>
@@ -117,9 +142,10 @@
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input id="query" type="search" autocomplete="off">
       </div>
-      <p class="note"><span data-label="notice"></span> <a id="context" target="_blank" rel="noopener noreferrer"></a></p>
-      <div id="lines"></div>
-      <a class="back" href="#collection"><span data-label="return"></span> ↑</a>
+
+      <p class="note"><span data-label="notice">Архивная запись. В расшифровке и переводе возможны ошибки.</span> <a id="context" target="_blank" rel="noopener noreferrer" href="https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism">ВОЗ не выявила причинной связи между прививками и аутизмом.</a></p>
+      <div id="lines" data-nosnippet></div>
+      <a class="back" href="#collection">К семинарам ↑</a>
     </div>
   </section>
 </body>

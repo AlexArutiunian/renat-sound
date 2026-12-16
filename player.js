@@ -5,34 +5,35 @@
   const query = $('#query');
   const single = $('#single');
   const lines = $('#lines');
-  const trackButtons = [...$('#tracks').children];
+  const article = document.body.dataset.track;
+  const trackButtons = document.querySelectorAll('#tracks button');
   const versionButtons = [...$('#versions').children];
   const dates = { '54': '2013-06-22', '01': '1998-06-27' };
   const labels = {
     ru: {
       open: 'Перейти к подборке', selection: 'Подборка Alexrenat', back: 'Наверх',
-      details: 'Первые пять минут двух семинаров', workshop: 'Семинар №',
+      workshop: 'Семинар №',
       audioLang: 'Язык лекции', ai: 'ИИ-озвучка', original: 'Оригинал',
       play: 'Слушать', pause: 'Пауза', rewind: 'Назад на 10 секунд', forward: 'Вперёд на 10 секунд',
       seek: 'Позиция в записи', speed: 'Скорость', share: 'Скопировать ссылку на этот момент',
       copied: 'Ссылка скопирована', failed: 'Не удалось загрузить звук. Попробуйте ещё раз.',
       loading: 'Загружаю аудио…', retry: 'Открываю резервную копию…',
       transcript: 'Расшифровка', single: 'Только одна фраза', return: 'К семинарам',
-      search: 'Найти фразу в двух семинарах', empty: 'Совпадений нет. Попробуйте другое слово.',
+      searchOne: 'Найти фразу в семинаре', search: 'Найти фразу в двух семинарах', empty: 'Совпадений нет. Попробуйте другое слово.',
       notice: 'Архивная запись. В расшифровке и переводе возможны ошибки.',
       '54': 'ВОЗ не выявила причинной связи между прививками и аутизмом.',
       '01': 'Нет доказательств, что диета может вылечить рак.'
     },
     en: {
       open: 'Explore the collection', selection: 'Selected by Alexrenat', back: 'Back to top',
-      details: 'The first five minutes of two workshops', workshop: 'Workshop #',
+      workshop: 'Workshop #',
       audioLang: 'Lecture language', ai: 'AI voice', original: 'Original',
       play: 'Play', pause: 'Pause', rewind: 'Back 10 seconds', forward: 'Forward 10 seconds',
       seek: 'Playback position', speed: 'Playback speed', share: 'Copy link to this moment',
       copied: 'Link copied', failed: 'Could not load audio. Please try again.',
       loading: 'Loading audio…', retry: 'Trying the backup recording…',
       transcript: 'Transcript', single: 'Play one phrase', return: 'Back to workshops',
-      search: 'Find a phrase in both workshops', empty: 'No matches. Try another word.',
+      searchOne: 'Find a phrase in this workshop', search: 'Find a phrase in both workshops', empty: 'No matches. Try another word.',
       notice: 'Archive recording. The transcript and translation may contain errors.',
       '54': 'WHO found no causal link between vaccines and autism.',
       '01': 'There is no evidence that diet can cure cancer.'
@@ -42,9 +43,8 @@
     '54': 'https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism',
     '01': 'https://www.cancer.gov/about-cancer/treatment/cam/diets-supplements'
   };
-  let track = '54';
+  let track = article || '54';
   let version = document.documentElement.lang;
-  let explicitLanguage = false;
   let ui, position = 0, current = 0, stopAt = null, stopTimer, feedback;
   const time = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2, '0');
   const key = text => text.toLowerCase().replaceAll('ё', 'е');
@@ -83,7 +83,7 @@
     const term = key(query.value.trim());
     lines.replaceChildren();
     lines.lang = version;
-    for (const id of term ? [track, ...Object.keys(dates).filter(id => id !== track)] : [track]) {
+    for (const id of term && !article ? [track, ...Object.keys(dates).filter(id => id !== track)] : [track]) {
       let heading = false;
       transcripts[id].forEach((line, index) => {
         const [seconds, text] = line[version];
@@ -133,8 +133,8 @@
     }
     for (const button of versionButtons) button.setAttribute('aria-pressed', button.value === version);
     for (const id of ['seek','rewind','forward','speed','share']) label($('#' + id), ui[id]);
-    query.placeholder = ui.search;
-    query.setAttribute('aria-label', ui.search);
+    query.placeholder = article ? ui.searchOne : ui.search;
+    query.setAttribute('aria-label', query.placeholder);
     $('#context').href = sources[track];
     $('#context').textContent = ui[track];
     updateButton();
@@ -147,8 +147,9 @@
   const running = () => !!pending || !audio.paused;
   function audioUrl() {
     const path = 'audio/' + track + '-' + version + '.mp3';
-    if (location.protocol === 'file:') return path;
-    if (!backup) return path + '?v=3';
+    const localPath = document.body.dataset.root + path;
+    if (location.protocol === 'file:') return localPath;
+    if (!backup) return localPath + '?v=3';
     // Both Pages sites publish identical MP3s and byte indexes. Keep LAN playback local.
     if (location.hostname === 'renatsound.github.io') {
       return 'https://alexarutiunian.github.io/renat-sound/' + path + '?v=3';
@@ -156,7 +157,7 @@
     if (['alexarutiunian.github.io', 'renatsound.pages.dev'].includes(location.hostname)) {
       return 'https://renatsound.github.io/' + path + '?v=3';
     }
-    return path + '?v=3&retry=1';
+    return localPath + '?v=3&retry=1';
   }
   function stopWatching() {
     clearTimeout(watchdog);
@@ -395,16 +396,11 @@
     change(button.value, version, 0, false);
   };
   for (const button of versionButtons) button.onclick = () => {
-    explicitLanguage = true;
     switchVersion(button.value);
   };
-  document.addEventListener('languagechange', () => {
-    if (!explicitLanguage && !audio.hasAttribute('src')) switchVersion(document.documentElement.lang);
-    render();
-  });
-
   $('#share').onclick = async () => {
     const url = new URL(location.href);
+    url.search = '';
     url.hash = [track, version, Number(position.toFixed(2))].join('/');
     try {
       await navigator.clipboard.writeText(url.href);
@@ -413,8 +409,7 @@
   };
   function openLink() {
     const match = location.hash.match(/^#(54|01)\/(en|ru)\/(\d{1,3}(?:\.\d{1,2})?)$/);
-    if (!match || +match[3] > durations[match[1]][match[2]]) return;
-    explicitLanguage = true;
+    if (!match || (article && match[1] !== article) || +match[3] > durations[match[1]][match[2]]) return;
     query.value = '';
     change(match[1], match[2], +match[3], false);
     lines.querySelector('[aria-current]')?.scrollIntoView({ block: 'center', behavior: 'instant' });

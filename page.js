@@ -1,25 +1,10 @@
-const languages = document.querySelector('nav');
 const motion = document.querySelector('#motion');
-const statusText = document.querySelector('.status');
-const description = document.querySelector('.description');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches;
 
 const copy = {
-  ru: {
-    status: statusText.textContent,
-    description: description.innerHTML,
-    language: 'Язык',
-    play: 'Запустить анимацию волны',
-    pause: 'Остановить анимацию волны'
-  },
-  en: {
-    status: 'Audio library',
-    description: 'Alexrenat’s selection of books and lectures in any language.<br>Each voice is recreated by AI and checked by a human.',
-    language: 'Language',
-    play: 'Play wave animation',
-    pause: 'Pause wave animation'
-  }
+  ru: { play: 'Запустить анимацию волны', pause: 'Остановить анимацию волны' },
+  en: { play: 'Play wave animation', pause: 'Pause wave animation' }
 };
 
 function updateMotionButton() {
@@ -28,35 +13,6 @@ function updateMotionButton() {
   motion.title = paused ? text.play : text.pause;
   motion.setAttribute('aria-label', motion.title);
 }
-
-function setLanguage(lang) {
-  const text = copy[lang];
-  document.documentElement.lang = lang;
-  statusText.textContent = text.status;
-  description.innerHTML = text.description;
-  document.querySelector('meta[name="description"]').content = description.innerText.replaceAll('\n', ' ');
-  document.title = document.querySelector('h1').textContent + ' — ' + text.status.toLowerCase();
-  languages.setAttribute('aria-label', text.language);
-  for (const button of languages.children) {
-    button.setAttribute('aria-pressed', button.value === lang);
-  }
-  updateMotionButton();
-  document.dispatchEvent(new Event('languagechange'));
-}
-
-for (const button of languages.children) {
-  button.onclick = () => {
-    setLanguage(button.value);
-    try { localStorage.setItem('renat-sound-language', button.value); } catch {}
-  };
-}
-let preferred = navigator.language.startsWith('en') ? 'en' : 'ru';
-try {
-  const saved = localStorage.getItem('renat-sound-language');
-  if (saved === 'en' || saved === 'ru') preferred = saved;
-} catch {}
-setLanguage(preferred);
-languages.hidden = false;
 
 // A ribbon of continuous curves, drawn in normalized coordinates.
 const canvas = document.querySelector('canvas');

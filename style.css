@@ -22,6 +22,13 @@
   unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
   font-display: swap;
 }
+@font-face {
+  font-family: Manrope;
+  src: url(fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
 * { box-sizing: border-box }
 body {
   margin: 0;
@@ -61,14 +68,27 @@ button {
   border-radius: 100px;
 }
 button:focus-visible { outline: 2px solid #bd451d; outline-offset: 4px }
-nav, #motion { border: 1px solid #dcd5c9; border-radius: 100px }
-nav { padding: 3px }
-nav a {
-  width: 44px;
-  height: 32px;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: .04em;
+#motion, .language-menu { border: 1px solid #dcd5c9; border-radius: 100px }
+nav { position: relative; gap: 14px; z-index: 3; font-size: 13px; font-weight: 680 }
+.language-menu summary {
+  display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none;
+  padding: 9px 12px; font-size: 12px; border-radius: inherit;
+}
+.language-menu summary::-webkit-details-marker { display: none }
+.language-menu summary span { line-height: 1; margin-top: -4px; font-size: 15px }
+.language-menu[open] summary, .language-menu summary:hover { background: #ede6d9 }
+.language-menu div {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 9px); padding: 8px;
+  max-height: min(65svh, 480px); overflow: auto; overscroll-behavior: contain;
+  width: min(330px, 100vw - var(--gutter)*2); display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line); background: #fffcf6; border-radius: 18px;
+  box-shadow: 0 10px 38px #42271520;
+}
+.language-menu a { display: block; padding: 11px 9px; border-radius: 12px; text-align: center }
+#suggest { color: var(--rust); white-space: nowrap; padding: 5px }
+#suggest:hover { text-decoration: underline }
+@media (max-width: 560px) {
+  #suggest { position: absolute; inset-inline-end: 0; top: 100%; font-size: 12px }
 }
 button:hover { background-color: #ede6d9 }
 button[aria-pressed="true"] { background-color: #342721; color: #fffaf1 }
@@ -121,7 +141,6 @@ footer { font-size: 13px; font-weight: 550; color: #766960 }
 @media (max-width: 600px) {
   .brand { font-size: 16px; gap: 7px }
   .brand img { width: 27px; height: 27px }
-  nav a { width: 38px; font-size: 11px }
   .description { font-size: clamp(13px, 3.75vw, 17px) }
   footer { font-size: 12px }
 }
@@ -177,9 +196,10 @@ h2 { font: 400 clamp(38px, 9.5vw, 88px)/1.08 Instrument, serif; margin: 32px 0 9
 #tracks small { display: block; margin-top: 4px; font-size: 14px; font-weight: 550; color: #706055 }
 #tracks i { font: 650 14px Manrope, sans-serif; font-variant-numeric: tabular-nums }
 .choice { gap: 12px; font-size: 14px; font-weight: 680 }
-#versions { display: flex; padding: 3px; border-radius: 40px; border: 1px solid var(--line) }
-#versions button { padding: 10px 17px }
-#versions small { font-size: 12px; margin-left: 4px; font-weight: 500; opacity: .84 }
+#versions {
+  color: inherit; background: #fffcf6; border: 1px solid #cabbab; border-radius: 40px;
+  cursor: pointer; padding: 11px 14px; font: inherit; max-width: 100%; min-width: 210px;
+}
 .dock { position: sticky; top: 0; z-index: 1; background: #f7f2e8; padding: 16px 0 }
 .controls { gap: 8px; padding: 13px 20px; background: #342721; border-radius: 20px; color: #fffaf1 }
 .controls button { display: grid; place-items: center; width: 42px; height: 42px; font-size: 14px; font-weight: 650; padding: 0 }
@@ -222,8 +242,6 @@ mark { background: #ffce80; color: inherit }
   #tracks small, #tracks i { font-size: 12px }
   .choice { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13px }
   #versions { width: 100% }
-  #versions button { flex: 1; padding: 9px 2px }
-  #versions small { font-size: 11px; margin-left: 2px }
   .controls { flex-wrap: wrap; padding: 12px 14px 5px; gap: 5px }
   .timeline { order: 2; flex: 1 0 100%; margin: 0; gap: 12px; font-size: 12px }
   #toggle { width: 43px; height: 43px }
@@ -241,14 +259,13 @@ mark { background: #ffce80; color: inherit }
   #query::placeholder { font-size: 14px }
 }
 @media (max-width: 370px) {
-  #versions small { display: block }
   #tracks button { padding: 12px 8px }
   .controls { padding-inline: 8px }
   #speed { padding: 6px }
 }
 @media (max-height: 480px) { .dock { position: static } }
 .brand, nav a, .record a { text-decoration: none }
-nav a { display: grid; place-items: center; border-radius: 40px }
+
 nav a[aria-current] { color: #fffaf1; background: #342721 }
 nav a:not([aria-current]):hover { background: #ede6d9 }
 .record { min-width: 0; display: flex; flex-direction: column }
@@ -373,7 +390,6 @@ html:has(#compose[open]) { overflow: hidden }
 @media (max-width: 375px) {
   .header-contact { margin-right: 9px; font-size: 12px }
   header .brand { font-size: 14px; gap: 4px }
-  nav a { width: 33px }
   #compose { padding: 14px 15px }
   #compose .socials { font-size: 12px }
   .draft-label, #copy-draft { font-size: 12px }
@@ -393,4 +409,18 @@ html:has(#compose[open]) { overflow: hidden }
 @media (max-width: 374px) {
   #draft { min-height: 148px }
   .contact-row .socials { align-items: flex-start }
+}
+
+
+#lines button, #tracks button { text-align: start; overflow-wrap: anywhere }
+#lines button span:first-child, .controls, .socials, .brand, #home h1, .catalog h2[lang=en] { direction: ltr }
+[dir=rtl] .header-contact { margin: 0 auto 0 12px }
+[dir=rtl] .support > div { left: auto; right: 0 }
+[dir=rtl] #lines, #lines[dir=rtl], :lang(ar), :lang(hi) { letter-spacing: normal }
+[dir=rtl] #lines time { margin-inline: 0 10px }
+.preview-bar { flex-wrap: wrap }
+.workshop h1, .record a { overflow-wrap: anywhere }
+@media (max-width: 375px) {
+  .language-menu summary { padding-inline: 8px }
+  .brand { white-space: nowrap }
 }

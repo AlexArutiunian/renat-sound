@@ -26,18 +26,24 @@
   function compose(mode) {
     const versions = document.getElementById('versions');
     const id = Number(versions.dataset.recording);
-    const english = versions.querySelector('[aria-pressed=true]')?.value === 'en';
+    const code = versions.value;
+    const english = code === 'en';
     const full = mode === 'full' && id;
-    const language = ru ? (english ? 'английском' : 'русском') : (english ? 'English' : 'Russian');
-    activeKey = full ? id + ':' + language : 'general';
+    const local = pageStrings.template;
+    const translated = local || !['ru','en'].includes(code);
+    const language = translated ? new Intl.DisplayNames([document.documentElement.lang], {type:'language'}).of(code) : ru ? (english ? 'английском' : 'русском') : (english ? 'English' : 'Russian');
+    activeKey = full ? id + ':' + code : 'general';
     subject = 'Renat Sound — ' + (full
-      ? (ru ? 'Семинар №' : 'Workshop #') + id
-      : (ru ? 'Заявка на озвучку' : 'Narration request'));
-    const request = ru
+      ? (pageStrings.workshop || (ru ? 'Семинар №' : 'Workshop #')) + id
+      : (pageStrings.subject || (ru ? 'Заявка на озвучку' : 'Narration request')));
+    const request = local ? local.replace('{id}',id).replace('{lang}',language)
+      : translated && ru ? 'Привет, Alexrenat! Как получить семинар №' + id + ' целиком? Язык — ' + language + '.'
+      : ru
       ? 'Привет, Alexrenat! Как получить семинар №' + id + ' Ааджонуса целиком на ' + language + ' языке?'
       : 'Hi Alexrenat! How can I get the full recording of Aajonus’s workshop #' + id + ' in ' + language + '?';
     draft.value = drafts.get(activeKey) ?? (full ? request : '');
-    if (!full) draft.placeholder = ru
+    if (local) draft.placeholder = full ? pageStrings.message : pageStrings.pitch;
+    else if (!full) draft.placeholder = ru
       ? 'Название или ссылка на книгу или лекцию, язык и ваши пожелания'
       : 'Title or link to a book or lecture, language and any preferences';
     else draft.placeholder = ru ? 'Ваше сообщение' : 'Your message';
@@ -67,11 +73,11 @@
   panel.querySelector('#copy-draft').onclick = async () => {
     try {
       await navigator.clipboard.writeText(draft.value);
-      hint.textContent = ru ? 'Текст скопирован' : 'Message copied';
+      hint.textContent = pageStrings.copiedText || (ru ? 'Текст скопирован' : 'Message copied');
     } catch {
       draft.focus();
       draft.select();
-      hint.textContent = ru ? 'Скопируйте выделенный текст' : 'Copy the selected text';
+      hint.textContent = pageStrings.selectText || (ru ? 'Скопируйте выделенный текст' : 'Copy the selected text');
     }
   };
 })();

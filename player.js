@@ -7,7 +7,7 @@
   const lines = $('#lines');
   const article = document.body.dataset.track;
   const trackButtons = document.querySelectorAll('#tracks button');
-  const versionButtons = [...$('#versions').children];
+  const versions = $('#versions');
   const dates = { '54': '2013-06-22', '01': '1998-06-27' };
   const labels = {
     ru: {
@@ -83,6 +83,7 @@
     const term = key(query.value.trim());
     lines.replaceChildren();
     lines.lang = version;
+    lines.dir = version === 'ar' ? 'rtl' : 'ltr';
     for (const id of term && !article ? [track, ...Object.keys(dates).filter(id => id !== track)] : [track]) {
       let heading = false;
       transcripts[id].forEach((line, index) => {
@@ -116,7 +117,7 @@
 
   function render() {
     const lang = document.documentElement.lang;
-    ui = labels[lang];
+    ui = {...labels[lang],...pageStrings};
     $('#versions').dataset.recording = track;
     seek.max = length();
     $('#duration').textContent = time(Math.round(length()));
@@ -132,7 +133,12 @@
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
       });
     }
-    for (const button of versionButtons) button.setAttribute('aria-pressed', button.value === version);
+    versions.value = version;
+    for (const option of versions.options) {
+      const l = option.value;
+      const voice = l === 'en' ? ui.original : recordings[track][l] === l ? ui.ai : ui.pending;
+      option.textContent = option.dataset.name + ' · ' + voice;
+    }
     for (const id of ['seek','rewind','forward','speed','share']) label($('#' + id), ui[id]);
     query.placeholder = article ? ui.searchOne : ui.search;
     query.setAttribute('aria-label', query.placeholder);
@@ -147,7 +153,7 @@
   let attempt = 0, backup = false, watchdog, loadingTimer, wantsPlayback = false;
   const running = () => !!pending || !audio.paused;
   function audioUrl() {
-    const path = 'audio/' + track + '-' + version + '.mp3';
+    const path = 'audio/' + track + '-' + recordings[track][version] + '.mp3';
     const localPath = document.body.dataset.root + path;
     if (location.protocol === 'file:') return localPath;
     if (!backup) return localPath + '?v=3';
@@ -396,23 +402,26 @@
     query.value = '';
     change(button.value, version, 0, false);
   };
-  for (const button of versionButtons) button.onclick = () => {
-    switchVersion(button.value);
-  };
+  versions.onchange = () => switchVersion(versions.value);
   $('#share').onclick = async () => {
     const url = new URL(location.href);
     url.search = '';
-    url.hash = [track, version, Number(position.toFixed(2))].join('/');
+    // A translated transcript may receive its own narration after this link is shared.
+    const marker = recordings[track][version] === version ? Number(position.toFixed(2)) : 'p' + current;
+    url.hash = [track, version, marker].join('/');
     try {
       await navigator.clipboard.writeText(url.href);
       message(ui.copied);
     } catch { window.prompt(ui.share, url.href); }
   };
   function openLink() {
-    const match = location.hash.match(/^#(54|01)\/(en|ru)\/(\d{1,3}(?:\.\d{1,2})?)$/);
-    if (!match || (article && match[1] !== article) || +match[3] > durations[match[1]][match[2]]) return;
+    const match = location.hash.match(/^#(54|01)\/([a-z]{2})\/(p\d{1,2}|\d{1,3}(?:\.\d{1,2})?)$/);
+    if (!match || !recordings[match[1]][match[2]] || (article && match[1] !== article)) return;
+    const [,id,lang,marker] = match;
+    const seconds = marker.startsWith('p') ? transcripts[id][+marker.slice(1)]?.[lang][0] : +marker;
+    if (!Number.isFinite(seconds) || seconds > durations[id][lang]) return;
     query.value = '';
-    change(match[1], match[2], +match[3], false);
+    change(id, lang, seconds, false);
     lines.querySelector('[aria-current]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
   window.addEventListener('hashchange', openLink);

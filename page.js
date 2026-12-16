@@ -8,7 +8,7 @@ const copy = {
 };
 
 function updateMotionButton() {
-  const text = copy[document.documentElement.lang];
+  const text = copy[document.documentElement.lang] || {play:pageStrings.wavePlay,pause:pageStrings.wavePause};
   motion.classList.toggle('paused', paused);
   motion.title = paused ? text.play : text.pause;
   motion.setAttribute('aria-label', motion.title);

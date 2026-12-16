@@ -6,6 +6,25 @@
   <meta name="theme-color" content="#faf7ef">
   <title>Renat Sound — скоро открытие</title>
   <meta name="description" content="Книги и лекции Ааджонуса на разных языках. Голос автора воссоздан с помощью ИИ.">
+  <script>
+    // The browser must receive this HTML before it can switch hosts.
+    if (location.hostname === 'renatsound.pages.dev') {
+      const mirror = 'https://renatsound.github.io/';
+      async function checkMirror(event) {
+        if (!event.target.matches?.('link[rel="stylesheet"], script[src]')) return;
+        window.removeEventListener('error', checkMirror, true);
+        try {
+          const result = await fetch(mirror, { credentials: 'omit', redirect: 'error' });
+          if (result.ok && (await result.text()).includes('<title>Renat Sound')) {
+            location.replace(mirror);
+          }
+        } catch {
+          // Keep the readable announcement if the mirror is also unavailable.
+        }
+      }
+      window.addEventListener('error', checkMirror, true);
+    }
+  </script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="page.js"></script>

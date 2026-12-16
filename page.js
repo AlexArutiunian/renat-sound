@@ -15,7 +15,7 @@ const copy = {
   },
   en: {
     status: 'Coming soon',
-    description: 'Books and lectures chosen by Alexrenat, in your language.<br>Each voice is recreated by AI and checked by a human.',
+    description: 'Alexrenat’s selection of books and lectures in any language.<br>Each voice is recreated by AI and checked by a human.',
     language: 'Language',
     play: 'Play wave animation',
     pause: 'Pause wave animation'

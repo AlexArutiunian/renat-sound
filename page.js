@@ -15,7 +15,7 @@ const copy = {
   },
   en: {
     status: 'Coming soon',
-    description: 'Books and lectures by Aajonus in your language.<br>His voice is recreated using AI.',
+    description: '<span>Books and lectures handpicked by Alexrenat, in your language.</span><span>We recreate each voice individually with AI.</span><span><strong>Humanity Check</strong> — we listen for natural pronunciation and intonation.</span>',
     language: 'Language',
     play: 'Play wave animation',
     pause: 'Pause wave animation'
@@ -34,6 +34,7 @@ function setLanguage(lang) {
   document.documentElement.lang = lang;
   statusText.textContent = text.status;
   description.innerHTML = text.description;
+  document.querySelector('meta[name="description"]').content = description.innerText.replaceAll('\n', ' ');
   document.title = document.querySelector('h1').textContent + ' — ' + text.status.toLowerCase();
   languages.setAttribute('aria-label', text.language);
   for (const button of languages.children) {

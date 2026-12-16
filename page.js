@@ -34,7 +34,7 @@ function setLanguage(lang) {
   document.documentElement.lang = lang;
   statusText.textContent = text.status;
   description.innerHTML = text.description;
-  document.title = 'Aajonus Voice — ' + text.status.toLowerCase();
+  document.title = document.querySelector('h1').textContent + ' — ' + text.status.toLowerCase();
   languages.setAttribute('aria-label', text.language);
   for (const button of languages.children) {
     button.setAttribute('aria-pressed', button.value === lang);
@@ -45,12 +45,12 @@ function setLanguage(lang) {
 for (const button of languages.children) {
   button.onclick = () => {
     setLanguage(button.value);
-    try { localStorage.setItem('aajonus-language', button.value); } catch {}
+    try { localStorage.setItem('renat-sound-language', button.value); } catch {}
   };
 }
 let preferred = navigator.language.startsWith('en') ? 'en' : 'ru';
 try {
-  const saved = localStorage.getItem('aajonus-language');
+  const saved = localStorage.getItem('renat-sound-language');
   if (saved === 'en' || saved === 'ru') preferred = saved;
 } catch {}
 setLanguage(preferred);

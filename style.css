@@ -28,11 +28,15 @@ body {
   color: #2f221c;
   background: #faf7ef;
   font-family: Manrope, Arial, sans-serif;
+  --gutter: clamp(20px, 4.5vw, 100px);
+  --line: #ded5c7;
+  --rust: #ae401d;
+}
+#home {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  --gutter: clamp(20px, 4.5vw, 100px);
 }
 header, footer, .brand, nav, .status {
   display: flex;
@@ -70,7 +74,7 @@ button:hover { background-color: #ede6d9 }
 button[aria-pressed="true"] { background-color: #342721; color: #fffaf1 }
 main {
   display: grid;
-  grid-template-rows: 1fr min(34svh, 36vw);
+  grid-template-rows: 1fr min(24svh, 36vw);
   text-align: center;
 }
 .intro { align-self: center; padding: clamp(14px, 3svh, 36px) 12px 10px }
@@ -111,7 +115,7 @@ footer { font-size: 13px; font-weight: 550; color: #766960 }
 #motion { width: 44px; height: 44px; color: #493a31; display: grid; place-items: center }
 [hidden], #motion[hidden], .paused .pause, #motion:not(.paused) .play { display: none }
 @media (max-aspect-ratio: 4/5) {
-  main { grid-template-rows: 1fr 30svh }
+  main { grid-template-rows: 1fr 23svh }
   h1 { font-size: min(18vw, 16svh); margin: .28em 0 .34em }
 }
 @media (max-width: 600px) {
@@ -123,13 +127,123 @@ footer { font-size: 13px; font-weight: 550; color: #766960 }
 }
 @media (max-height: 800px) and (orientation: landscape) {
   header, footer { padding-block: 2.8svh }
-  main { grid-template-rows: 1fr 30svh }
+  main { grid-template-rows: 1fr 23svh }
   .description { font-size: 16px }
 }
 @media (max-height: 580px) and (orientation: landscape) {
   header, footer { padding-block: 10px }
-  main { grid-template-rows: 1fr 27svh }
+  main { grid-template-rows: 1fr 21svh }
   .intro { padding-top: 12px; padding-bottom: 0 }
   h1 { font-size: 16svh }
   .description { font-size: 14px }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  button, .explore { transition: background-color .18s, color .18s }
+}
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 2px solid #bd451d; outline-offset: 4px }
+.wave { display: block; min-height: 0; min-width: 0 }
+canvas { display: block }
+.explore {
+  display: inline-flex; gap: 16px; align-items: center;
+  font-size: 15px; font-weight: 720; letter-spacing: -.015em;
+  margin-top: clamp(16px, 3.4svh, 36px);
+  padding: 15px 23px 15px 26px; border-radius: 40px;
+  color: #fffcf4; background: #b9451c; text-decoration: none;
+}
+.explore:hover, #toggle:hover { background: #923310 }
+#collection { border-top: 1px solid var(--line); background: #f7f2e8; outline: 0 }
+.catalog { width: min(840px, 100% - var(--gutter)*2); margin: auto; padding: 40px 0 90px }
+.catalog-head, .choice, .controls, .timeline, .transcript-head, .transcript-head label, .search {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .16em;
+  font-weight: 800; font-size: 11px; color: var(--rust);
+}
+.back { text-decoration: none; font-weight: 650; color: #695b52; font-size: 14px; padding: 7px 0 }
+.back:hover { color: var(--rust) }
+h2 { font: 400 clamp(38px, 9.5vw, 88px)/1.08 Instrument, serif; margin: 32px 0 9px; letter-spacing: -.025em }
+.details { color: #746355; font-size: clamp(14px, 2.4vw, 17px); font-weight: 500 }
+#tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 30px 0 22px }
+#tracks button {
+  text-align: left; display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 24px; color: inherit; background: #fffcf6; border: 1px solid var(--line); border-radius: 18px;
+}
+#tracks button[aria-pressed=true] { border-color: #c04a22; background: #fce8d7; color: #983b19 }
+#tracks button:hover { border-color: var(--rust) }
+#tracks b { font-size: 21px; letter-spacing: -.04em }
+#tracks small { display: block; margin-top: 4px; font-size: 14px; font-weight: 550; color: #706055 }
+#tracks i { font: 650 14px Manrope, sans-serif; font-variant-numeric: tabular-nums }
+.choice { gap: 12px; font-size: 14px; font-weight: 680 }
+#versions { display: flex; padding: 3px; border-radius: 40px; border: 1px solid var(--line) }
+#versions button { padding: 10px 17px }
+#versions small { font-size: 12px; margin-left: 4px; font-weight: 500; opacity: .84 }
+.dock { position: sticky; top: 0; z-index: 1; background: #f7f2e8; padding: 16px 0 }
+.controls { gap: 8px; padding: 13px 20px; background: #342721; border-radius: 20px; color: #fffaf1 }
+.controls button { display: grid; place-items: center; width: 42px; height: 42px; font-size: 14px; font-weight: 650; padding: 0 }
+.controls button:hover, #speed:hover { background-color: #544138 }
+#toggle { background: #c94f20; width: 50px; height: 50px; flex-shrink: 0 }
+#toggle.playing path:first-child, #toggle:not(.playing) path:last-child { display: none }
+.timeline { flex: 1; gap: 14px; margin-inline: 8px 14px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums }
+#seek {
+  flex: 1; width: 100%; min-width: 40px; cursor: pointer; margin: 0; height: 32px;
+  appearance: none; background: linear-gradient(90deg, #ff9261 var(--played), #746058 var(--played)) center / 100% 4px no-repeat;
+}
+#seek::-webkit-slider-thumb { appearance: none; height: 14px; width: 14px; border-radius: 50%; background: #ffa477 }
+#seek::-moz-range-thumb { height: 14px; width: 14px; border-radius: 50%; background: #ffa477; border: none }
+#speed { font: 650 13px Manrope, sans-serif; padding: 8px; border-radius: 25px; color: inherit; background: #342721; border: 1px solid #705f57; cursor: pointer }
+#message:not(:empty) { position: absolute; top: 95%; right: 0; background: #342721; color: white; padding: 10px 16px; border-radius: 16px; font-size: 14px }
+.transcript-head { margin: 18px 0 }
+h3 { font-size: 25px; letter-spacing: -.04em; margin: 0 }
+.transcript-head label { gap: 8px; font-size: 14px; font-weight: 620; cursor: pointer }
+#single { margin: 0; accent-color: var(--rust); width: 17px; height: 17px }
+.search { background: #fffcf6; border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; color: #75655a }
+.search:focus-within { border-color: var(--rust) }
+#query { font: 500 16px Manrope, sans-serif; padding: 13px 10px; flex: 1; min-width: 0; background: transparent; color: #342721; border: none; outline: none }
+.note { font-size: 13px; font-weight: 500; color: #716157; line-height: 1.65; margin: 14px 0 22px }
+.note a { text-decoration-color: #bdab9d }
+#lines { margin-bottom: 32px }
+#lines button {
+  display: grid; width: 100%; grid-template-columns: 58px 1fr; align-items: baseline;
+  padding: 16px; border-radius: 13px; text-align: left;
+  font-size: 17px; font-weight: 500; line-height: 1.65; letter-spacing: -.01em;
+}
+#lines button[aria-current] { background: #fce4cf; color: #692b16 }
+#lines button span:first-child { color: var(--rust); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums }
+mark { background: #ffce80; color: inherit }
+@media (max-width: 690px) {
+  .catalog { padding-top: 22px }
+  .explore { font-size: 14px; padding: 13px 20px }
+  #tracks { gap: 9px; margin: 22px 0 16px }
+  #tracks button { flex-direction: column; align-items: flex-start; padding: 14px; border-radius: 14px; gap: 8px }
+  #tracks b { font-size: clamp(14px, 4vw, 19px) }
+  #tracks small, #tracks i { font-size: 12px }
+  .choice { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13px }
+  #versions { width: 100% }
+  #versions button { flex: 1; padding: 9px 2px }
+  #versions small { font-size: 11px; margin-left: 2px }
+  .controls { flex-wrap: wrap; padding: 12px 14px 5px; gap: 5px }
+  .timeline { order: 2; flex: 1 0 100%; margin: 0; gap: 12px; font-size: 12px }
+  #toggle { width: 43px; height: 43px }
+  #speed { margin-left: auto }
+  .controls button { width: 37px }
+  .dock { padding: 12px 0 }
+  h2 { margin-top: 20px }
+  h3 { font-size: clamp(17px, 5vw, 22px) }
+  .transcript-head { margin: 12px 0; flex-wrap: wrap; gap: 8px }
+  .transcript-head label { font-size: 12px; gap: 5px }
+  #lines button { grid-template-columns: 46px 1fr; padding: 13px 9px; font-size: 15px }
+  #lines button span:first-child { font-size: 13px }
+  .note { font-size: 12px }
+  .eyebrow { font-size: 10px }
+  #query::placeholder { font-size: 14px }
+}
+@media (max-width: 370px) {
+  #versions small { display: block }
+  #tracks button { padding: 12px 8px }
+  .controls { padding-inline: 8px }
+  #speed { padding: 6px }
+}
+@media (max-height: 480px) { .dock { position: static } }

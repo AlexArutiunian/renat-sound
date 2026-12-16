@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7ef">
-  <title>Renat Sound — скоро открытие</title>
+  <title>Renat Sound — аудиотека</title>
   <meta name="description" content="Подборка книг и лекций от Alexrenat на любом языке. Каждый голос воссоздаёт ИИ, проверяет человек.">
   <script>
     // The browser must receive this HTML before it can switch hosts.
@@ -16,7 +16,7 @@
         try {
           const result = await fetch(mirror, { credentials: 'omit', redirect: 'error' });
           if (result.ok && (await result.text()).includes('<title>Renat Sound')) {
-            location.replace(mirror);
+            location.replace(mirror + location.hash);
           }
         } catch {
           // Keep the readable announcement if the mirror is also unavailable.
@@ -26,10 +26,13 @@
     }
   </script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="page.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="tracks.js"></script>
+  <script defer src="page.js?v=2"></script>
+  <script defer src="player.js"></script>
 </head>
 <body>
+  <div id="home">
   <header>
     <div class="brand" lang="en"><img src="mark.svg" alt="" width="34" height="34">Renat Sound</div>
     <nav aria-label="Язык" hidden>
@@ -39,11 +42,15 @@
   </header>
   <main>
     <div class="intro">
-      <p class="status">Скоро открытие</p>
+      <p class="status">Аудиотека</p>
       <h1 lang="en">Renat <em>Sound</em></h1>
       <p class="description">Подборка книг и лекций от Alexrenat на любом языке.<br>Каждый голос воссоздаёт ИИ, проверяет человек.</p>
+      <a class="explore" href="#collection">
+        <span data-label="open">Перейти к подборке</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+      </a>
     </div>
-    <canvas aria-hidden="true"></canvas>
+    <a class="wave" href="#collection" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
   </main>
   <footer>
     <span lang="en">© 2026 Renat Sound</span>
@@ -54,5 +61,66 @@
       </svg>
     </button>
   </footer>
+  </div>
+  <section id="collection" aria-labelledby="artist" tabindex="-1">
+    <div class="catalog">
+      <div class="catalog-head">
+        <span class="eyebrow" data-label="selection">Подборка Alexrenat</span>
+        <a class="back" href="#home"><span data-label="back">Наверх</span> ↑</a>
+      </div>
+      <h2 id="artist" lang="en">Aajonus <em>Vonderplanitz</em></h2>
+      <p class="details" data-label="details">Первые пять минут двух семинаров</p>
+      <div id="tracks">
+        <button value="54"><span><b></b><small></small></span><i>5:00</i></button>
+        <button value="01"><span><b></b><small></small></span><i>5:00</i></button>
+      </div>
+      <div class="choice">
+        <span data-label="audioLang">Язык лекции</span>
+        <div id="versions">
+          <button value="ru" lang="ru">Русский <small data-label="ai">ИИ-озвучка</small></button>
+          <button value="en" lang="en">English <small data-label="original">Оригинал</small></button>
+        </div>
+      </div>
+      <noscript>Включите JavaScript в браузере, чтобы открыть плеер.</noscript>
+      <div class="dock">
+        <audio preload="none"></audio>
+        <div class="controls">
+          <button id="toggle">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
+              <path d="M6 3.5Q6 2 7.5 3L22 12 7.5 21Q6 22 6 20.5Z"/>
+              <path d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+            </svg>
+          </button>
+          <button id="rewind">−10</button>
+          <button id="forward">+10</button>
+          <div class="timeline">
+            <span id="elapsed">0:00</span>
+            <input id="seek" type="range" min="0" max="300" value="0" step=".1">
+            <span>5:00</span>
+          </div>
+          <select id="speed">
+            <option value="0.75">0.75×</option><option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+            <option value="1.75">1.75×</option><option value="2">2×</option>
+          </select>
+          <button id="share">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M7 11l-2 2a4.25 4.25 0 0 0 6 6l2-2m4-4 2-2a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
+          </button>
+        </div>
+        <p id="message" role="status"></p>
+      </div>
+      <div class="transcript-head">
+        <h3 data-label="transcript">Расшифровка</h3>
+        <label><input id="single" type="checkbox"><span data-label="single">Только одна фраза</span></label>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="query" type="search" autocomplete="off">
+      </div>
+      <p class="note"><span data-label="notice"></span> <a id="context" target="_blank" rel="noopener noreferrer"></a></p>
+      <div id="lines"></div>
+      <a class="back" href="#collection"><span data-label="return"></span> ↑</a>
+    </div>
+  </section>
 </body>
 </html>

@@ -1,0 +1,290 @@
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const audio = $('audio');
+  const seek = $('#seek');
+  const query = $('#query');
+  const single = $('#single');
+  const lines = $('#lines');
+  const trackButtons = [...$('#tracks').children];
+  const versionButtons = [...$('#versions').children];
+  const dates = { '54': '2013-06-22', '01': '1998-06-27' };
+  const labels = {
+    ru: {
+      open: 'Перейти к подборке', selection: 'Подборка Alexrenat', back: 'Наверх',
+      details: 'Первые пять минут двух семинаров', workshop: 'Семинар №',
+      audioLang: 'Язык лекции', ai: 'ИИ-озвучка', original: 'Оригинал',
+      play: 'Слушать', pause: 'Пауза', rewind: 'Назад на 10 секунд', forward: 'Вперёд на 10 секунд',
+      seek: 'Позиция в записи', speed: 'Скорость', share: 'Скопировать ссылку на этот момент',
+      copied: 'Ссылка скопирована', failed: 'Не удалось загрузить звук. Попробуйте ещё раз.',
+      transcript: 'Расшифровка', single: 'Только одна фраза', return: 'К семинарам',
+      search: 'Найти фразу в двух семинарах', empty: 'Совпадений нет. Попробуйте другое слово.',
+      notice: 'Архивная запись. В расшифровке и переводе возможны ошибки.',
+      '54': 'ВОЗ не выявила причинной связи между прививками и аутизмом.',
+      '01': 'Нет доказательств, что диета может вылечить рак.'
+    },
+    en: {
+      open: 'Explore the collection', selection: 'Selected by Alexrenat', back: 'Back to top',
+      details: 'The first five minutes of two workshops', workshop: 'Workshop #',
+      audioLang: 'Lecture language', ai: 'AI voice', original: 'Original',
+      play: 'Play', pause: 'Pause', rewind: 'Back 10 seconds', forward: 'Forward 10 seconds',
+      seek: 'Playback position', speed: 'Playback speed', share: 'Copy link to this moment',
+      copied: 'Link copied', failed: 'Could not load audio. Please try again.',
+      transcript: 'Transcript', single: 'Play one phrase', return: 'Back to workshops',
+      search: 'Find a phrase in both workshops', empty: 'No matches. Try another word.',
+      notice: 'Archive recording. The transcript and translation may contain errors.',
+      '54': 'WHO found no causal link between vaccines and autism.',
+      '01': 'There is no evidence that diet can cure cancer.'
+    }
+  };
+  const sources = {
+    '54': 'https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism',
+    '01': 'https://www.cancer.gov/about-cancer/treatment/cam/diets-supplements'
+  };
+  let track = '54';
+  let version = document.documentElement.lang;
+  let explicitLanguage = false;
+  let ui, position = 0, current = 0, stopAt = null, stopTimer, feedback;
+  const time = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2, '0');
+  const key = text => text.toLowerCase().replaceAll('ё', 'е');
+  const start = index => transcripts[track][index]?.[version][0] ?? 300;
+  const title = id => ui.workshop + Number(id);
+
+  function label(element, text) {
+    element.title = text;
+    element.setAttribute('aria-label', text);
+  }
+  function message(text) {
+    clearTimeout(feedback);
+    $('#message').textContent = text;
+    feedback = setTimeout(() => $('#message').textContent = '', 3500);
+  }
+  function updateButton() {
+    $('#toggle').classList.toggle('playing', running());
+    label($('#toggle'), running() ? ui.pause : ui.play);
+  }
+  function updatePosition(seconds) {
+    position = Math.min(300, Math.max(0, seconds));
+    seek.value = position;
+    seek.style.setProperty('--played', position/3 + '%');
+    $('#elapsed').textContent = time(position);
+    seek.setAttribute('aria-valuetext', time(position));
+    current = transcripts[track].findLastIndex(line => line[version][0] <= position);
+    for (const row of lines.querySelectorAll('button')) {
+      const active = row.dataset.id === track && +row.value === current;
+      if (active && !row.hasAttribute('aria-current')) row.setAttribute('aria-current', 'true');
+      if (!active) row.removeAttribute('aria-current');
+    }
+  }
+
+  function showText() {
+    const term = key(query.value.trim());
+    lines.replaceChildren();
+    lines.lang = version;
+    for (const id of term ? [track, ...Object.keys(dates).filter(id => id !== track)] : [track]) {
+      let heading = false;
+      transcripts[id].forEach((line, index) => {
+        const [seconds, text] = line[version];
+        const found = key(text).indexOf(term);
+        if (found < 0) return;
+        if (term && !heading) {
+          const h = document.createElement('h4');
+          h.textContent = title(id);
+          lines.append(h);
+          heading = true;
+        }
+        const row = document.createElement('button');
+        row.dataset.id = id;
+        row.value = index;
+        const stamp = document.createElement('span');
+        stamp.textContent = time(seconds);
+        const words = document.createElement('span');
+        if (term) {
+          const mark = document.createElement('mark');
+          mark.textContent = text.slice(found, found + term.length);
+          words.append(text.slice(0, found), mark, text.slice(found + term.length));
+        } else words.textContent = text;
+        row.append(stamp, words);
+        lines.append(row);
+      });
+    }
+    if (!lines.childElementCount) lines.textContent = ui.empty;
+    updatePosition(position);
+  }
+
+  function render() {
+    const lang = document.documentElement.lang;
+    ui = labels[lang];
+    for (const item of document.querySelectorAll('[data-label]')) {
+      item.textContent = ui[item.dataset.label];
+      item.lang = lang;
+    }
+    for (const button of trackButtons) {
+      button.setAttribute('aria-pressed', button.value === track);
+      button.querySelector('b').textContent = title(button.value);
+      button.querySelector('small').textContent = new Date(dates[button.value]).toLocaleDateString(lang, {
+        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+      });
+    }
+    for (const button of versionButtons) button.setAttribute('aria-pressed', button.value === version);
+    for (const id of ['seek','rewind','forward','speed','share']) label($('#' + id), ui[id]);
+    query.placeholder = ui.search;
+    query.setAttribute('aria-label', ui.search);
+    $('#context').href = sources[track];
+    $('#context').textContent = ui[track];
+    updateButton();
+    showText();
+  }
+
+  // Only load the selected frames in phrase mode. Keep UI times relative to the workshop.
+  let pending, objectUrl, offset = 0;
+  const running = () => !!pending || !audio.paused;
+  function unload() {
+    pending?.abort();
+    pending = null;
+    clearTimeout(stopTimer);
+    stopAt = null;
+    offset = 0;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = null;
+    updateButton();
+  }
+  function jump(seconds, resume = running()) {
+    if (pending || objectUrl) unload();
+    clearTimeout(stopTimer);
+    stopAt = null;
+    updatePosition(seconds);
+    if (audio.hasAttribute('src')) audio.currentTime = position;
+    if (resume) play();
+  }
+  async function play() {
+    if (position >= 300) jump(0, false);
+    const src = 'audio/' + track + '-' + version + '.mp3' + (location.protocol === 'file:' ? '' : '?v=1');
+    if (audio.error) unload();
+    if (single.checked && !objectUrl && location.protocol !== 'file:') {
+      const [, , first, last, base] = transcripts[track][current][version];
+      const request = new AbortController();
+      pending = request;
+      updateButton();
+      try {
+        const response = await fetch(src, {
+          headers: { Range: 'bytes=' + first + '-' + last }, signal: request.signal
+        });
+        if (!response.ok) throw new Error('Audio unavailable');
+        const data = await response.blob();
+        if (request.signal.aborted) return;
+        // A static preview server may ignore Range and return the complete file.
+        const clip = response.status === 206 ? data : data.slice(first, last + 1);
+        objectUrl = URL.createObjectURL(new Blob([clip], {type: 'audio/mpeg'}));
+        offset = base;
+      } catch (error) {
+        if (!request.signal.aborted) message(ui.failed);
+        return;
+      } finally {
+        if (pending === request) pending = null;
+        updateButton();
+      }
+    }
+    if (!audio.hasAttribute('src')) {
+      audio.src = objectUrl || src;
+      audio.currentTime = position - offset;
+    }
+    audio.playbackRate = Number($('#speed').value);
+    stopAt = single.checked ? start(current + 1) : null;
+    audio.play().catch(error => {
+      if (error.name !== 'AbortError') message(ui.failed);
+    });
+  }
+  function change(id, language, seconds, resume) {
+    unload();
+    track = id;
+    version = language;
+    position = seconds;
+    render();
+    if (resume) play();
+  }
+  function switchVersion(language) {
+    if (language === version) return;
+    query.value = '';
+    // A translated sentence can be longer or shorter. Restart the corresponding sentence.
+    change(track, language, transcripts[track][current][language][0], running());
+  }
+  function tick() {
+    clearTimeout(stopTimer);
+    if (audio.paused || audio.seeking || !audio.readyState) return;
+    if (stopAt !== null) {
+      const remaining = stopAt - (offset + audio.currentTime);
+      if (remaining <= .035) {
+        audio.pause();
+        jump(stopAt);
+        return;
+      }
+      stopTimer = setTimeout(tick, Math.max(20, (remaining - .025) * 1000 / audio.playbackRate));
+    }
+    updatePosition(offset + audio.currentTime);
+  }
+
+  audio.ontimeupdate = audio.onplaying = audio.onseeked = audio.onratechange = tick;
+  audio.onplay = audio.onpause = updateButton;
+  audio.onended = () => {
+    const end = stopAt ?? 300;
+    if (objectUrl) unload();
+    updatePosition(end);
+  };
+  audio.onerror = () => { if (audio.hasAttribute('src')) message(ui.failed); };
+  $('#toggle').onclick = () => pending ? unload() : audio.paused ? play() : audio.pause();
+  $('#rewind').onclick = () => jump(position - 10);
+  $('#forward').onclick = () => jump(position + 10);
+  seek.oninput = () => jump(+seek.value);
+  $('#speed').onchange = event => audio.playbackRate = +event.target.value;
+  single.onchange = () => {
+    const resume = running();
+    unload();
+    if (resume) play();
+  };
+  query.oninput = showText;
+  lines.onclick = event => {
+    const row = event.target.closest('button');
+    if (!row) return;
+    const id = row.dataset.id;
+    const seconds = transcripts[id][row.value][version][0];
+    if (id !== track) change(id, version, seconds, false);
+    else jump(seconds, false);
+    play();
+  };
+  for (const button of trackButtons) button.onclick = () => {
+    if (button.value === track) return;
+    query.value = '';
+    change(button.value, version, 0, false);
+  };
+  for (const button of versionButtons) button.onclick = () => {
+    explicitLanguage = true;
+    switchVersion(button.value);
+  };
+  document.addEventListener('languagechange', () => {
+    if (!explicitLanguage && !audio.hasAttribute('src')) switchVersion(document.documentElement.lang);
+    render();
+  });
+
+  $('#share').onclick = async () => {
+    const url = new URL(location.href);
+    url.hash = [track, version, Number(position.toFixed(2))].join('/');
+    try {
+      await navigator.clipboard.writeText(url.href);
+      message(ui.copied);
+    } catch { window.prompt(ui.share, url.href); }
+  };
+  function openLink() {
+    const match = location.hash.match(/^#(54|01)\/(en|ru)\/(\d{1,3}(?:\.\d{1,2})?)$/);
+    if (!match || +match[3] > 300) return;
+    explicitLanguage = true;
+    query.value = '';
+    change(match[1], match[2], +match[3], false);
+    lines.querySelector('[aria-current]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', openLink);
+  render();
+  openLink();
+})();

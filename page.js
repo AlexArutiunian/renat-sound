@@ -14,7 +14,7 @@ const copy = {
     pause: 'Остановить анимацию волны'
   },
   en: {
-    status: 'Coming soon',
+    status: 'Audio library',
     description: 'Alexrenat’s selection of books and lectures in any language.<br>Each voice is recreated by AI and checked by a human.',
     language: 'Language',
     play: 'Play wave animation',
@@ -41,6 +41,7 @@ function setLanguage(lang) {
     button.setAttribute('aria-pressed', button.value === lang);
   }
   updateMotionButton();
+  document.dispatchEvent(new Event('languagechange'));
 }
 
 for (const button of languages.children) {
@@ -114,9 +115,14 @@ function animate(now) {
 function setPaused(value) {
   paused = value;
   cancelAnimationFrame(frame);
-  if (!paused) frame = requestAnimationFrame(animate);
+  if (!paused && visible) frame = requestAnimationFrame(animate);
   updateMotionButton();
 }
+let visible = true;
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  setPaused(paused);
+}).observe(canvas);
 resize();
 window.addEventListener('resize', resize);
 reducedMotion.addEventListener('change', event => setPaused(event.matches));

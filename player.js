@@ -142,7 +142,7 @@
   }
 
   // Only load the selected frames in phrase mode. Keep UI times relative to the workshop.
-  let pending, objectUrl, offset = 0;
+  let pending, objectUrl, stream, offset = 0;
   let attempt = 0, backup = false, watchdog, loadingTimer, wantsPlayback = false;
   const running = () => !!pending || !audio.paused;
   function audioUrl() {
@@ -175,6 +175,55 @@
       play();
     } else message(ui.failed);
   }
+  // An open-ended MP3 request can stall before the first byte. On the mirror,
+  // start at the indexed frame and request a small, contiguous window at a time.
+  function streamBackup(src) {
+    const media = new MediaSource();
+    const controller = new AbortController();
+    const { signal } = controller;
+    const records = transcripts[track];
+    const last = records[records.length - 1][version][3];
+    let next = records[current][version][2];
+    offset = records[current][version][4];
+    let buffer, fetching = false;
+    async function fill() {
+      if (signal.aborted || fetching || !buffer || buffer.updating || media.readyState !== 'open') return;
+      try {
+        if (next > last) {
+          media.endOfStream();
+          return;
+        }
+        if (audio.paused) return;
+        const ranges = buffer.buffered;
+        if (ranges.length && ranges.end(ranges.length - 1) - audio.currentTime > 18) return;
+        fetching = true;
+        const end = Math.min(next + 65535, last);
+        const response = await fetch(src, { headers: { Range: 'bytes=' + next + '-' + end }, signal });
+        if (!response.ok) throw new Error('Audio unavailable');
+        const data = await response.arrayBuffer();
+        if (signal.aborted) return;
+        const chunk = response.status === 206 ? data : data.slice(next, last + 1);
+        if (!chunk.byteLength) throw new Error('Empty audio response');
+        next += chunk.byteLength;
+        buffer.appendBuffer(chunk);
+      } catch {
+        if (!signal.aborted) recover();
+      } finally {
+        fetching = false;
+      }
+    }
+    media.addEventListener('sourceopen', () => {
+      try {
+        buffer = media.addSourceBuffer('audio/mpeg');
+        buffer.addEventListener('updateend', fill, { signal });
+        fill();
+      } catch { recover(); }
+    }, { once: true, signal });
+    audio.addEventListener('play', fill, { signal });
+    audio.addEventListener('timeupdate', fill, { signal });
+    stream = controller;
+    objectUrl = URL.createObjectURL(media);
+  }
   // A stalled media request may never emit an error. Only a moving clock counts
   // as progress, since metadata and "playing" can arrive before actual playback.
   function watchPlayback() {
@@ -193,13 +242,15 @@
       else recover();
     }, backup ? 15000 : 3500);
   }
-  function unload() {
+  function unload(keepSource = false) {
     wantsPlayback = false;
     attempt++;
     stopWatching();
-    backup = false;
+    if (!keepSource) backup = false;
     pending?.abort();
     pending = null;
+    stream?.abort();
+    stream = null;
     clearTimeout(stopTimer);
     stopAt = null;
     offset = 0;
@@ -211,7 +262,7 @@
     updateButton();
   }
   function jump(seconds, resume = running()) {
-    if (pending || objectUrl) unload();
+    if (pending || objectUrl) unload(true);
     clearTimeout(stopTimer);
     stopAt = null;
     updatePosition(seconds);
@@ -251,6 +302,9 @@
       }
     }
     if (!audio.hasAttribute('src')) {
+      if (backup && !single.checked && window.MediaSource?.isTypeSupported('audio/mpeg')) {
+        streamBackup(src);
+      }
       audio.src = objectUrl || src;
       if (position > offset) audio.currentTime = position - offset;
     }

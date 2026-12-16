@@ -8,6 +8,25 @@
   const article = document.body.dataset.track;
   const trackButtons = document.querySelectorAll('#tracks button');
   const versions = $('#versions');
+  // Keep the native select's keyboard, touch and accessibility behavior.
+  const richPicker = CSS.supports('appearance', 'base-select') && 'HTMLSelectedContentElement' in window;
+  if (richPicker) {
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.append(document.createElement('selectedcontent'));
+    versions.prepend(trigger);
+    for (const option of versions.options) {
+      const flag = document.createElement('img');
+      flag.className = 'flag';
+      flag.alt = '';
+      flag.src = document.body.dataset.root + 'flags/' + option.dataset.region.toLowerCase() + '.svg';
+      const name = document.createElement('bdi');
+      name.lang = option.value;
+      name.textContent = option.dataset.name;
+      option.replaceChildren(flag, name, document.createElement('small'));
+    }
+    versions.classList.add('rich');
+  }
   const dates = { '54': '2013-06-22', '01': '1998-06-27' };
   const labels = {
     ru: {
@@ -133,12 +152,17 @@
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
       });
     }
-    versions.value = version;
     for (const option of versions.options) {
       const l = option.value;
       const voice = l === 'en' ? ui.original : recordings[track][l] === l ? ui.ai : ui.pending;
-      option.textContent = option.dataset.name + ' · ' + voice;
+      if (richPicker) {
+        option.querySelector('small').textContent = voice;
+      } else {
+        const flag = [...option.dataset.region].map(c => String.fromCodePoint(0x1f1e6 + c.charCodeAt(0) - 65)).join('');
+        option.textContent = flag + '  ' + option.dataset.name + ' · ' + voice;
+      }
     }
+    versions.value = version;
     for (const id of ['seek','rewind','forward','speed','share']) label($('#' + id), ui[id]);
     query.placeholder = article ? ui.searchOne : ui.search;
     query.setAttribute('aria-label', query.placeholder);

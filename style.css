@@ -75,16 +75,16 @@ nav { position: relative; gap: 14px; z-index: 3; font-size: 13px; font-weight: 6
   padding: 9px 12px; font-size: 12px; border-radius: inherit;
 }
 .language-menu summary::-webkit-details-marker { display: none }
-.language-menu summary span { line-height: 1; margin-top: -4px; font-size: 15px }
+.language-menu summary .chevron { margin-inline-start: 2px; width: 7px; height: 7px }
 .language-menu[open] summary, .language-menu summary:hover { background: #ede6d9 }
 .language-menu div {
   position: absolute; inset-inline-end: 0; top: calc(100% + 9px); padding: 8px;
   max-height: min(65svh, 480px); overflow: auto; overscroll-behavior: contain;
-  width: min(330px, 100vw - var(--gutter)*2); display: grid; grid-template-columns: 1fr 1fr;
+  width: min(360px, 100vw - var(--gutter)*2); display: grid; grid-template-columns: 1fr 1fr;
   border: 1px solid var(--line); background: #fffcf6; border-radius: 18px;
   box-shadow: 0 10px 38px #42271520;
 }
-.language-menu a { display: block; padding: 11px 9px; border-radius: 12px; text-align: center }
+.language-menu a { display: flex; gap: 9px; align-items: center; padding: 11px 10px; border-radius: 12px }
 #suggest { color: var(--rust); white-space: nowrap; padding: 5px }
 #suggest:hover { text-decoration: underline }
 @media (max-width: 560px) {
@@ -196,10 +196,47 @@ h2 { font: 400 clamp(38px, 9.5vw, 88px)/1.08 Instrument, serif; margin: 32px 0 9
 #tracks small { display: block; margin-top: 4px; font-size: 14px; font-weight: 550; color: #706055 }
 #tracks i { font: 650 14px Manrope, sans-serif; font-variant-numeric: tabular-nums }
 .choice { gap: 12px; font-size: 14px; font-weight: 680 }
+.version-field { position: relative; width: min(320px, 100%) }
 #versions {
-  color: inherit; background: #fffcf6; border: 1px solid #cabbab; border-radius: 40px;
-  cursor: pointer; padding: 11px 14px; font: inherit; max-width: 100%; min-width: 210px;
+  appearance: none; display: block; width: 100%; min-height: 46px; margin: 0;
+  padding: 10px 14px; padding-inline-end: 40px; font: inherit; text-align: start;
+  border: 1px solid #d5c8b7; border-radius: 14px; background: #fffcf6; color: inherit;
+  cursor: pointer;
 }
+#versions:hover { border-color: #b7a491 }
+#versions:focus-visible, #versions:is(:open) {
+  outline: 2px solid var(--rust); outline-offset: -2px; border-color: transparent;
+}
+.flag { width: 20px; height: 15px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px #3427211c }
+.chevron {
+  display: block; width: 8px; height: 8px; pointer-events: none;
+  border: solid currentColor; border-width: 0 1.8px 1.8px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.version-field > .chevron { position: absolute; inset-inline-end: 18px; top: calc(50% - 4px) }
+.language-menu[open] .chevron, #versions:open + .chevron { transform: translateY(2px) rotate(225deg) }
+#versions.rich, #versions.rich::picker(select) { appearance: base-select }
+#versions.rich::picker-icon { display: none }
+#versions.rich button { width: 100%; color: inherit; padding: 0; border-radius: 0; background: transparent }
+#versions selectedcontent, #versions.rich option {
+  display: flex; align-items: center; gap: 10px; white-space: normal; text-align: start;
+}
+#versions bdi { flex: none }
+#versions small { margin-inline-start: auto; font-size: 12px; font-weight: 530; color: #766254; text-align: end }
+#versions.rich::picker(select) {
+  margin-block: 6px; padding: 6px; max-height: min(550px, 49dvh); overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #cabbab transparent;
+  border: 1px solid var(--line); border-radius: 17px; background: #fffcf6;
+  color: #342721; box-shadow: 0 12px 32px #432b1826;
+}
+#versions.rich option {
+  cursor: pointer; min-height: 44px; padding: 8px; border-radius: 10px; font-weight: 650;
+}
+#versions.rich option::checkmark { display: none }
+#versions.rich option:hover { background: #f3ece0 }
+#versions.rich option:checked { color: #983b19; background: #fce8d7 }
+#versions.rich option:checked small { color: inherit }
+#versions.rich option:focus-visible { outline-offset: -2px }
 .dock { position: sticky; top: 0; z-index: 1; background: #f7f2e8; padding: 16px 0 }
 .controls { gap: 8px; padding: 13px 20px; background: #342721; border-radius: 20px; color: #fffaf1 }
 .controls button { display: grid; place-items: center; width: 42px; height: 42px; font-size: 14px; font-weight: 650; padding: 0 }
@@ -241,7 +278,7 @@ mark { background: #ffce80; color: inherit }
   #tracks b { font-size: clamp(14px, 4vw, 19px) }
   #tracks small, #tracks i { font-size: 12px }
   .choice { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13px }
-  #versions { width: 100% }
+  .version-field { width: 100% }
   .controls { flex-wrap: wrap; padding: 12px 14px 5px; gap: 5px }
   .timeline { order: 2; flex: 1 0 100%; margin: 0; gap: 12px; font-size: 12px }
   #toggle { width: 43px; height: 43px }
@@ -422,5 +459,8 @@ html:has(#compose[open]) { overflow: hidden }
 .workshop h1, .record a { overflow-wrap: anywhere }
 @media (max-width: 375px) {
   .language-menu summary { padding-inline: 8px }
+  #versions:not(.rich) { font-size: 12px; padding-inline: 9px 28px }
+  .version-field > .chevron { inset-inline-end: 14px }
+  .language-menu a { font-size: 12px; gap: 6px; padding-inline: 6px }
   .brand { white-space: nowrap }
 }

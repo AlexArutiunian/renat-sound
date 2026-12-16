@@ -65,12 +65,12 @@
   </script>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=0f38107a0d">
+  <link rel="stylesheet" href="../style.css?v=bec723ad66">
   <script type="application/json" id="ui">{"54":"Die WHO fand keinen ursächlichen Zusammenhang zwischen Impfungen und Autismus.","pending":"Ton auf Englisch","ai":"KI-Stimme","original":"Original","wavePlay":"Welle animieren","wavePause":"Animation anhalten","workshop":"Seminar Nr. ","audioLang":"Seminarsprache","play":"Abspielen","pause":"Pause","rewind":"10 s zurück","forward":"10 s vor","seek":"Position","speed":"Geschwindigkeit","share":"Link zu dieser Stelle kopieren","copied":"Link kopiert","failed":"Audio konnte nicht geladen werden.","loading":"Audio wird geladen…","retry":"Ersatzaufnahme wird geladen…","transcript":"Transkript","single":"Nur einen Satz","searchOne":"Im Seminar suchen","search":"In beiden Seminaren suchen","empty":"Keine Treffer","notice":"Archivaufnahme. Transkript und Übersetzung können Fehler enthalten.","subject":"Anfrage zur Vertonung","template":"Hallo Alexrenat! Wie bekomme ich die vollständige Aufnahme von Seminar Nr. {id} auf {lang}?","copiedText":"Text kopiert","selectText":"Markierten Text kopieren","message":"Deine Nachricht","pitch":"Schick Titel oder Link und die gewünschte Sprache.","01":"Es gibt keine Belege dafür, dass eine Diät Krebs heilen kann."}</script>
   <script defer src="../languages.js?v=176062244d"></script>
   <script defer src="../tracks.js?v=c30c861757"></script>
   <script defer src="../page.js?v=ba8599bdba"></script>
-  <script defer src="../player.js?v=7c1da06a4f"></script>
+  <script defer src="../player.js?v=f8f8bf6a68"></script>
   <script defer src="../contact.js?v=f163dd38a6"></script>
   <noscript><style>.compose-main{display:none!important}body:not([data-track]) :is(.transcript-head,.note),.choice,.dock,.transcript-head label,.search,#tracks button{display:none}</style></noscript>
 </head>
@@ -83,22 +83,22 @@
       <a id="suggest" hidden></a>
       <details class="language-menu">
         <summary aria-label="Seitensprache · Deutsch">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
-          DE <span aria-hidden="true">⌄</span>
+          <img class="flag" width="20" height="15" alt="" src="../flags/de.svg">
+          DE <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div>
-        <a lang="ru" hreflang="ru" href="../">Русский</a>
-        <a lang="en" hreflang="en" href="../en/">English</a>
-        <a lang="ar" hreflang="ar" href="../ar/">العربية</a>
-        <a lang="zh" hreflang="zh" href="../zh/">简体中文</a>
-        <a lang="hr" hreflang="hr" href="../hr/">Hrvatski</a>
-        <a lang="fr" hreflang="fr" href="../fr/">Français</a>
-        <a lang="de" hreflang="de" href="../de/" aria-current="page">Deutsch</a>
-        <a lang="hi" hreflang="hi" href="../hi/">हिन्दी</a>
-        <a lang="no" hreflang="no" href="../no/">Norsk bokmål</a>
-        <a lang="pt" hreflang="pt" href="../pt/">Português</a>
-        <a lang="sk" hreflang="sk" href="../sk/">Slovenčina</a>
-        <a lang="es" hreflang="es" href="../es/">Español</a>
+        <a lang="ru" hreflang="ru" href="../"><img class="flag" width="20" height="15" alt="" src="../flags/ru.svg"><bdi>Русский</bdi></a>
+        <a lang="en" hreflang="en" href="../en/"><img class="flag" width="20" height="15" alt="" src="../flags/us.svg"><bdi>English</bdi></a>
+        <a lang="ar" hreflang="ar" href="../ar/"><img class="flag" width="20" height="15" alt="" src="../flags/eg.svg"><bdi>العربية</bdi></a>
+        <a lang="zh" hreflang="zh" href="../zh/"><img class="flag" width="20" height="15" alt="" src="../flags/cn.svg"><bdi>简体中文</bdi></a>
+        <a lang="hr" hreflang="hr" href="../hr/"><img class="flag" width="20" height="15" alt="" src="../flags/hr.svg"><bdi>Hrvatski</bdi></a>
+        <a lang="fr" hreflang="fr" href="../fr/"><img class="flag" width="20" height="15" alt="" src="../flags/fr.svg"><bdi>Français</bdi></a>
+        <a lang="de" hreflang="de" href="../de/" aria-current="page"><img class="flag" width="20" height="15" alt="" src="../flags/de.svg"><bdi>Deutsch</bdi></a>
+        <a lang="hi" hreflang="hi" href="../hi/"><img class="flag" width="20" height="15" alt="" src="../flags/in.svg"><bdi>हिन्दी</bdi></a>
+        <a lang="no" hreflang="no" href="../no/"><img class="flag" width="20" height="15" alt="" src="../flags/no.svg"><bdi>Norsk bokmål</bdi></a>
+        <a lang="pt" hreflang="pt" href="../pt/"><img class="flag" width="20" height="15" alt="" src="../flags/pt.svg"><bdi>Português</bdi></a>
+        <a lang="sk" hreflang="sk" href="../sk/"><img class="flag" width="20" height="15" alt="" src="../flags/sk.svg"><bdi>Slovenčina</bdi></a>
+        <a lang="es" hreflang="es" href="../es/"><img class="flag" width="20" height="15" alt="" src="../flags/es.svg"><bdi>Español</bdi></a>
         </div>
       </details>
     </nav>
@@ -156,7 +156,10 @@
       </div>
       <div class="choice">
         <label for="versions">Seminarsprache</label>
-        <select id="versions"><option value="ru" data-name="Русский">Русский · KI-Stimme</option><option value="en" data-name="English">English · Original</option><option value="ar" data-name="العربية">العربية · Ton auf Englisch</option><option value="zh" data-name="简体中文">简体中文 · Ton auf Englisch</option><option value="hr" data-name="Hrvatski">Hrvatski · Ton auf Englisch</option><option value="fr" data-name="Français">Français · KI-Stimme</option><option value="de" data-name="Deutsch" selected>Deutsch · KI-Stimme</option><option value="hi" data-name="हिन्दी">हिन्दी · Ton auf Englisch</option><option value="no" data-name="Norsk bokmål">Norsk bokmål · Ton auf Englisch</option><option value="pt" data-name="Português">Português · Ton auf Englisch</option><option value="sk" data-name="Slovenčina">Slovenčina · Ton auf Englisch</option><option value="es" data-name="Español">Español · KI-Stimme</option></select>
+        <div class="version-field">
+          <select id="versions"><option value="ru" data-name="Русский" data-region="RU">Русский · KI-Stimme</option><option value="en" data-name="English" data-region="US">English · Original</option><option value="ar" data-name="العربية" data-region="EG">العربية · Ton auf Englisch</option><option value="zh" data-name="简体中文" data-region="CN">简体中文 · Ton auf Englisch</option><option value="hr" data-name="Hrvatski" data-region="HR">Hrvatski · Ton auf Englisch</option><option value="fr" data-name="Français" data-region="FR">Français · KI-Stimme</option><option value="de" data-name="Deutsch" data-region="DE" selected>Deutsch · KI-Stimme</option><option value="hi" data-name="हिन्दी" data-region="IN">हिन्दी · Ton auf Englisch</option><option value="no" data-name="Norsk bokmål" data-region="NO">Norsk bokmål · Ton auf Englisch</option><option value="pt" data-name="Português" data-region="PT">Português · Ton auf Englisch</option><option value="sk" data-name="Slovenčina" data-region="SK">Slovenčina · Ton auf Englisch</option><option value="es" data-name="Español" data-region="ES">Español · KI-Stimme</option></select>
+          <span class="chevron" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="dock">
         <audio preload="none"></audio>

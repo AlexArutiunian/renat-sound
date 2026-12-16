@@ -117,6 +117,7 @@
   function render() {
     const lang = document.documentElement.lang;
     ui = labels[lang];
+    $('#versions').dataset.recording = track;
     seek.max = length();
     $('#duration').textContent = time(Math.round(length()));
     for (const item of document.querySelectorAll('[data-label]')) {

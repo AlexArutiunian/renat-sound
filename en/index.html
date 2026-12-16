@@ -45,16 +45,18 @@
   </script>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=dd3bbb82d0">
+  <link rel="stylesheet" href="../style.css?v=1c4c5bbe7e">
   <script defer src="../tracks.js?v=8516e30ef7"></script>
   <script defer src="../page.js?v=988deb4ba9"></script>
-  <script defer src="../player.js?v=628509a6e4"></script>
-  <noscript><style>body:not([data-track]) :is(.transcript-head,.note),.choice,.dock,.transcript-head label,.search,#tracks button{display:none}</style></noscript>
+  <script defer src="../player.js?v=5d4f5150e3"></script>
+  <script defer src="../contact.js?v=20e0e7aac6"></script>
+  <noscript><style>.compose-main{display:none!important}body:not([data-track]) :is(.transcript-head,.note),.choice,.dock,.transcript-head label,.search,#tracks button{display:none}</style></noscript>
 </head>
 <body data-root="../">
   <div id="home">
   <header>
     <a class="brand" lang="en" href="../en/"><img src="../mark.svg" alt="" width="34" height="34">Renat Sound</a>
+    <a class="compose header-contact" href="#contact" data-compose="general">Contact</a>
     <nav aria-label="Page language">
       <a lang="ru" hreflang="ru" aria-label="Русский" href="../">RU</a>
       <a lang="en" hreflang="en" aria-label="English" href="../en/" aria-current="page">EN</a>
@@ -64,16 +66,27 @@
     <div class="intro">
       <p class="status">Audio library</p>
       <h1 lang="en">Renat <em>Sound</em></h1>
-      <p class="description">Alexrenat’s selection of books and lectures in any language.<br>Each voice is recreated by AI and checked by a human.</p>
+      <p class="description">Books and lectures selected by Alexrenat, in your language.<br>5-minute previews. <a class="compose" href="#contact" data-compose="general">Full version on request ↗</a></p>
       <a class="explore" href="#collection">
-        <span data-label="open">Explore the collection</span>
+        <span class="listen-label">Listen to previews</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
       </a>
     </div>
     <a class="wave" href="#collection" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
   </main>
   <footer>
-    <span lang="en">© 2026 Renat Sound</span>
+    <div class="home-links"><div class="socials">
+      <a href="https://t.me/alexrenat" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M21.5 2.8c.65-.24 1.2.13 1.03 1.1L19.1 20.1c-.2 1.03-.78 1.29-1.6.8l-5.3-3.9-2.55 2.47c-.28.28-.52.53-1.03.53l.38-5.4 9.84-8.88c.44-.38-.09-.6-.66-.22L6.03 13.16.8 11.52c-.96-.3-.98-.97.2-1.44z"/></svg><span>@alexrenat</span></a>
+      <a href="mailto:renatur1ife@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg><span>renatur1ife@gmail.com</span></a>
+      <a href="https://www.youtube.com/channel/UCX7TLVDiNS4wEXUE2rozZqA" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 12C1 4.5 1 4.5 12 4.5S23 4.5 23 12 23 19.5 12 19.5 1 19.5 1 12Zm9-3.8v7.6l6-3.8z"/></svg><span>YouTube</span></a>
+    </div><details class="support">
+      <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 20.5 3.8 12.4C-1 6.7 6.3.2 12 6.4 17.7.2 25 6.7 20.2 12.4Z"/></svg>Support</summary>
+      <div>
+        <a href="https://dalink.to/alexrenat" target="_blank" rel="noopener noreferrer">DALink <span>↗</span></a>
+        <a href="https://www.donationalerts.com/r/alexrenat" target="_blank" rel="noopener noreferrer">DonationAlerts <span>↗</span></a>
+        <a href="https://boosty.to/alexrenat" target="_blank" rel="noopener noreferrer">Boosty <span>↗</span></a>
+      </div>
+    </details></div>
     <button id="motion" hidden>
       <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
         <path class="pause" d="M4 2h2.5v12H4zm5.5 0H12v12H9.5z"/>
@@ -89,7 +102,7 @@
         <a class="back" href="#home">Back to top ↑</a>
       </div>
       <h2 id="artist" lang="en">Aajonus <em>Vonderplanitz</em></h2>
-      <p class="details">The first five minutes of two workshops. Choose a recording or open a transcript with timestamps.</p>
+      <p class="details">Two workshops with timestamped transcripts. Preview the first 5 minutes of each.</p>
       <div id="tracks">
         <div class="record">
           <button value="54" aria-pressed="true"><span><b>Workshop #54</b><small>June 22, 2013</small></span><i>5:00</i></button>
@@ -132,6 +145,7 @@
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M7 11l-2 2a4.25 4.25 0 0 0 6 6l2-2m4-4 2-2a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
           </button>
         </div>
+        <div class="preview-bar"><span>5-minute preview</span><a class="compose" href="#contact" data-compose="full">Request full version ↗</a></div>
         <p id="message" role="status"></p>
       </div>
       <div class="transcript-head">
@@ -145,8 +159,43 @@
 
       <p class="note"><span data-label="notice">Archive recording. The transcript and translation may contain errors.</span> <a id="context" target="_blank" rel="noopener noreferrer" href="https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism">WHO found no causal link between vaccines and autism.</a></p>
       <div id="lines" data-nosnippet></div>
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-row">
+          <div><h2 id="contact-title">Need a recording?</h2><p>Send a title or link and the language you’d like.</p></div>
+          <a class="compose compose-main" href="#contact" data-compose="general">Contact Alexrenat ↗</a>
+        </div>
+        <div class="contact-row"><div class="socials">
+      <a href="https://t.me/alexrenat" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M21.5 2.8c.65-.24 1.2.13 1.03 1.1L19.1 20.1c-.2 1.03-.78 1.29-1.6.8l-5.3-3.9-2.55 2.47c-.28.28-.52.53-1.03.53l.38-5.4 9.84-8.88c.44-.38-.09-.6-.66-.22L6.03 13.16.8 11.52c-.96-.3-.98-.97.2-1.44z"/></svg><span>@alexrenat</span></a>
+      <a href="mailto:renatur1ife@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg><span>renatur1ife@gmail.com</span></a>
+      <a href="https://www.youtube.com/channel/UCX7TLVDiNS4wEXUE2rozZqA" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 12C1 4.5 1 4.5 12 4.5S23 4.5 23 12 23 19.5 12 19.5 1 19.5 1 12Zm9-3.8v7.6l6-3.8z"/></svg><span>YouTube</span></a>
+    </div><details class="support">
+      <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 20.5 3.8 12.4C-1 6.7 6.3.2 12 6.4 17.7.2 25 6.7 20.2 12.4Z"/></svg>Support</summary>
+      <div>
+        <a href="https://dalink.to/alexrenat" target="_blank" rel="noopener noreferrer">DALink <span>↗</span></a>
+        <a href="https://www.donationalerts.com/r/alexrenat" target="_blank" rel="noopener noreferrer">DonationAlerts <span>↗</span></a>
+        <a href="https://boosty.to/alexrenat" target="_blank" rel="noopener noreferrer">Boosty <span>↗</span></a>
+      </div>
+    </details></div>
+      </section>
       <a class="back" href="#collection">Back to workshops ↑</a>
     </div>
   </section>
+  <dialog id="compose" aria-labelledby="compose-title">
+    <div class="compose-head"><span class="eyebrow" lang="en">Renat Sound</span><button type="button" aria-label="Close" id="dismiss"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <h2 id="compose-title">Contact Alexrenat</h2>
+    <p>Request the full recording or suggest another book or lecture. Tell me which language you’d like.</p>
+    <div class="draft-label"><label for="draft">Your message</label><button type="button" id="copy-draft">Copy message</button></div>
+    <textarea id="draft" rows="4" maxlength="600" placeholder="Hi Alexrenat! I’d like to request a recording."></textarea>
+    <div class="destinations">
+      <a id="send-tg" href="https://t.me/alexrenat" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M21.5 2.8c.65-.24 1.2.13 1.03 1.1L19.1 20.1c-.2 1.03-.78 1.29-1.6.8l-5.3-3.9-2.55 2.47c-.28.28-.52.53-1.03.53l.38-5.4 9.84-8.88c.44-.38-.09-.6-.66-.22L6.03 13.16.8 11.52c-.96-.3-.98-.97.2-1.44z"/></svg>Telegram</a>
+      <a id="send-mail" href="mailto:renatur1ife@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg>Email</a>
+    </div>
+    <p id="draft-hint" role="status">Your draft will open in the app you choose. Send it there.</p>
+    <div class="socials">
+      <a href="https://t.me/alexrenat" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M21.5 2.8c.65-.24 1.2.13 1.03 1.1L19.1 20.1c-.2 1.03-.78 1.29-1.6.8l-5.3-3.9-2.55 2.47c-.28.28-.52.53-1.03.53l.38-5.4 9.84-8.88c.44-.38-.09-.6-.66-.22L6.03 13.16.8 11.52c-.96-.3-.98-.97.2-1.44z"/></svg><span>@alexrenat</span></a>
+      <a href="mailto:renatur1ife@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg><span>renatur1ife@gmail.com</span></a>
+      <a href="https://www.youtube.com/channel/UCX7TLVDiNS4wEXUE2rozZqA" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 12C1 4.5 1 4.5 12 4.5S23 4.5 23 12 23 19.5 12 19.5 1 19.5 1 12Zm9-3.8v7.6l6-3.8z"/></svg><span>YouTube</span></a>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -282,3 +282,111 @@ noscript audio { max-width: 100% }
   .record a { flex-direction: column; font-size: 13px; flex-grow: 1; align-items: flex-start }
   .record a small { font-size: 12px }
 }
+
+/* Contact and recording requests */
+.compose { color: var(--rust); font-weight: 680; text-decoration: none }
+.compose:hover { text-decoration: underline }
+.header-contact { margin: 0 clamp(12px,2.4vw,36px) 0 auto; color: inherit; font-size: 14px; padding-block: 10px }
+.home-links, .socials, .socials a, .support summary, .preview-bar, .contact-row,
+.compose-head, .draft-label, .destinations, .destinations a {
+  display: flex; align-items: center;
+}
+.home-links { gap: clamp(20px,3vw,50px); font-weight: 650; color: #63534b; font-size: 14px }
+.socials { flex-wrap: wrap; column-gap: clamp(16px,2.5vw,36px); font-weight: 620; font-size: 14px }
+.socials a, .support summary { gap: 8px; text-decoration: none; min-height: 36px }
+.socials a:hover, .support summary:hover { color: var(--rust) }
+.socials svg, .support svg { flex: none; color: var(--rust) }
+.support { position: relative; font-size: 14px; font-weight: 660; color: var(--rust) }
+.support summary { cursor: pointer; list-style: none }
+.support summary::-webkit-details-marker { display:none }
+.support[open] svg { fill: currentColor }
+.support > div {
+  position: absolute; z-index: 4; bottom: calc(100% + 6px); right: 0; min-width: 192px;
+  padding: 6px; background: #fffcf6; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 10px 32px #49311a1a;
+}
+.support a { display: flex; justify-content: space-between; gap: 14px; border-radius: 10px; text-decoration: none; padding: 12px; color: #342721 }
+.support a:hover { background: #fce8d7 }
+.support a span { color: var(--rust) }
+.preview-bar { margin: 10px 4px 0; gap: 8px; justify-content: space-between; color: #695b52; font-size: 14px; font-weight: 550 }
+.preview-bar .compose { padding-block: 4px }
+.contact-section { margin: 36px 0 26px; border-block: 1px solid var(--line); padding: 26px 0 18px }
+.contact-row, .draft-label, .compose-head { justify-content: space-between; gap: 14px; flex-wrap: wrap }
+.contact-row + .contact-row { margin-top: 20px; color: #63534b }
+.contact-section h2, #compose h2 { font: 730 clamp(23px,3vw,30px)/1.2 Manrope,sans-serif; margin: 0 0 8px; letter-spacing: -.04em }
+.contact-section p, #compose p { line-height: 1.55; color: #695b52; font-size: 15px }
+.compose-main, .destinations a {
+  border-radius: 30px; background: #b9451c; color: #fffaf1;
+  padding: 14px 22px; font-size: 15px; font-weight: 690; text-decoration: none;
+}
+.compose-main:hover, .destinations a:hover { background: #923310; text-decoration: none }
+.contact-section + .next-record { border: none; padding-top: 0 }
+#compose {
+  padding: 24px 30px 22px; width: min(510px, 100% - 28px); max-height: 90svh;
+  color: #342721; background: #faf7ef; border: 1px solid #fffaf1; border-radius: 26px;
+  box-shadow: 0 16px 70px #33180225; overscroll-behavior: contain;
+}
+#compose::backdrop { background: #23150d70; backdrop-filter: blur(4px) }
+html:has(#compose[open]) { overflow: hidden }
+.compose-head { margin: -4px -8px 8px 0 }
+#dismiss { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line) }
+.draft-label { min-height: 28px; font-weight: 700; font-size: 14px; margin: 17px 0 6px }
+#copy-draft { color: var(--rust); font-weight: 650; font-size: 13px; padding: 5px 0 }
+#copy-draft:disabled { display: none }
+#draft {
+  width: 100%; display: block; resize: vertical; min-height: 102px; border-radius: 14px;
+  color: inherit; border: 1px solid #d5c9b9; padding: 13px 15px;
+  background: #fffdf8; font: 500 16px/1.5 Manrope,sans-serif;
+}
+.destinations { gap: 10px; margin: 18px 0 10px }
+.destinations a { flex: 1; justify-content: center; gap: 9px; padding: 13px 6px; border: 1px solid transparent }
+#send-mail { color: #342721; border-color: #cabbab; background: transparent }
+#send-mail:hover { background: #ede6d9 }
+#compose #draft-hint { font-size: 13px; min-height: 21px }
+#compose .socials { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); justify-content: space-between; gap: 0 12px; font-size: 13px }
+#compose .socials a { gap: 5px }
+#compose .socials svg { width: 16px }
+@media (max-width: 760px) {
+  .home-links { gap: 12px; flex-wrap: wrap; min-width: 0 }
+  .home-links .socials { gap: 16px }
+  .home-links .socials a { min-width: 24px; justify-content: center }
+  .home-links .socials svg { width: 21px; height: 21px }
+  .home-links .socials span { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; white-space: nowrap }
+  .support { font-size: 13px }
+  .support summary { gap: 6px }
+  .contact-row .support > div { left: 0; right: auto }
+  .contact-row + .contact-row { flex-direction: column; align-items: start; gap: 6px }
+  .contact-row .socials { gap: 2px 18px }
+  #motion { flex: none }
+}
+@media (max-width: 600px) {
+  .header-contact { font-size: 13px }
+  .preview-bar { font-size: clamp(11px,3vw,13px); margin: 6px 1px 0; gap: 4px }
+  #compose { padding: 18px 20px }
+  #compose p, .contact-section p { font-size: 14px }
+  #compose .socials { justify-content: flex-start; gap: 0 16px }
+  .contact-section { margin-top: 20px }
+  .contact-row .socials { flex-direction: column; align-items: start }
+  .draft-label { gap: 6px; margin-top: 14px }
+  .destinations a { font-size: 14px; gap: 6px }
+}
+@media (max-width: 375px) {
+  .header-contact { margin-right: 9px; font-size: 12px }
+  header .brand { font-size: 14px; gap: 4px }
+  nav a { width: 33px }
+  #compose { padding: 14px 15px }
+  #compose .socials { font-size: 12px }
+  .draft-label, #copy-draft { font-size: 12px }
+  .preview-bar { font-size: 11px }
+  .home-links .socials { gap: 10px }
+}
+.description .compose { display: inline-block; white-space: nowrap }
+.home-links .socials a { position: relative }
+@media (max-width: 485px) {
+  #compose .socials { display: grid; grid-template-columns: auto auto; justify-content: space-between }
+  #compose .socials a[href^="mailto"] { grid-row: 2; grid-column: 1 / -1 }
+}
+@media (max-width: 374px) {
+  #draft { min-height: 148px }
+  .contact-row .socials { align-items: flex-start }
+}

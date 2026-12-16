@@ -45,15 +45,17 @@
   </script>
   <link rel="icon" href="../../mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../style.css?v=dd3bbb82d0">
+  <link rel="stylesheet" href="../../style.css?v=1c4c5bbe7e">
   <script defer src="../../tracks.js?v=8516e30ef7"></script>
 
-  <script defer src="../../player.js?v=628509a6e4"></script>
-  <noscript><style>body:not([data-track]) :is(.transcript-head,.note),.choice,.dock,.transcript-head label,.search,#tracks button{display:none}</style></noscript>
+  <script defer src="../../player.js?v=5d4f5150e3"></script>
+  <script defer src="../../contact.js?v=20e0e7aac6"></script>
+  <noscript><style>.compose-main{display:none!important}body:not([data-track]) :is(.transcript-head,.note),.choice,.dock,.transcript-head label,.search,#tracks button{display:none}</style></noscript>
 </head>
 <body data-root="../../" data-track="01">
   <header>
     <a class="brand" lang="en" href="../../"><img src="../../mark.svg" alt="" width="34" height="34">Renat Sound</a>
+    <a class="compose header-contact" href="#contact" data-compose="general">Контакты</a>
     <nav aria-label="Язык страницы">
       <a lang="ru" hreflang="ru" aria-label="Русский" href="../../aajonus-vonderplanitz/seminar-1/" aria-current="page">RU</a>
       <a lang="en" hreflang="en" aria-label="English" href="../../en/aajonus-vonderplanitz/workshop-1/">EN</a>
@@ -100,6 +102,7 @@
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M7 11l-2 2a4.25 4.25 0 0 0 6 6l2-2m4-4 2-2a4.25 4.25 0 0 0-6-6l-2 2"/></svg>
           </button>
         </div>
+        <div class="preview-bar"><span>Первые 5 минут</span><a class="compose" href="#contact" data-compose="full">Запросить полную версию ↗</a></div>
         <p id="message" role="status"></p>
       </div>
       <div class="transcript-head">
@@ -149,11 +152,46 @@
         <p><time datetime="PT232.3S">3:52</time> На месте разреза, вот отсюда и досюда, образовался келоидный рубец. То есть это опухоль, но без признаков злокачественности.</p>
         <p><time datetime="PT241.73S">4:01</time> Ведь там нет раковых гормонов, раковой ткани и раковых клеток.</p>
         <p><time datetime="PT245.84S">4:05</time> Но в диаметре этот рубец достиг почти двух дюймов. В разных местах от одного и трёх четвертей до двух дюймов. И примерно от половины до трёх четвертей дюйма…</p></div>
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-row">
+          <div><h2 id="contact-title">Нужна озвучка?</h2><p>Пришлите название или ссылку и укажите язык.</p></div>
+          <a class="compose compose-main" href="#contact" data-compose="general">Написать Alexrenat ↗</a>
+        </div>
+        <div class="contact-row"><div class="socials">
+      <a href="https://t.me/alexrenat" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M21.5 2.8c.65-.24 1.2.13 1.03 1.1L19.1 20.1c-.2 1.03-.78 1.29-1.6.8l-5.3-3.9-2.55 2.47c-.28.28-.52.53-1.03.53l.38-5.4 9.84-8.88c.44-.38-.09-.6-.66-.22L6.03 13.16.8 11.52c-.96-.3-.98-.97.2-1.44z"/></svg><span>@alexrenat</span></a>
+      <a href="mailto:renatur1ife@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg><span>renatur1ife@gmail.com</span></a>
+      <a href="https://www.youtube.com/channel/UCX7TLVDiNS4wEXUE2rozZqA" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 12C1 4.5 1 4.5 12 4.5S23 4.5 23 12 23 19.5 12 19.5 1 19.5 1 12Zm9-3.8v7.6l6-3.8z"/></svg><span>YouTube</span></a>
+    </div><details class="support">
+      <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 20.5 3.8 12.4C-1 6.7 6.3.2 12 6.4 17.7.2 25 6.7 20.2 12.4Z"/></svg>Поддержать</summary>
+      <div>
+        <a href="https://dalink.to/alexrenat" target="_blank" rel="noopener noreferrer">DALink <span>↗</span></a>
+        <a href="https://www.donationalerts.com/r/alexrenat" target="_blank" rel="noopener noreferrer">DonationAlerts <span>↗</span></a>
+        <a href="https://boosty.to/alexrenat" target="_blank" rel="noopener noreferrer">Boosty <span>↗</span></a>
+      </div>
+    </details></div>
+      </section>
       <div class="next-record">
         <a href="../../#collection">← К семинарам</a>
         <a href="../../aajonus-vonderplanitz/seminar-54/">Семинар №54 · Детство и школа →</a>
       </div>
     </div>
   </main>
+  <dialog id="compose" aria-labelledby="compose-title">
+    <div class="compose-head"><span class="eyebrow" lang="en">Renat Sound</span><button type="button" aria-label="Закрыть" id="dismiss"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <h2 id="compose-title">Написать Alexrenat</h2>
+    <p>Можно запросить полную запись или предложить другую книгу или лекцию. Укажите нужный язык.</p>
+    <div class="draft-label"><label for="draft">Ваше сообщение</label><button type="button" id="copy-draft">Скопировать текст</button></div>
+    <textarea id="draft" rows="4" maxlength="600" placeholder="Здравствуйте, Alexrenat! Хочу заказать озвучку."></textarea>
+    <div class="destinations">
+      <a id="send-tg" href="https://t.me/alexrenat" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M21.5 2.8c.65-.24 1.2.13 1.03 1.1L19.1 20.1c-.2 1.03-.78 1.29-1.6.8l-5.3-3.9-2.55 2.47c-.28.28-.52.53-1.03.53l.38-5.4 9.84-8.88c.44-.38-.09-.6-.66-.22L6.03 13.16.8 11.52c-.96-.3-.98-.97.2-1.44z"/></svg>Telegram</a>
+      <a id="send-mail" href="mailto:renatur1ife@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg>По почте</a>
+    </div>
+    <p id="draft-hint" role="status">Откроется черновик. Отправьте его в выбранном приложении.</p>
+    <div class="socials">
+      <a href="https://t.me/alexrenat" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M21.5 2.8c.65-.24 1.2.13 1.03 1.1L19.1 20.1c-.2 1.03-.78 1.29-1.6.8l-5.3-3.9-2.55 2.47c-.28.28-.52.53-1.03.53l.38-5.4 9.84-8.88c.44-.38-.09-.6-.66-.22L6.03 13.16.8 11.52c-.96-.3-.98-.97.2-1.44z"/></svg><span>@alexrenat</span></a>
+      <a href="mailto:renatur1ife@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></svg><span>renatur1ife@gmail.com</span></a>
+      <a href="https://www.youtube.com/channel/UCX7TLVDiNS4wEXUE2rozZqA" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 12C1 4.5 1 4.5 12 4.5S23 4.5 23 12 23 19.5 12 19.5 1 19.5 1 12Zm9-3.8v7.6l6-3.8z"/></svg><span>YouTube</span></a>
+    </div>
+  </dialog>
 </body>
 </html>

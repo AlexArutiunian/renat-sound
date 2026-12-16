@@ -46,7 +46,8 @@
   let ui, position = 0, current = 0, stopAt = null, stopTimer, feedback;
   const time = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2, '0');
   const key = text => text.toLowerCase().replaceAll('ё', 'е');
-  const start = index => transcripts[track][index]?.[version][0] ?? 300;
+  const length = () => durations[track][version];
+  const start = index => transcripts[track][index]?.[version][0] ?? length();
   const title = id => ui.workshop + Number(id);
 
   function label(element, text) {
@@ -63,10 +64,10 @@
     label($('#toggle'), running() ? ui.pause : ui.play);
   }
   function updatePosition(seconds) {
-    position = Math.min(300, Math.max(0, seconds));
+    position = Math.min(length(), Math.max(0, seconds));
     seek.value = position;
-    seek.style.setProperty('--played', position/3 + '%');
-    $('#elapsed').textContent = time(position);
+    seek.style.setProperty('--played', position*100/length() + '%');
+    $('#elapsed').textContent = time(position === length() ? Math.round(position) : position);
     seek.setAttribute('aria-valuetext', time(position));
     current = transcripts[track].findLastIndex(line => line[version][0] <= position);
     for (const row of lines.querySelectorAll('button')) {
@@ -114,12 +115,15 @@
   function render() {
     const lang = document.documentElement.lang;
     ui = labels[lang];
+    seek.max = length();
+    $('#duration').textContent = time(Math.round(length()));
     for (const item of document.querySelectorAll('[data-label]')) {
       item.textContent = ui[item.dataset.label];
       item.lang = lang;
     }
     for (const button of trackButtons) {
       button.setAttribute('aria-pressed', button.value === track);
+      button.querySelector('i').textContent = time(Math.round(durations[button.value][version]));
       button.querySelector('b').textContent = title(button.value);
       button.querySelector('small').textContent = new Date(dates[button.value]).toLocaleDateString(lang, {
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
@@ -160,8 +164,8 @@
     if (resume) play();
   }
   async function play() {
-    if (position >= 300) jump(0, false);
-    const src = 'audio/' + track + '-' + version + '.mp3' + (location.protocol === 'file:' ? '' : '?v=1');
+    if (position >= length()) jump(0, false);
+    const src = 'audio/' + track + '-' + version + '.mp3' + (location.protocol === 'file:' ? '' : '?v=2');
     if (audio.error) unload();
     if (single.checked && !objectUrl && location.protocol !== 'file:') {
       const [, , first, last, base] = transcripts[track][current][version];
@@ -229,7 +233,7 @@
   audio.ontimeupdate = audio.onplaying = audio.onseeked = audio.onratechange = tick;
   audio.onplay = audio.onpause = updateButton;
   audio.onended = () => {
-    const end = stopAt ?? 300;
+    const end = stopAt ?? length();
     if (objectUrl) unload();
     updatePosition(end);
   };
@@ -278,7 +282,7 @@
   };
   function openLink() {
     const match = location.hash.match(/^#(54|01)\/(en|ru)\/(\d{1,3}(?:\.\d{1,2})?)$/);
-    if (!match || +match[3] > 300) return;
+    if (!match || +match[3] > durations[match[1]][match[2]]) return;
     explicitLanguage = true;
     query.value = '';
     change(match[1], match[2], +match[3], false);

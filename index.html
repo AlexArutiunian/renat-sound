@@ -27,14 +27,14 @@
   </script>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="tracks.js"></script>
+  <script defer src="tracks.js?v=2"></script>
   <script defer src="page.js?v=2"></script>
-  <script defer src="player.js"></script>
+  <script defer src="player.js?v=2"></script>
 </head>
 <body>
   <div id="home">
   <header>
-    <div class="brand" lang="en"><img src="mark.svg" alt="" width="34" height="34">Renat Sound</div>
+    <div class="brand" lang="en"><img src="mark.svg?v=2" alt="" width="34" height="34">Renat Sound</div>
     <nav aria-label="Язык" hidden>
       <button lang="ru" aria-label="Русский" aria-pressed="true" value="ru">RU</button>
       <button lang="en" aria-label="English" aria-pressed="false" value="en">EN</button>
@@ -96,7 +96,7 @@
           <div class="timeline">
             <span id="elapsed">0:00</span>
             <input id="seek" type="range" min="0" max="300" value="0" step=".1">
-            <span>5:00</span>
+            <span id="duration">5:00</span>
           </div>
           <select id="speed">
             <option value="0.75">0.75×</option><option value="1" selected>1×</option>

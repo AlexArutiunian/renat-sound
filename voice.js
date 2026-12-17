@@ -33,6 +33,14 @@
     row.className='rs-actions';
     explore.before(row);row.append(explore,launch);
   } else $('.workshop .format').after(launch);
+  const synthetic={
+    ru:'Голос Ааджонуса воссоздан с помощью ИИ',en:'AI recreation of Aajonus’s voice',
+    de:'KI-Nachbildung der Stimme von Aajonus',fr:'Voix d’Aajonus recréée par IA',
+    es:'Voz de Aajonus recreada con IA',pt:'Voz de Aajonus recriada por IA',
+    no:'Stemmen til Aajonus er gjenskapt med KI',hr:'Glas Aajonusa rekonstruiran je pomoću AI-ja',
+    sk:'Hlas Aajonusa vytvorený pomocou AI',zh:'AI 还原的 Aajonus 声音',
+    ar:'صوت أجونوس مُعاد إنشاؤه بالذكاء الاصطناعي',hi:'एआई से बनाई गई Aajonus की आवाज़'
+  };
   const panel=document.createElement('dialog');
   panel.className='rs-panel';
   panel.setAttribute('aria-labelledby','rs-title');
@@ -42,10 +50,11 @@
     <div class="rs-top"><span>${wave} Renat Sound</span><button aria-label="${close}" id="rs-close">×</button></div>
     <h2 id="rs-title"></h2>
     <div id="rs-studio">
+      <p id="rs-synthetic">${synthetic[lang]||synthetic.en}</p>
       <div class="rs-editor"><textarea dir="auto" aria-label="${title}" id="rs-text" placeholder="${placeholder}"></textarea>
       <div class="rs-meta"><button id="rs-auth"></button><span id="rs-count" dir="ltr"></span></div></div>
       <div class="rs-controls">
-        <select id="rs-voice" aria-label="${voice}"><option value="ru">Русский · Дмитрий</option><option value="en">English · LJ</option></select>
+        <select id="rs-voice" aria-label="${voice}"><option value="aajonus-ru">Ааджонус · RU</option><option value="aajonus-en">Aajonus · EN</option><option value="ru">Дмитрий · RU</option><option value="en">LJ · EN</option></select>
         <button id="rs-read" class="rs-primary">${wave}<span>${read}</span></button>
       </div>
       <p id="rs-plan"></p>
@@ -68,6 +77,9 @@
     try{if(value) sessionStorage.setItem(key,JSON.stringify(value));else sessionStorage.removeItem(key)}catch{}
   }
   function render(){
+    const isLecture=select.value.startsWith('aajonus-');
+    $('#rs-synthetic').hidden=!isLecture;
+    result.querySelector('a').download=isLecture?'Renat-Sound-Aajonus-AI.mp3':'Renat-Sound.mp3';
     const n=Array.from(text.value.trim()).length,max=session?5000:180,daily=session?100:3;
     account.lastChild.textContent=session?.login||signIn;
     account.setAttribute('aria-label',account.lastChild.textContent);
@@ -150,10 +162,10 @@
     }catch(e){error.textContent=[401,422].includes(e.status)?wrong:e.status===429?busy:offline}
     finally{pending=false;$('#rs-password').value='';render()}
   };
-  select.value=lang==='ru'?'ru':'en';
-  select.onchange=()=>{manual=true;clearAudio()};
+  select.value=lang==='ru'?'aajonus-ru':'aajonus-en';
+  select.onchange=()=>{manual=true;clearAudio();error.textContent='';render()};
   text.oninput=()=>{
-    if(!manual)select.value=/[а-яё]/i.test(text.value)?'ru':/[a-z]/i.test(text.value)?'en':lang==='ru'?'ru':'en';
+    if(!manual)select.value=/[а-яё]/i.test(text.value)?'aajonus-ru':/[a-z]/i.test(text.value)?'aajonus-en':lang==='ru'?'aajonus-ru':'aajonus-en';
     clearAudio();error.textContent='';render();
   };
   go.onclick=async()=>{
@@ -165,6 +177,7 @@
       if(panel.open){audio.play().catch(()=>{});result.scrollIntoView({block:'nearest'})}
     }catch(e){
       if(e.status===401){save(null);mode(true)}
+      else if(e.detail==='voice_busy')error.textContent=lang==='ru'?'Голос Ааджонуса сейчас недоступен. Попробуйте позже или выберите другой голос.':lang==='en'?'Aajonus’s voice is unavailable. Try later or choose another voice.':busy;
       else error.textContent=e.status===422?shorter:e.detail==='busy'?busy:e.status===429?quota:offline;
     }finally{pending=false;render()}
   };

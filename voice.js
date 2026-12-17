@@ -1,0 +1,174 @@
+(() => {
+  const lang = document.documentElement.lang;
+  const words = {
+    ru:'Озвучить текст|Войти|Выйти|Вставьте или напишите текст…|Озвучить|Озвучиваю…|Скачать MP3|Логин|Пароль|Без входа|Тот же логин и пароль, что в Abassu Chat.|знаков|Осталось|Закрыть|Голос|Проверьте логин и пароль.|Лимит исчерпан. Попробуйте позже.|Сервис занят. Повторите через минуту.|Сократите текст или упростите запись чисел.|Не удалось подключиться. Попробуйте ещё раз.',
+    en:'Text to speech|Sign in|Sign out|Type or paste text…|Read aloud|Generating…|Download MP3|Username|Password|Continue as guest|Use your Abassu Chat username and password.|characters|Remaining|Close|Voice|Check your username and password.|Limit reached. Try again later.|Busy. Try again in a minute.|Shorten your text or simplify numbers.|Connection failed. Please try again.',
+    de:'Text vorlesen|Anmelden|Abmelden|Text eingeben oder einfügen…|Vorlesen|Lädt…|MP3 herunterladen|Benutzername|Passwort|Als Gast|Mit den Zugangsdaten von Abassu Chat anmelden.|Zeichen|Übrig|Schließen|Stimme|Zugangsdaten prüfen.|Limit erreicht. Später versuchen.|Belegt. In einer Minute erneut versuchen.|Text kürzen.|Verbindung fehlgeschlagen. Erneut versuchen.',
+    fr:'Lire un texte|Connexion|Déconnexion|Écrivez ou collez du texte…|Écouter|Création…|Télécharger le MP3|Identifiant|Mot de passe|Continuer sans compte|Utilisez vos identifiants Abassu Chat.|caractères|Restant|Fermer|Voix|Vérifiez vos identifiants.|Limite atteinte. Réessayez plus tard.|Service occupé. Réessayez dans une minute.|Raccourcissez le texte.|Connexion impossible. Réessayez.',
+    es:'Leer texto|Entrar|Salir|Escribe o pega el texto…|Escuchar|Generando…|Descargar MP3|Usuario|Contraseña|Sin cuenta|Usa tu usuario y contraseña de Abassu Chat.|caracteres|Disponibles|Cerrar|Voz|Comprueba tus datos.|Límite alcanzado. Inténtalo más tarde.|Ocupado. Vuelve en un minuto.|Acorta el texto.|Error de conexión. Inténtalo de nuevo.',
+    pt:'Ler texto|Entrar|Sair|Digite ou cole o texto…|Ouvir|Gerando…|Baixar MP3|Usuário|Senha|Sem conta|Use seu usuário e senha do Abassu Chat.|caracteres|Restam|Fechar|Voz|Verifique seus dados.|Limite atingido. Tente mais tarde.|Ocupado. Tente em um minuto.|Encurte o texto.|Falha na conexão. Tente novamente.',
+    no:'Les opp tekst|Logg inn|Logg ut|Skriv eller lim inn tekst…|Les opp|Lager lyd…|Last ned MP3|Brukernavn|Passord|Som gjest|Bruk ditt brukernavn og passord fra Abassu Chat.|tegn|Igjen|Lukk|Stemme|Sjekk brukernavn og passord.|Grensen er nådd. Prøv senere.|Opptatt. Prøv om et minutt.|Forkort teksten.|Tilkobling mislyktes. Prøv igjen.',
+    hr:'Čitanje teksta|Prijava|Odjava|Unesite ili zalijepite tekst…|Čitaj|Obrada…|Preuzmi MP3|Korisničko ime|Lozinka|Kao gost|Upotrijebite podatke za prijavu iz Abassu Chata.|znakova|Preostalo|Zatvori|Glas|Provjerite podatke za prijavu.|Dosegnut limit. Pokušajte kasnije.|Zauzeto. Pokušajte za minutu.|Skratite tekst.|Pokušajte ponovno.',
+    sk:'Čítať text|Prihlásiť sa|Odhlásiť sa|Napíšte alebo vložte text…|Prečítať|Spracovanie…|Stiahnuť MP3|Meno|Heslo|Ako hosť|Použite meno a heslo z Abassu Chat.|znakov|Zostáva|Zavrieť|Hlas|Skontrolujte prihlasovacie údaje.|Limit dosiahnutý. Skúste neskôr.|Obsadené. Skúste o minútu.|Skráťte text.|Skúste znova.',
+    zh:'文字转语音|登录|退出|输入或粘贴文本…|朗读|生成中…|下载 MP3|用户名|密码|游客模式|使用 Abassu Chat 的用户名和密码。|字符|剩余|关闭|声音|请检查用户名和密码。|已达上限，请稍后再试。|服务繁忙，请稍后再试。|请缩短文本。|连接失败，请重试。',
+    ar:'قراءة النص|دخول|خروج|اكتب النص أو الصقه…|استمع|جارٍ التحضير…|تحميل MP3|اسم المستخدم|كلمة المرور|المتابعة كضيف|استخدم اسم المستخدم وكلمة المرور لحساب Abassu Chat.|حرف|المتبقي|إغلاق|الصوت|تحقق من بيانات الدخول.|تم بلوغ الحد. حاول لاحقًا.|الخدمة مشغولة. حاول بعد دقيقة.|اختصر النص.|تعذر الاتصال. حاول مرة أخرى.',
+    hi:'पाठ सुनें|लॉग इन|लॉग आउट|पाठ लिखें या पेस्ट करें…|सुनें|बन रहा है…|MP3 डाउनलोड करें|यूज़रनेम|पासवर्ड|अतिथि के रूप में|Abassu Chat का यूज़रनेम और पासवर्ड इस्तेमाल करें।|अक्षर|शेष|बंद करें|आवाज़|लॉगिन विवरण जाँचें।|सीमा पूरी हुई। बाद में कोशिश करें।|एक मिनट बाद कोशिश करें।|पाठ छोटा करें।|फिर से कोशिश करें।'
+  };
+  const [title,signIn,signOut,placeholder,read,working,download,login,password,guest,info,chars,left,close,voice,wrong,quota,busy,shorter,offline]=(words[lang]||words.en).split('|');
+  const $ = sel => document.querySelector(sel);
+  const api = 'https://endeared-railroad-scored.ngrok-free.dev/sound-api';
+  const allowed = ['https://renatsound.github.io','https://renatsound.pages.dev'];
+  const canonical = document.querySelector('link[rel=canonical]').href;
+  const wave = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6"/></svg>';
+  const account = document.createElement('button');
+  account.className='rs-account';
+  account.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><span></span>';
+  $('header nav').before(account);
+  const launch = document.createElement('button');
+  launch.className='rs-open';
+  launch.innerHTML=wave+title;
+  const explore=$('.explore');
+  if(explore){
+    const row=document.createElement('div');
+    row.className='rs-actions';
+    explore.before(row);row.append(explore,launch);
+  } else $('.workshop .format').after(launch);
+  const panel=document.createElement('dialog');
+  panel.className='rs-panel';
+  panel.setAttribute('aria-labelledby','rs-title');
+  const upgrade=lang==='ru'?'Войти · до 1 000 знаков':signIn+' · 1 000 '+chars;
+  const period=lang==='ru'?'24 ч':'24 h';
+  panel.innerHTML=`
+    <div class="rs-top"><span>${wave} Renat Sound</span><button aria-label="${close}" id="rs-close">×</button></div>
+    <h2 id="rs-title"></h2>
+    <div id="rs-studio">
+      <div class="rs-editor"><textarea dir="auto" aria-label="${title}" id="rs-text" placeholder="${placeholder}"></textarea>
+      <div class="rs-meta"><button id="rs-auth"></button><span id="rs-count" dir="ltr"></span></div></div>
+      <div class="rs-controls">
+        <select id="rs-voice" aria-label="${voice}"><option value="ru">Русский · Дмитрий</option><option value="en">English · LJ</option></select>
+        <button id="rs-read" class="rs-primary">${wave}<span>${read}</span></button>
+      </div>
+      <p id="rs-plan"></p>
+      <div id="rs-result" hidden><audio controls preload="metadata"></audio><a download="Renat-Sound.mp3">${download} ↓</a></div>
+    </div>
+    <form id="rs-form" hidden>
+      <p>${info}</p><p>20 × 1 000 ${chars} / ${period}</p>
+      <label>${login}<input id="rs-login" name="username" autocomplete="username" required maxlength="32" autocapitalize="off" spellcheck="false"></label>
+      <label>${password}<input id="rs-password" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <button class="rs-primary">${signIn}</button><button type="button" id="rs-back">${guest}</button>
+    </form>
+    <p id="rs-error" role="alert"></p>`;
+  document.body.append(panel);
+  const text=$('#rs-text'),form=$('#rs-form'),select=$('#rs-voice'),go=$('#rs-read'),error=$('#rs-error'),result=$('#rs-result'),audio=result.querySelector('audio');
+  const key='renatsound.sound';
+  let session=null,remaining=null,pending=false,url='',manual=false,revision=0;
+  try {session=JSON.parse(sessionStorage.getItem(key))}catch{}
+  function save(value){
+    session=value;remaining=null;revision++;
+    try{if(value) sessionStorage.setItem(key,JSON.stringify(value));else sessionStorage.removeItem(key)}catch{}
+  }
+  function render(){
+    const n=Array.from(text.value.trim()).length,max=session?1000:180,daily=session?20:3;
+    account.lastChild.textContent=session?.login||signIn;
+    account.setAttribute('aria-label',account.lastChild.textContent);
+    account.title=account.lastChild.textContent;
+    $('#rs-count').textContent=n+' / '+max;
+    $('#rs-count').classList.toggle('over',n>max);
+    $('#rs-auth').textContent=session?session.login+' · '+signOut:upgrade;
+    $('#rs-plan').textContent=lang==='ru'
+      ? (remaining==null?daily+(session?' озвучек':' озвучки')+' за 24 часа':'Осталось '+remaining+' из '+daily+' за 24 часа')
+      : (remaining==null?daily:left+' '+remaining+' / '+daily)+' · '+period;
+    go.disabled=pending||!n||n>max||remaining===0;
+    go.lastChild.textContent=pending&&form.hidden?working:read;
+    select.disabled=text.readOnly=$('#rs-auth').disabled=form.querySelector('button').disabled=$('#rs-back').disabled=pending;
+  }
+  function mode(auth){
+    $('#rs-title').textContent=auth?signIn:title;
+    form.hidden=!auth;$('#rs-studio').hidden=auth;error.textContent='';
+    if(!auth)form.reset();
+    if(auth)audio.pause();
+    render();
+  }
+  async function request(path,body,method=body?'POST':'GET'){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='read'?85000:16000);
+    try{
+      const response=await fetch(api+'/'+path,{method,signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error',
+        headers:{'ngrok-skip-browser-warning':'1',...(body?{'Content-Type':'application/json'}:{}),...(session?{Authorization:'Bearer '+session.token}:{})},
+        body:body?JSON.stringify(body):undefined});
+      if(!response.ok){
+        const detail=(await response.json().catch(()=>({}))).detail;
+        throw Object.assign(new Error(),{status:response.status,detail});
+      }
+      if(path==='read'){
+        if(!response.headers.get('content-type')?.startsWith('audio/mpeg'))throw Error();
+        const blob=await response.blob();
+        remaining=Number(response.headers.get('X-Readings-Left')??NaN);
+        if(!Number.isFinite(remaining))remaining=null;
+        return blob;
+      }
+      return await response.json();
+    } finally {clearTimeout(timer)}
+  }
+  async function refresh(){
+    const id=++revision;
+    try{
+      const state=await request('session');
+      if(id===revision){remaining=state.left;render()}
+    }catch(e){if(id===revision&&e.status===401){save(null);render()}}
+  }
+  function open(auth=false){
+    if(!allowed.includes(location.origin)){
+      location.assign(canonical+(auth?'#login':'#voice'));return;
+    }
+    $('audio').pause();
+    if(panel.open)return;
+    if(!pending)mode(auth);
+    panel.showModal();
+    if(!pending&&!auth)refresh();
+  }
+  function clearAudio(){
+    if(!url)return;
+    audio.pause();audio.removeAttribute('src');audio.load();URL.revokeObjectURL(url);url='';result.hidden=true;
+  }
+  launch.onclick=()=>open();account.onclick=()=>open(!session);
+  $('#rs-close').onclick=()=>panel.close();
+  panel.onclose=()=>{audio.pause();form.reset();if(['#voice','#login'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+  $('#rs-back').onclick=()=>{mode(false);refresh()};
+  $('#rs-auth').onclick=async()=>{
+    if(!session){mode(true);$('#rs-login').focus();return}
+    pending=true;revision++;render();
+    try{await request('session',null,'DELETE')}catch(e){if(e.status!==401){error.textContent=offline;return}}
+    finally{pending=false;render()}
+    clearAudio();text.value='';save(null);mode(false);refresh();
+  };
+  form.onsubmit=async e=>{
+    e.preventDefault();if(pending)return;
+    pending=true;revision++;render();error.textContent='';
+    try{
+      const data=await request('login',{login:$('#rs-login').value.trim(),password:$('#rs-password').value});
+      save(data);mode(false);refresh();
+    }catch(e){error.textContent=[401,422].includes(e.status)?wrong:e.status===429?busy:offline}
+    finally{pending=false;$('#rs-password').value='';render()}
+  };
+  select.value=lang==='ru'?'ru':'en';
+  select.onchange=()=>{manual=true;clearAudio()};
+  text.oninput=()=>{
+    if(!manual)select.value=/[а-яё]/i.test(text.value)?'ru':/[a-z]/i.test(text.value)?'en':lang==='ru'?'ru':'en';
+    clearAudio();error.textContent='';render();
+  };
+  go.onclick=async()=>{
+    if(go.disabled)return;
+    pending=true;revision++;clearAudio();error.textContent='';render();
+    try{
+      const file=await request('read',{text:text.value.trim(),voice:select.value});
+      url=URL.createObjectURL(file);audio.src=result.querySelector('a').href=url;result.hidden=false;
+      if(panel.open){audio.play().catch(()=>{});result.scrollIntoView({block:'nearest'})}
+    }catch(e){
+      if(e.status===401){save(null);mode(true)}
+      else error.textContent=e.status===422?shorter:e.detail==='busy'?busy:e.status===429?quota:offline;
+    }finally{pending=false;render()}
+  };
+  render();
+  function deepLink(){if(['#voice','#login'].includes(location.hash))open(location.hash==='#login'&&!session)}
+  window.addEventListener('hashchange',deepLink);deepLink();
+})();

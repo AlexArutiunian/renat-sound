@@ -1,0 +1,57 @@
+.rs-account,.rs-open,.rs-primary,.rs-top span,.rs-actions,.rs-controls,.rs-top,.rs-meta {display:flex;align-items:center;justify-content:center;gap:10px}
+.rs-account {margin-inline-end:18px;font-size:14px;font-weight:700;gap:6px;padding:8px 10px}
+.rs-account span {overflow:hidden;white-space:nowrap;max-width:12ch;text-overflow:ellipsis}
+.rs-actions {margin-top:clamp(16px,3.4svh,36px);flex-wrap:wrap;gap:12px}
+.rs-actions .explore {margin:0}
+.rs-open {padding:14px 23px;font-size:15px;letter-spacing:-.015em;font-weight:720;border:1px solid #d5bba9;color:var(--rust)}
+.workshop .rs-open {margin:16px 0;font-size:14px;padding:10px 16px}
+.rs-panel {background:#faf7ef;color:#342721;border:0;border-radius:26px;width:min(560px,calc(100% - 24px));max-height:92dvh;padding:24px 30px 28px;overscroll-behavior:contain;box-shadow:0 24px 70px #33180336}
+.rs-panel::backdrop {background:#28150967;backdrop-filter:blur(5px)}
+body:has(.rs-panel[open]) {overflow:hidden}
+.rs-top,.rs-meta {justify-content:space-between}
+.rs-top span {font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--rust);text-transform:uppercase;direction:ltr}
+#rs-close {font-size:23px;border:1px solid var(--line);width:38px;height:38px;line-height:1}
+#rs-title {font:750 clamp(24px,5vw,32px)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.045em;margin:8px 0 20px}
+.rs-editor,.rs-panel input,.rs-panel select {border:1px solid #d7c6b5;border-radius:16px;background:#fffcf6;color:inherit}
+.rs-editor:focus-within,.rs-panel input:focus,.rs-panel select:focus {outline:2px solid #ba491b;outline-offset:2px}
+#rs-text {display:block;resize:vertical;min-height:110px;height:clamp(120px,24dvh,210px);width:100%;padding:16px 17px 6px;font:500 16px/1.6 Manrope,Arial,sans-serif;background:transparent;color:inherit;outline:none;border:none}
+.rs-meta {font-size:13px;font-weight:650;padding:8px 14px;color:#78645a}
+#rs-auth {font-weight:750;color:var(--rust);padding:5px 3px;text-align:start;overflow-wrap:anywhere}
+#rs-count {white-space:nowrap;font-variant-numeric:tabular-nums}
+.rs-controls {margin:18px 0 11px;flex-wrap:wrap}
+.rs-primary,.rs-panel select {padding:13px 15px;flex:1 1 175px;min-height:50px;border-radius:28px;font:700 15px Manrope,Arial,sans-serif}
+.rs-panel select {cursor:pointer;min-width:0;max-width:100%}
+.rs-primary {background:#b9451c;color:white}
+.rs-primary:disabled {background:#eddacb;color:#7a5543;cursor:default}
+.rs-primary:hover:enabled {background:#963812}
+#rs-plan,#rs-form p {font-size:13px;color:#705f54;text-align:center;line-height:1.55}
+#rs-result {margin-top:18px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+#rs-result audio {display:block;width:100%;height:46px;border-radius:30px}
+#rs-result a,#rs-back {display:inline-block;font-size:14px;text-decoration:none;font-weight:750;color:var(--rust);margin-top:10px}
+#rs-form label {display:block;font-size:14px;font-weight:700;margin:16px 0}
+#rs-form input {width:100%;margin-top:6px;padding:13px;font:500 16px Manrope,Arial,sans-serif}
+#rs-form p {text-align:start;font-size:15px}
+#rs-form button {width:100%}
+#rs-error:not(:empty),#rs-count.over {color:#b32c13;font-weight:700}
+#rs-error:not(:empty) {margin-top:16px;font-size:14px}
+.rs-panel [hidden] {display:none!important}
+@media(max-width:820px) {
+  .rs-account {margin-inline-end:7px;padding:8px 6px}
+  .rs-account span {display:none}
+}
+@media(max-width:600px) {
+  .rs-actions {gap:8px}
+  .rs-open {padding:12px 17px;font-size:14px}
+  .rs-panel {padding:16px 18px 21px;border-radius:20px}
+  .rs-meta {font-size:12px;padding:6px 10px}
+  .rs-controls {margin-top:13px;gap:8px}
+  .rs-panel select,.rs-primary {font-size:16px;flex-basis:100%}
+  header .header-contact {margin-inline-end:3px}
+  header .language-menu summary {padding-inline:7px}
+}
+@media(max-width:440px){
+  .rs-actions {flex-direction:column}
+  .rs-actions>* {justify-content:center;min-width:min(225px,100%);max-width:100%}
+  header .header-contact {min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:355px){header .brand {font-size:13px;gap:3px}header .brand img {width:22px;height:22px}header .header-contact {font-size:11px}}

@@ -77,10 +77,10 @@
     element.title = text;
     element.setAttribute('aria-label', text);
   }
-  function message(text) {
+  function message(text,timeout=3500) {
     clearTimeout(feedback);
     $('#message').textContent = text;
-    if (text) feedback = setTimeout(() => $('#message').textContent = '', 3500);
+    if (text) feedback = setTimeout(() => $('#message').textContent = '', timeout);
   }
   function updateButton() {
     $('#toggle').classList.toggle('playing', running());
@@ -337,10 +337,10 @@
         position = start(current)+ratio*(start(current+1)-start(current));
         objectUrl = URL.createObjectURL(blob);
         render();
-      } catch {
+      } catch (error) {
         if (id===attempt) {
           unload();
-          message(version==='en'?ui.failed:shelf.busy);
+          message(version==='en'?ui.failed:shelf.playbackError(error),7500);
         }
         return;
       } finally {

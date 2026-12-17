@@ -219,6 +219,54 @@ const shelf = (() => {
     if(collectionKey)Object.assign(data,(await privatePack(language,collectionKey)).items);
     fill(language,data);
   }
+  function delay(ms,signal) {
+    return new Promise((resolve,reject)=>{
+      signal.throwIfAborted();
+      const cancel=()=>{clearTimeout(timer);reject(signal.reason)};
+      const timer=setTimeout(()=>{signal.removeEventListener('abort',cancel);resolve()},ms);
+      signal.addEventListener('abort',cancel,{once:true});
+    });
+  }
+  async function fetchNarration(track,language,signal) {
+    const fetchOnce=()=>member(track)?window.rsListen(track,language,signal):
+      fetch('https://endeared-railroad-scored.ngrok-free.dev/sound-api/listen',{
+        signal,method:'POST',credentials:'omit',redirect:'error',
+        headers:{'ngrok-skip-browser-warning':'1','Content-Type':'application/json'},
+        body:JSON.stringify({track,lang:language})
+      });
+    for(let i=0;;i++){
+      signal.throwIfAborted();
+      let response;
+      try{response=await fetchOnce()}
+      catch(e){
+        if(i||signal.aborted)throw e;
+        await delay(4000,signal);
+        continue;
+      }
+      if(response.ok)return response;
+      const reason=(await response.json().catch(()=>null))?.detail;
+      const seconds=Number(response.headers.get('Retry-After'))||6;
+      // Only retry a busy signal before work starts, or a dropped connection.
+      const busyBeforeRender=response.status===429&&reason==='busy';
+      if((busyBeforeRender&&i<3)||(!i&&[502,504].includes(response.status))){
+        await delay(1000*Math.min(8,Math.max(1,seconds)),signal);
+        continue;
+      }
+      throw Object.assign(Error(),{reason,seconds,status:response.status});
+    }
+  }
+  function playbackError(err) {
+    if(err.reason==='cooldown'){
+      const retry=new Intl.RelativeTimeFormat(lang).format(Math.ceil(err.seconds/60),'minute');
+      if(lang==='ru')return 'Лимит озвучки исчерпан. Повторите '+retry+'. Английский оригинал уже доступен.';
+      return ui.ai+' · '+retry+' · English — '+ui.original;
+    }
+    if(err.reason==='capacity')return lang==='ru'?'Исчерпан суточный трафик озвучки. Можно послушать английский оригинал.':busy;
+    if(err.reason==='busy')return lang==='ru'?'Сервер занят другой озвучкой. Попробуйте через минуту.':busy;
+    if(err.status===401)return lang==='ru'?'Войдите снова для доступа к этому семинару.':ui.failed;
+    if(err.name==='TypeError'||err.status===502||err.status===504)return window.rsOffline;
+    return busy;
+  }
   // The key identifies a fixed public recording. No login or private data in Cache Storage.
   async function dub(track,language,signal) {
     const slot = track+'-'+language;
@@ -238,13 +286,8 @@ const shelf = (() => {
       response = await cache.match(key);
     } catch {}
     const hit = !!response;
-    if (member(track)) response=await window.rsListen(track,language,signal);
-    else if (!hit) response = await fetch('https://endeared-railroad-scored.ngrok-free.dev/sound-api/listen',{
-      signal, method:'POST', credentials:'omit', redirect:'error',
-      headers:{'ngrok-skip-browser-warning':'1','Content-Type':'application/json'},
-      body:JSON.stringify({track,lang:language})
-    });
-    if (!response.ok || !response.headers.get('content-type')?.startsWith('audio/mpeg')) throw Error();
+    if (!hit)response=await fetchNarration(track,language,signal);
+    if(!response.headers.get('content-type')?.startsWith('audio/mpeg'))throw Error();
     const times = JSON.parse(response.headers.get('X-Phrase-Times'));
     if (!Array.isArray(times) || times.length!==transcripts[track].length+1 ||
         times.some((t,i)=>!Number.isFinite(t) || (i?t<=times[i-1]:t!==0))) throw Error();
@@ -374,5 +417,5 @@ const shelf = (() => {
     selection=quote(first,parts.join(' '));
     add.hidden=false;
   });
-  return {init,render,extra,session,bundled,browse,wrap,load,ready:l=>!library||packs.has(l),dub,wait,busy,search};
+  return {init,render,extra,session,bundled,browse,wrap,load,ready:l=>!library||packs.has(l),dub,wait,playbackError,search};
 })();

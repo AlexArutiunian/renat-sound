@@ -56,3 +56,5 @@ body:has(.rs-panel[open]) {overflow:hidden}
 }
 @media(max-width:355px){header .brand {font-size:13px;gap:3px}header .brand img {width:22px;height:22px}header .header-contact {font-size:11px}}
 #rs-synthetic {margin:-11px 0 17px;color:#705f54;font-size:14px;line-height:1.45}
+#rs-form label.rs-remember {display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;line-height:1.45;cursor:pointer}
+#rs-form #rs-remember {width:17px;height:17px;flex-shrink:0;margin:0;padding:0;accent-color:var(--rust);cursor:pointer}

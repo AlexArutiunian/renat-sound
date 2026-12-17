@@ -15,6 +15,14 @@
     hi:'पाठ सुनें|लॉग इन|लॉग आउट|पाठ लिखें या पेस्ट करें…|सुनें|बन रहा है…|MP3 डाउनलोड करें|यूज़रनेम|पासवर्ड|अतिथि के रूप में|Abassu Chat का यूज़रनेम और पासवर्ड इस्तेमाल करें।|अक्षर|शेष|बंद करें|आवाज़|लॉगिन विवरण जाँचें।|सीमा पूरी हुई। बाद में कोशिश करें।|एक मिनट बाद कोशिश करें।|पाठ छोटा करें।|फिर से कोशिश करें।'
   };
   const [title,signIn,signOut,placeholder,read,working,download,login,password,guest,info,chars,left,close,voice,wrong,quota,busy,shorter,offline]=(words[lang]||words.en).split('|');
+  const rememberLabel={
+    ru:'Запомнить на этом устройстве на 30 дней', en:'Remember this device for 30 days',
+    de:'Auf diesem Gerät 30 Tage angemeldet bleiben', fr:'Rester connecté sur cet appareil pendant 30 jours',
+    es:'Recordarme en este dispositivo durante 30 días', pt:'Lembrar neste dispositivo por 30 dias',
+    zh:'在此设备上保持登录 30 天', ar:'تذكّرني على هذا الجهاز لمدة ٣٠ يومًا',
+    hi:'इस डिवाइस पर 30 दिनों तक साइन इन रहें', no:'Husk meg på denne enheten i 30 dager',
+    hr:'Zapamti me na ovom uređaju 30 dana', sk:'Zapamätať si ma na tomto zariadení na 30 dní'
+  }[lang];
   const $ = sel => document.querySelector(sel);
   const api = 'https://endeared-railroad-scored.ngrok-free.dev/sound-api';
   const allowed = ['https://renatsound.github.io','https://renatsound.pages.dev'];
@@ -64,19 +72,102 @@
       <p>${info}</p><p>100 × 5 000 ${chars} / ${period}</p>
       <label>${login}<input id="rs-login" name="username" autocomplete="username" required maxlength="32" autocapitalize="off" spellcheck="false"></label>
       <label>${password}<input id="rs-password" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <label class="rs-remember"><input id="rs-remember" type="checkbox" checked>${rememberLabel}</label>
       <button class="rs-primary">${signIn}</button><button type="button" id="rs-back">${guest}</button>
     </form>
     <p id="rs-error" role="alert"></p>`;
   document.body.append(panel);
   const text=$('#rs-text'),form=$('#rs-form'),select=$('#rs-voice'),go=$('#rs-read'),error=$('#rs-error'),result=$('#rs-result'),audio=result.querySelector('audio');
-  const key='renatsound.sound';
+  // Only ciphertext persists across browser restarts. Store the non-exportable
+  // wrapping key in IndexedDB and use the storage event to invalidate other tabs.
+  const key='renatsound.sound',deviceKey=key+'.remembered';
+  const remember=$('#rs-remember');
   let session=null,remaining=null,pending=false,url='',manual=false,revision=0;
-  try {session=JSON.parse(sessionStorage.getItem(key))}catch{}
-  function save(value){
-    session=value;remaining=null;revision++;
-    updateLibrary();
-    try{if(value) sessionStorage.setItem(key,JSON.stringify(value));else sessionStorage.removeItem(key)}catch{}
+  let remembered=null,expiryTimer;
+  let storageAvailable=false;
+  try{storageAvailable=!!(window.indexedDB&&crypto.subtle&&crypto.randomUUID&&window.localStorage)}catch{}
+  remember.defaultChecked=storageAvailable;
+  function vault(op,id,value){
+    return new Promise((resolve,reject)=>{
+      const dbRequest=indexedDB.open('renatsound.auth',1);
+      dbRequest.onupgradeneeded=()=>dbRequest.result.createObjectStore('keys');
+      dbRequest.onerror=dbRequest.onblocked=()=>reject(Error());
+      dbRequest.onsuccess=()=>{
+        const db=dbRequest.result;
+        try{
+          const tx=db.transaction('keys',op==='get'?'readonly':'readwrite');
+          const store=tx.objectStore('keys');
+          const request=op==='put'?store.put(value,id):op==='get'?store.get(id):store.delete(id);
+          tx.oncomplete=()=>resolve(request.result);
+          tx.onabort=()=>reject(tx.error);
+        }catch(e){reject(e)}
+        finally{db.close()}
+      };
+    });
   }
+  async function persist(data){
+    const secret=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const raw=new TextEncoder().encode(JSON.stringify(data));
+    const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,raw);
+    const id=crypto.randomUUID();
+    const record=JSON.stringify({id,iv:[...iv],sealed:[...new Uint8Array(encrypted)]});
+    await vault('put',id,secret);
+    try{localStorage.setItem(deviceKey,record)}
+    catch(e){vault('delete',id).catch(()=>{});throw e}
+    return record;
+  }
+  function forget(record){
+    if(!record)return;
+    try{
+      if(localStorage.getItem(deviceKey)===record)localStorage.removeItem(deviceKey);
+      vault('delete',JSON.parse(record).id).catch(()=>{});
+    }catch{}
+  }
+  function checkExpiry(){
+    clearTimeout(expiryTimer);
+    if(!session?.expires)return;
+    const remainingMs=session.expires*1000-Date.now();
+    if(remainingMs<=0){save(null);render();return}
+    expiryTimer=setTimeout(checkExpiry,Math.min(remainingMs,2147483647));
+  }
+  async function restore(){
+    try{session=JSON.parse(sessionStorage.getItem(key))}catch{}
+    if(session?.token)return;
+    session=null;
+    let record;
+    try{
+      record=localStorage.getItem(deviceKey);
+      if(!record)return;
+      const {id,iv,sealed}=JSON.parse(record);
+      const secret=await vault('get',id);
+      const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(iv)},secret,new Uint8Array(sealed));
+      const data=JSON.parse(new TextDecoder().decode(bytes));
+      if(!data.token||!data.login||!Number.isFinite(data.expires))throw Error();
+      if(localStorage.getItem(deviceKey)!==record||revision)return;
+      remembered=record;
+      session=data;
+    }catch{forget(record)}
+  }
+  function save(value,record=null){
+    if(remembered!==record)forget(remembered);
+    remembered=record;
+    session=value;remaining=null;revision++;
+    try{
+      if(value&&!record)sessionStorage.setItem(key,JSON.stringify(value));
+      else sessionStorage.removeItem(key);
+    }catch{}
+    checkExpiry();
+    updateLibrary();
+  }
+  function syncTabs(){
+    if(session&&!remembered)return;
+    try{
+      if((remembered||null)!==localStorage.getItem(deviceKey))location.reload();
+    }catch{}
+  }
+  window.addEventListener('storage',e=>{if(!e.key||e.key===deviceKey)syncTabs()});
+  window.addEventListener('pageshow',e=>{if(e.persisted)syncTabs()});
   function render(){
     const isLecture=select.value.startsWith('aajonus-');
     $('#rs-synthetic').hidden=!isLecture;
@@ -93,6 +184,7 @@
       : (remaining==null?daily:left+' '+remaining+' / '+daily)+' · '+period;
     go.disabled=pending||!n||n>max||remaining===0;
     go.lastChild.textContent=pending&&form.hidden?working:read;
+    remember.disabled=pending||!storageAvailable;
     select.disabled=text.readOnly=$('#rs-auth').disabled=form.querySelector('button').disabled=$('#rs-back').disabled=pending;
   }
   function mode(auth){
@@ -193,16 +285,22 @@
   $('#rs-auth').onclick=async()=>{
     if(!session){mode(true);$('#rs-login').focus();return}
     pending=true;revision++;render();
-    try{await request('session',null,'DELETE')}catch(e){if(e.status!==401){error.textContent=offline;return}}
+    try{await request('session',null,'DELETE')}catch(e){if(e.status!==401)error.textContent=offline}
     finally{pending=false;render()}
-    clearAudio();text.value='';save(null);mode(false);refresh();
+    clearAudio();text.value='';save(null);panel.close();render();
   };
   form.onsubmit=async e=>{
     e.preventDefault();if(pending)return;
     pending=true;revision++;render();error.textContent='';
     try{
-      const data=await request('login',{login:$('#rs-login').value.trim(),password:$('#rs-password').value});
-      save(data);mode(false);if(afterLogin){panel.close();afterLogin.resolve();afterLogin=null}else if(collectionLogin)panel.close();else refresh();
+      const keep=storageAvailable&&remember.checked;
+      const data=await request('login',{login:$('#rs-login').value.trim(),password:$('#rs-password').value,remember:keep});
+      let record=null;
+      if(keep&&data.expires){
+        try{record=await persist(data)}
+        catch{storageAvailable=false;remember.checked=remember.defaultChecked=false}
+      }
+      save(data,record);mode(false);if(afterLogin){panel.close();afterLogin.resolve();afterLogin=null}else if(collectionLogin)panel.close();else refresh();
     }catch(e){error.textContent=[401,422].includes(e.status)?wrong:e.status===429?busy:offline}
     finally{pending=false;$('#rs-password').value='';render()}
   };
@@ -226,7 +324,12 @@
     }finally{pending=false;render()}
   };
   render();
-  if(session)updateLibrary();
   function deepLink(){if(['#voice','#login'].includes(location.hash))open(location.hash==='#login'&&!session)}
-  window.addEventListener('hashchange',deepLink);deepLink();
+  window.addEventListener('hashchange',deepLink);
+  restore().then(()=>{
+    checkExpiry();
+    render();
+    if(session)updateLibrary();
+    deepLink();
+  });
 })();

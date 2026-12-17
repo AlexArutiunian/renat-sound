@@ -142,10 +142,26 @@
     if(!url)return;
     audio.pause();audio.removeAttribute('src');audio.load();URL.revokeObjectURL(url);url='';result.hidden=true;
   }
+  window.rsOffline = offline;
+  let afterLogin;
+  window.rsQuotes = async (action,value) => {
+    const authorize = () => {
+      if(pending) throw new Error();
+      open(true);
+      return new Promise((resolve,reject)=>{afterLogin={resolve,reject}});
+    };
+    if(!session) await authorize();
+    const send = () => action==='list' ? request('quotes') :
+      action==='save' ? request('quotes',value) : request('quotes/'+encodeURIComponent(value),null,'DELETE');
+    try{return await send()}catch(e){
+      if(e.status!==401)throw e;
+      save(null);render();await authorize();return send();
+    }
+  };
   launch.onclick=()=>open();account.onclick=()=>open(!session);
   $('#rs-close').onclick=()=>panel.close();
-  panel.onclose=()=>{audio.pause();form.reset();if(['#voice','#login'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
-  $('#rs-back').onclick=()=>{mode(false);refresh()};
+  panel.onclose=()=>{afterLogin?.reject(null);afterLogin=null;audio.pause();form.reset();if(['#voice','#login'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+  $('#rs-back').onclick=()=>{if(afterLogin)return panel.close();mode(false);refresh()};
   $('#rs-auth').onclick=async()=>{
     if(!session){mode(true);$('#rs-login').focus();return}
     pending=true;revision++;render();
@@ -158,7 +174,7 @@
     pending=true;revision++;render();error.textContent='';
     try{
       const data=await request('login',{login:$('#rs-login').value.trim(),password:$('#rs-password').value});
-      save(data);mode(false);refresh();
+      save(data);mode(false);if(afterLogin){panel.close();afterLogin.resolve();afterLogin=null}else refresh();
     }catch(e){error.textContent=[401,422].includes(e.status)?wrong:e.status===429?busy:offline}
     finally{pending=false;$('#rs-password').value='';render()}
   };

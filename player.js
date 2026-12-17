@@ -6,7 +6,7 @@
   const single = $('#single');
   const lines = $('#lines');
   const article = document.body.dataset.track;
-  const trackButtons = document.querySelectorAll('#tracks button');
+
   const versions = $('#versions');
   // Keep the native select's keyboard, touch and accessibility behavior.
   const richPicker = CSS.supports('appearance', 'base-select') && 'HTMLSelectedContentElement' in window;
@@ -71,6 +71,9 @@
   const start = index => transcripts[track][index]?.[version][0] ?? length();
   const title = id => ui.workshop + Number(id);
 
+  shelf.init(dates,time,openLink);
+  const trackButtons = document.querySelectorAll('#tracks button');
+  let switchId = 0;
   function label(element, text) {
     element.title = text;
     element.setAttribute('aria-label', text);
@@ -128,7 +131,7 @@
           words.append(text.slice(0, found), mark, text.slice(found + term.length));
         } else words.textContent = text;
         row.append(stamp, words);
-        lines.append(row);
+        lines.append(shelf.wrap(row));
       });
     }
     if (!lines.childElementCount) lines.textContent = ui.empty;
@@ -170,9 +173,11 @@
       link.querySelector('bdi').textContent = time(start(index));
     }
     for (const id of ['seek','rewind','forward','speed','share']) label($('#' + id), ui[id]);
-    query.placeholder = article ? ui.searchOne : ui.search;
+    shelf.render(track,version,ui,title);
+    query.placeholder = article ? ui.searchOne : shelf.search;
     query.setAttribute('aria-label', query.placeholder);
-    $('#context').href = sources[track];
+    $('#context').hidden = !sources[track];
+    $('#context').href = sources[track] || '';
     $('#context').textContent = ui[track];
     updateButton();
     showText();
@@ -300,7 +305,7 @@
     updateButton();
   }
   function jump(seconds, resume = running()) {
-    if (pending || objectUrl) unload(true);
+    if (pending || (objectUrl && !(shelf.extra(track) && version!=='en'))) unload(true);
     clearTimeout(stopTimer);
     stopAt = null;
     updatePosition(seconds);
@@ -308,14 +313,44 @@
     if (resume) play();
   }
   async function play() {
+    if (versions.value!==version) return;
     if (position >= length()) jump(0, false);
     if (audio.error) unload();
-    const src = audioUrl();
+    const dynamic = shelf.extra(track) && version!=='en';
+    const src = dynamic ? null : audioUrl();
     const id = ++attempt;
     wantsPlayback = true;
     message('');
+    if (dynamic && !audio.hasAttribute('src')) {
+      const request = new AbortController();
+      pending = request;
+      updateButton();
+      $('#message').setAttribute('data-loading','');
+      $('#message').textContent = shelf.wait;
+      const timer = setTimeout(()=>request.abort(),210000);
+      try {
+        const {blob,times} = await shelf.dub(track,version,request.signal);
+        if (id!==attempt) return;
+        const ratio = (position-start(current))/(start(current+1)-start(current));
+        durations[track][version] = times.at(-1);
+        transcripts[track].forEach((line,i)=>line[version][0]=times[i]);
+        position = start(current)+ratio*(start(current+1)-start(current));
+        objectUrl = URL.createObjectURL(blob);
+        render();
+      } catch {
+        if (id===attempt) {
+          unload();
+          message(shelf.busy);
+        }
+        return;
+      } finally {
+        clearTimeout(timer);
+        if (pending===request) pending=null;
+        updateButton();
+      }
+    }
     watchPlayback();
-    if (single.checked && !objectUrl && location.protocol !== 'file:') {
+    if (!dynamic && single.checked && !objectUrl && location.protocol !== 'file:') {
       const [, , first, last, base] = transcripts[track][current][version];
       const request = new AbortController();
       pending = request;
@@ -340,7 +375,7 @@
       }
     }
     if (!audio.hasAttribute('src')) {
-      if (backup && !single.checked && window.MediaSource?.isTypeSupported('audio/mpeg')) {
+      if (!dynamic && backup && !single.checked && window.MediaSource?.isTypeSupported('audio/mpeg')) {
         streamBackup(src);
       }
       audio.src = objectUrl || src;
@@ -359,17 +394,36 @@
   }
   function change(id, language, seconds, resume) {
     unload();
+    switchId++;
+    lines.removeAttribute('aria-busy');
     track = id;
     version = language;
     position = seconds;
     render();
     if (resume) play();
   }
-  function switchVersion(language) {
+  async function prepare(language) {
+    const n = ++switchId;
+    unload();
+    versions.value = language;
+    lines.setAttribute('aria-busy','true');
+    try {
+      await shelf.load(language);
+      return n===switchId;
+    } catch {
+      if(n===switchId){versions.value=version;message(window.rsOffline)}
+      return false;
+    } finally {if(n===switchId)lines.removeAttribute('aria-busy')}
+  }
+  async function switchVersion(language) {
+    switchId++;
+    lines.removeAttribute('aria-busy');
     if (language === version) return;
+    const resume = running() && !shelf.extra(track);
+    if (!shelf.ready(language) && !await prepare(language)) return;
     query.value = '';
     // A translated sentence can be longer or shorter. Restart the corresponding sentence.
-    change(track, language, transcripts[track][current][language][0], running());
+    change(track, language, transcripts[track][current][language][0], resume);
   }
   function tick() {
     clearTimeout(stopTimer);
@@ -420,10 +474,10 @@
   query.oninput = showText;
   lines.onclick = event => {
     const row = event.target.closest('button');
-    if (!row) return;
+    if (!row || !getSelection().isCollapsed) return;
     const id = row.dataset.id;
     const seconds = transcripts[id][row.value][version][0];
-    if (id !== track) change(id, version, seconds, false);
+    if (id !== track) {change(id, version, seconds, false);shelf.browse(id)}
     else jump(seconds, false);
     play();
   };
@@ -437,21 +491,23 @@
     const url = new URL(location.href);
     url.search = '';
     // A translated transcript may receive its own narration after this link is shared.
-    const marker = recordings[track][version] === version ? Number(position.toFixed(2)) : 'p' + current;
+    const marker = !shelf.extra(track) && recordings[track][version] === version ? Number(position.toFixed(2)) : 'p' + current;
     url.hash = [track, version, marker].join('/');
     try {
       await navigator.clipboard.writeText(url.href);
       message(ui.copied);
     } catch { window.prompt(ui.share, url.href); }
   };
-  function openLink() {
-    const match = location.hash.match(/^#(54|01)\/([a-z]{2})\/(p\d{1,2}|\d{1,3}(?:\.\d{1,2})?)$/);
-    if (!match || !recordings[match[1]][match[2]] || (article && match[1] !== article)) return;
+  async function openLink() {
+    const match = location.hash.match(/^#([0-9]{2})\/([a-z]{2})\/(p\d{1,2}|\d{1,3}(?:\.\d{1,2})?)$/);
+    if (!match || !recordings[match[1]]?.[match[2]] || (article && match[1] !== article)) return;
     const [,id,lang,marker] = match;
+    if (!shelf.ready(lang) && !await prepare(lang)) return;
     const seconds = marker.startsWith('p') ? transcripts[id][+marker.slice(1)]?.[lang][0] : +marker;
     if (!Number.isFinite(seconds) || seconds > durations[id][lang]) return;
     query.value = '';
     change(id, lang, seconds, false);
+    shelf.browse(id);
     lines.querySelector('[aria-current]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }
   for (const link of document.querySelectorAll('.chapters a')) {

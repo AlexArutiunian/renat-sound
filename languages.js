@@ -13,7 +13,7 @@ const pageStrings = JSON.parse(document.getElementById('ui').textContent);
     const base = tag.toLowerCase().split('-')[0];
     return base === 'nb' ? 'no' : base;
   }).map(code => links.find(link => link.lang === code)).find(Boolean);
-  if (preferred && preferred.lang !== current && !/^#(54|01)\//.test(location.hash)) {
+  if (preferred && preferred.lang !== current && !/^#[0-9]{2}\//.test(location.hash)) {
     suggestion.hidden = false;
     suggestion.lang = preferred.lang;
     suggestion.href = preferred.href;

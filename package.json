@@ -1,0 +1,11 @@
+{
+  "name": "renat-sound",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node src/build-site.mjs",
+    "dates": "node src/build-site.mjs --update-dates",
+    "test": "npm run build && python3 tests/discovery.py",
+    "preview": "python3 -m http.server 19891 --bind 127.0.0.1 --directory dist"
+  }
+}

@@ -36,7 +36,7 @@
   const panel=document.createElement('dialog');
   panel.className='rs-panel';
   panel.setAttribute('aria-labelledby','rs-title');
-  const upgrade=lang==='ru'?'Войти · до 1 000 знаков':signIn+' · 1 000 '+chars;
+  const upgrade=lang==='ru'?'Войти · до 5 000 знаков':signIn+' · 5 000 '+chars;
   const period=lang==='ru'?'24 ч':'24 h';
   panel.innerHTML=`
     <div class="rs-top"><span>${wave} Renat Sound</span><button aria-label="${close}" id="rs-close">×</button></div>
@@ -52,7 +52,7 @@
       <div id="rs-result" hidden><audio controls preload="metadata"></audio><a download="Renat-Sound.mp3">${download} ↓</a></div>
     </div>
     <form id="rs-form" hidden>
-      <p>${info}</p><p>20 × 1 000 ${chars} / ${period}</p>
+      <p>${info}</p><p>100 × 5 000 ${chars} / ${period}</p>
       <label>${login}<input id="rs-login" name="username" autocomplete="username" required maxlength="32" autocapitalize="off" spellcheck="false"></label>
       <label>${password}<input id="rs-password" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
       <button class="rs-primary">${signIn}</button><button type="button" id="rs-back">${guest}</button>
@@ -68,7 +68,7 @@
     try{if(value) sessionStorage.setItem(key,JSON.stringify(value));else sessionStorage.removeItem(key)}catch{}
   }
   function render(){
-    const n=Array.from(text.value.trim()).length,max=session?1000:180,daily=session?20:3;
+    const n=Array.from(text.value.trim()).length,max=session?5000:180,daily=session?100:3;
     account.lastChild.textContent=session?.login||signIn;
     account.setAttribute('aria-label',account.lastChild.textContent);
     account.title=account.lastChild.textContent;
@@ -90,7 +90,7 @@
     render();
   }
   async function request(path,body,method=body?'POST':'GET'){
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='read'?85000:16000);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),path==='read'?(session?280000:85000):16000);
     try{
       const response=await fetch(api+'/'+path,{method,signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error',
         headers:{'ngrok-skip-browser-warning':'1',...(body?{'Content-Type':'application/json'}:{}),...(session?{Authorization:'Bearer '+session.token}:{})},

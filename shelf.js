@@ -21,9 +21,98 @@ const shelf = (() => {
   const root = document.body.dataset.root;
   const ids = library ? Object.keys(library.index).sort((a,b)=>b-a) : [];
   const cards = new Map();
+  const members = new Set();
+  const memberAudio = new Map();
+  const member = id => members.has(id);
+  const bundled = (id,l) => member(id) || (extra(id) && l!=='en');
+  const prompt = {
+    ru:'Ещё 40 семинаров после входа',en:'Sign in for 40 more workshops',es:'Entra para ver 40 talleres más',
+    de:'Anmelden für 40 weitere Seminare',fr:'Se connecter pour 40 ateliers de plus',
+    pt:'Entrar para ver mais 40 seminários',no:'Logg inn for 40 flere seminarer',
+    ar:'سجّل الدخول لعرض ٤٠ ندوة إضافية',zh:'登录后再看 40 场研讨会',hi:'40 और सेमिनार के लिए साइन इन करें',
+    hr:'Prijavite se za još 40 seminara',sk:'Prihláste sa pre ďalších 40 seminárov'
+  }[lang];
+  const unlock = button(prompt+' ↗',prompt,()=>window.rsUnlock());
+  unlock.classList.add('open-collection');
+  let sessionId=0, collectionKey, displayLanguage=lang, redraw;
+  const bytes = new TextEncoder();
+  async function decrypt(name,key,signal) {
+    const response = await fetch(root+'members/v1/'+name+'.bin',{signal});
+    if(!response.ok)throw Error();
+    const data = new Uint8Array(await response.arrayBuffer());
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),
+      additionalData:bytes.encode('renat/v1/'+name)},key,data.subarray(12));
+  }
+  async function privatePack(language,key) {
+    const data = await decrypt(language,key,AbortSignal.timeout(30000));
+    return JSON.parse(new TextDecoder().decode(data));
+  }
+  // Keep the key and plaintext in this page only. Static hosts serve encrypted files.
+  async function session(getKey) {
+    const id=++sessionId;
+    if(!library)return;
+    if(!getKey){
+      if(collectionKey) {
+        memberAudio.clear();
+        collectionKey=null;
+        location.reload();
+      }
+      unlock.disabled=false;
+      unlock.textContent=prompt+' ↗';
+      return;
+    }
+    if(collectionKey)return;
+    unlock.disabled=true;
+    unlock.textContent='…';
+    try {
+      const data=await getKey();
+      const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(data.key),c=>c.charCodeAt(0)),
+        'AES-GCM',false,['decrypt']);
+      let current, pack;
+      do {
+        current=displayLanguage;
+        pack=await privatePack(current,key);
+        if(id!==sessionId)return;
+      } while(current!==displayLanguage);
+      collectionKey=key;
+      Object.assign(library.index,pack.index);
+      const added=Object.keys(pack.index).sort((a,b)=>b-a);
+      for(const n of added)members.add(n);
+      ids.push(...added);
+      register(added);
+      // Keep the search order, keyboard focus order and visual order identical.
+      for(const [n,card] of [...cards].sort(([a],[b])=>b-a)){
+        cards.delete(n);
+        cards.set(n,card);
+        $('#tracks').append(card);
+      }
+      const active=packs.get(current);
+      packs.clear();
+      fill(current,pack.items);
+      packs.set(current,{...active,...pack.items});
+      const details=$('.details');
+      details.textContent=pageStrings.shelf[0].replace('12 семинаров','52 семинара')
+        .replace('12 seminárov','52 semináre').replace('12','52').replace('١٢','٥٢');
+      unlock.remove();
+      $('#tracks').classList.add('unlocked');
+      const playing=$('#versions').dataset.recording;
+      redraw();
+      if(!field.value)browse(playing);
+      if(member(location.hash.slice(1,3)))openLink();
+    } catch {
+      if(id===sessionId) {
+        unlock.disabled=false;
+        unlock.textContent=window.rsOffline+' ↻';
+      }
+    }
+  }
   let ui, title, time, openLink, dates, page = 0;
   const field = el('input','lesson-search');
   const pages = el('bdi','pages');
+  const picker = el('select','page-picker');
+  picker.setAttribute('aria-label',{ru:'Страница',en:'Page',fr:'Page',pt:'Página',es:'Página',de:'Seite',
+    hr:'Stranica',sk:'Strana',ar:'الصفحة',hi:'पृष्ठ',zh:'页码',no:'Side'}[lang]);
+  picker.onchange=()=>{page=Number(picker.value);browse()};
   const left = button('‹',prev,()=>{page--;browse()});
   const right = button('›',next,()=>{page++;browse()});
   const empty = el('p','no-lessons');
@@ -34,16 +123,23 @@ const shelf = (() => {
     const term = normalize(field.value.trim().replace(/^#|^№/,''));
     const matches = [...cards.keys()].filter(id => !term || (/^\d{1,2}$/.test(term)
       ? Number(term)===Number(id) : normalize(cards.get(id).textContent+' '+dates[id]).includes(term)));
-    const count = Math.ceil(matches.length/2);
-    page = Math.max(0,Math.min(count-1,reveal ? Math.floor(matches.indexOf(reveal)/2) : page));
-    for (const [id,card] of cards) card.hidden = !matches.slice(page*2,page*2+2).includes(id);
+    const size = members.size ? 4 : 2;
+    const count = Math.ceil(matches.length/size);
+    page = Math.max(0,Math.min(count-1,reveal ? Math.floor(matches.indexOf(reveal)/size) : page));
+    for (const [id,card] of cards) card.hidden = !matches.slice(page*size,page*size+size).includes(id);
     pages.textContent = (count ? page+1 : 0)+' / '+count;
+    if(members.size){
+      if(picker.length!==count)picker.replaceChildren(...Array.from({length:count},(_,i)=>new Option((i+1)+' / '+count,i)));
+      picker.value=page;
+      picker.hidden=count<2;
+      pages.hidden=count>=2;
+    }
     left.disabled = !page;
     right.disabled = page>=count-1;
     empty.hidden = !!count;
   }
   function fill(language,pack) {
-    for (const id of ids) {
+    for (const id of Object.keys(pack)) {
       const times = library.index[id].times;
       if (pack[id].lines.length!==times.length) throw Error();
       pack[id].lines.forEach((text,i)=>{
@@ -54,14 +150,41 @@ const shelf = (() => {
     }
     packs.set(language,pack);
   }
-  function init(schedule,format,link) {
+  function init(schedule,format,link,repaint) {
+    redraw=repaint;
     dates = schedule;
     time = format;
     openLink = link;
     if (!library) return;
     const tracks = $('#tracks');
     for (const card of tracks.children) cards.set(card.querySelector('button').value,card);
-    for (const id of ids) {
+    register(ids);
+    $('.details').append(unlock);
+    fill(lang,library.items);
+    const bar = el('div','lesson-bar');
+    const pager = el('div','pager');
+    pager.dir = 'ltr';
+    pages.setAttribute('aria-live','polite');
+    picker.hidden=true;
+    pager.append(left,pages,picker,right);
+    field.placeholder = find;
+    field.setAttribute('aria-label',find);
+    field.type = 'search';
+    field.oninput = () => {page=0;browse()};
+    bar.append(field,pager);
+    tracks.before(bar,empty);
+  }
+  function locate() {
+    const target=location.hash.match(/^#([0-9]{2})\/[a-z]{2}\//);
+    if(library && target && !cards.has(target[1]) && +target[1]<=55) {
+      $('.details').scrollIntoView({block:'center',behavior:'instant'});
+    }
+  }
+  window.addEventListener('hashchange',locate);
+  window.addEventListener('load',locate);
+  function register(group) {
+    const tracks=$('#tracks');
+    for (const id of group) {
       dates[id] = library.index[id].date;
       transcripts[id] = library.index[id].times.map(()=>({}));
       durations[id] = {}; recordings[id] = {};
@@ -75,21 +198,9 @@ const shelf = (() => {
       tracks.append(card);
       cards.set(id,card);
     }
-    fill(lang,library.items);
-    const bar = el('div','lesson-bar');
-    const pager = el('div','pager');
-    pager.dir = 'ltr';
-    pages.setAttribute('aria-live','polite');
-    pager.append(left,pages,right);
-    field.placeholder = find;
-    field.setAttribute('aria-label',find);
-    field.type = 'search';
-    field.oninput = () => {page=0;browse()};
-    bar.append(field,pager);
-    tracks.before(bar,empty);
   }
   function render(track,version,strings,name) {
-    ui = strings; title = name;
+    ui = strings; title = name; displayLanguage=version;
     if (!library) return;
     empty.textContent = ui.empty;
     $('.choice label').textContent = title(track)+' · '+ui.audioLang;
@@ -104,18 +215,31 @@ const shelf = (() => {
   async function load(language) {
     const response = await fetch(root+'library/'+language+'.json?v=1',{signal:AbortSignal.timeout(16000)});
     if (!response.ok) throw Error();
-    fill(language,await response.json());
+    const data=await response.json();
+    if(collectionKey)Object.assign(data,(await privatePack(language,collectionKey)).items);
+    fill(language,data);
   }
   // The key identifies a fixed public recording. No login or private data in Cache Storage.
   async function dub(track,language,signal) {
+    const slot = track+'-'+language;
+    if(member(track)) {
+      if(memberAudio.has(slot))return memberAudio.get(slot);
+      if(language==='en') {
+        const original=await decrypt(track,collectionKey,signal);
+        const item={blob:new Blob([original],{type:'audio/mpeg'}),times:[...library.index[track].times,300]};
+        remember(slot,item);
+        return item;
+      }
+    }
     const key = new URL(root+'library/'+track+'-'+language+'.mp3',location.href).href;
     let cache, response;
-    try {
+    if(!member(track))try {
       cache = await caches.open('renat-lessons-v1');
       response = await cache.match(key);
     } catch {}
     const hit = !!response;
-    if (!hit) response = await fetch('https://endeared-railroad-scored.ngrok-free.dev/sound-api/listen',{
+    if (member(track)) response=await window.rsListen(track,language,signal);
+    else if (!hit) response = await fetch('https://endeared-railroad-scored.ngrok-free.dev/sound-api/listen',{
       signal, method:'POST', credentials:'omit', redirect:'error',
       headers:{'ngrok-skip-browser-warning':'1','Content-Type':'application/json'},
       body:JSON.stringify({track,lang:language})
@@ -128,9 +252,17 @@ const shelf = (() => {
     if (!hit && cache) cache.put(key,new Response(blob,{headers:{
       'Content-Type':'audio/mpeg','X-Phrase-Times':JSON.stringify(times)
     }})).catch(()=>{});
+    if(member(track))remember(slot,{blob,times});
     return {blob,times};
   }
+  function remember(slot,value) {
+    if(memberAudio.size>=6)memberAudio.delete(memberAudio.keys().next().value);
+    memberAudio.set(slot,value);
+  }
 
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted && collectionKey)location.reload();
+  });
   const modal = el('dialog','my-quotes');
   const heading = el('div','shelf-heading');
   const list = el('div','quote-list');
@@ -242,5 +374,5 @@ const shelf = (() => {
     selection=quote(first,parts.join(' '));
     add.hidden=false;
   });
-  return {init,render,extra,browse,wrap,load,ready:l=>!library||packs.has(l),dub,wait,busy,search};
+  return {init,render,extra,session,bundled,browse,wrap,load,ready:l=>!library||packs.has(l),dub,wait,busy,search};
 })();

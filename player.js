@@ -71,8 +71,7 @@
   const start = index => transcripts[track][index]?.[version][0] ?? length();
   const title = id => ui.workshop + Number(id);
 
-  shelf.init(dates,time,openLink);
-  const trackButtons = document.querySelectorAll('#tracks button');
+  shelf.init(dates,time,openLink,render);
   let switchId = 0;
   function label(element, text) {
     element.title = text;
@@ -148,11 +147,12 @@
       item.textContent = ui[item.dataset.label];
       item.lang = lang;
     }
-    for (const button of trackButtons) {
+    for (const button of document.querySelectorAll('#tracks button')) {
       button.setAttribute('aria-pressed', button.value === track);
       button.querySelector('i').textContent = time(Math.round(durations[button.value][version]));
       button.querySelector('b').textContent = title(button.value);
-      button.querySelector('small').textContent = new Date(dates[button.value]).toLocaleDateString(lang, {
+      const date=dates[button.value];
+      button.querySelector('small').textContent = date.length<10 ? date : new Date(date).toLocaleDateString(lang, {
         day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
       });
     }
@@ -305,7 +305,7 @@
     updateButton();
   }
   function jump(seconds, resume = running()) {
-    if (pending || (objectUrl && !(shelf.extra(track) && version!=='en'))) unload(true);
+    if (pending || (objectUrl && !(shelf.bundled(track,version)))) unload(true);
     clearTimeout(stopTimer);
     stopAt = null;
     updatePosition(seconds);
@@ -316,7 +316,7 @@
     if (versions.value!==version) return;
     if (position >= length()) jump(0, false);
     if (audio.error) unload();
-    const dynamic = shelf.extra(track) && version!=='en';
+    const dynamic = shelf.bundled(track,version);
     const src = dynamic ? null : audioUrl();
     const id = ++attempt;
     wantsPlayback = true;
@@ -326,7 +326,7 @@
       pending = request;
       updateButton();
       $('#message').setAttribute('data-loading','');
-      $('#message').textContent = shelf.wait;
+      $('#message').textContent = version==='en'?ui.loading:shelf.wait;
       const timer = setTimeout(()=>request.abort(),210000);
       try {
         const {blob,times} = await shelf.dub(track,version,request.signal);
@@ -340,7 +340,7 @@
       } catch {
         if (id===attempt) {
           unload();
-          message(shelf.busy);
+          message(version==='en'?ui.failed:shelf.busy);
         }
         return;
       } finally {
@@ -481,8 +481,9 @@
     else jump(seconds, false);
     play();
   };
-  for (const button of trackButtons) button.onclick = () => {
-    if (button.value === track) return;
+  if (!article) $('#tracks').onclick = event => {
+    const button=event.target.closest('button');
+    if (!button || button.value===track) return;
     query.value = '';
     change(button.value, version, 0, false);
   };

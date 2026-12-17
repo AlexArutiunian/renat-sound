@@ -41,3 +41,12 @@
 }
 #lines[aria-busy] {opacity:.55;pointer-events:none}
 #tracks:has(>.record:only-child),#tracks:not(:has(>.record:not([hidden]) ~ .record:not([hidden]))) {grid-template-columns:1fr}
+.details {display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.details .open-collection {color:var(--rust);border:0;min-height:32px;padding:2px 0;text-align:start}
+.details .open-collection:hover {background:none;text-decoration:underline}
+#tracks.unlocked {row-gap:20px}
+@media(max-width:600px){#tracks.unlocked {row-gap:12px}.unlocked .topic{line-height:1.35}}
+.page-picker {font:650 14px Manrope,sans-serif;cursor:pointer;background:transparent;border:0;color:inherit;padding:5px 0}
+.page-picker option {color:#342721;background:#fffcf6}
+@media(max-width:420px) {.lesson-search{min-width:min(147px,100%)}.pager .shelf-button{width:37px;min-height:37px}.page-picker{font-size:13px}}
+@media(max-width:420px) {.lesson-search::placeholder{font-size:14px}}

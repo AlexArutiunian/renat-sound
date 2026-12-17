@@ -74,6 +74,7 @@
   try {session=JSON.parse(sessionStorage.getItem(key))}catch{}
   function save(value){
     session=value;remaining=null;revision++;
+    updateLibrary();
     try{if(value) sessionStorage.setItem(key,JSON.stringify(value));else sessionStorage.removeItem(key)}catch{}
   }
   function render(){
@@ -143,6 +144,33 @@
     audio.pause();audio.removeAttribute('src');audio.load();URL.revokeObjectURL(url);url='';result.hidden=true;
   }
   window.rsOffline = offline;
+  let collectionLogin=false;
+  function updateLibrary(){
+    shelf.session(session ? async()=>{
+      const active=session;
+      try{return await request('library')}
+      catch(e){
+        if(e.status===401 && active===session){save(null);render()}
+        throw e;
+      }
+    }:null);
+  }
+  window.rsUnlock=()=>{
+    if(session)return updateLibrary();
+    if(!pending){
+      collectionLogin=true;
+      open(true);
+    }
+  };
+  window.rsListen=async(track,lang,signal)=>{
+    if(!session)throw Error();
+    const active=session;
+    const r=await fetch(api+'/listen',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal,
+      headers:{'ngrok-skip-browser-warning':'1','Content-Type':'application/json',Authorization:'Bearer '+session.token},
+      body:JSON.stringify({track,lang})});
+    if(r.status===401 && active===session){save(null);render()}
+    return r;
+  };
   let afterLogin;
   window.rsQuotes = async (action,value) => {
     const authorize = () => {
@@ -160,8 +188,8 @@
   };
   launch.onclick=()=>open();account.onclick=()=>open(!session);
   $('#rs-close').onclick=()=>panel.close();
-  panel.onclose=()=>{afterLogin?.reject(null);afterLogin=null;audio.pause();form.reset();if(['#voice','#login'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
-  $('#rs-back').onclick=()=>{if(afterLogin)return panel.close();mode(false);refresh()};
+  panel.onclose=()=>{collectionLogin=false;afterLogin?.reject(null);afterLogin=null;audio.pause();form.reset();if(['#voice','#login'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+  $('#rs-back').onclick=()=>{if(afterLogin||collectionLogin)return panel.close();mode(false);refresh()};
   $('#rs-auth').onclick=async()=>{
     if(!session){mode(true);$('#rs-login').focus();return}
     pending=true;revision++;render();
@@ -174,7 +202,7 @@
     pending=true;revision++;render();error.textContent='';
     try{
       const data=await request('login',{login:$('#rs-login').value.trim(),password:$('#rs-password').value});
-      save(data);mode(false);if(afterLogin){panel.close();afterLogin.resolve();afterLogin=null}else refresh();
+      save(data);mode(false);if(afterLogin){panel.close();afterLogin.resolve();afterLogin=null}else if(collectionLogin)panel.close();else refresh();
     }catch(e){error.textContent=[401,422].includes(e.status)?wrong:e.status===429?busy:offline}
     finally{pending=false;$('#rs-password').value='';render()}
   };
@@ -198,6 +226,7 @@
     }finally{pending=false;render()}
   };
   render();
+  if(session)updateLibrary();
   function deepLink(){if(['#voice','#login'].includes(location.hash))open(location.hash==='#login'&&!session)}
   window.addEventListener('hashchange',deepLink);deepLink();
 })();

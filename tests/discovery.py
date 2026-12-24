@@ -48,6 +48,13 @@ for page in pages:
     site,meta,editor,speaker=data['@graph']
     assert meta['url']==page and editor['name']=='Alexrenat' and editor['sameAs'][0]=='https://t.me/alexrenat'
     lang=meta['inLanguage']
+    if page.startswith(base+'en/lectures/'):
+        assert lang=='en' and meta['@type'] in ('CollectionPage','Article')
+        assert '<audio' not in html and 'tracks.js' not in html
+        if meta['@type']=='Article':
+            assert meta['isBasedOn'].startswith('https://aajonus.net/')
+            assert html.count('class="speech"')==text.count(page+'#p')>4
+        continue
     if page not in records:
         feeds+=1
         path=local(page+'feed.xml')
@@ -82,6 +89,15 @@ for page in pages:
         clips+=1
     assert abs(float(media['duration'][2:-1])-end)<=.51
 assert len(records)==len(tracks)*feeds
+archive = base+'en/lectures/'
+entries = json.loads(read('en/lectures/catalog.json'))
+assert {r['url'] for r in entries} == {p for p in pages if p.startswith(archive) and p!=archive}
+assert len(entries)==len(set(r['date'] for r in entries))==139
+assert len(set(r['source'] for r in entries)) == len(entries)
+assert read('en/lectures/index.html').count('<li data-kind=')==len(entries)
+for number,day in [(54,'2013-06-22'),(1,'1998-06-27')]:
+    assert f'Workshop №{number}<' in read(f'en/lectures/{day}/index.html')
+    assert f'en/lectures/{day}/' in read(f'aajonus-vonderplanitz/seminar-{number}/index.html')
 for agent in agents:
     assert all(bot.can_fetch(agent,link) for link in list(pages)+[base+f for f in files])
 print(f'{len(pages)} pages, {feeds} feeds, {len(records)} previews, {clips} chapters, {count} phrases. Robots OK for {len(agents)} agents.',flush=True)

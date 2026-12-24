@@ -26,6 +26,11 @@ export function discovery({
   const records = [];
   const today = new Date().toISOString().slice(0, 10);
   const write = (file, text) => writeFileSync(join(root, file), text.trim() + '\n');
+  function record(page, content) {
+    const fingerprint = digest(content);
+    const lastmod = previous[page]?.fingerprint === fingerprint ? previous[page].lastmod : today;
+    history[page] = {lastmod, fingerprint};
+  }
   const markdown = (l, n) => url(l, n) + 'index.md';
   const workshopTitle = (l, n) => copy[l].prefix + Number(n) + ' — ' + copy[l][n].theme;
 
@@ -38,6 +43,7 @@ export function discovery({
       JSON.stringify([
         meta,
         info,
+        id ? c.originalText : c.archive,
         c.details,
         c.notice,
         c.preview,
@@ -113,6 +119,7 @@ export function discovery({
     } else {
       body = [
         info.about,
+        id ? c.originalText : c.archive,
         c.details,
         '## Aajonus Vonderplanitz',
         ...ids.map(
@@ -173,6 +180,7 @@ export function discovery({
         '> Alexrenat’s multilingual audio library. Each free preview covers the first five minutes of a workshop by Aajonus Vonderplanitz. The original audio is English. Translated narration uses AI and varies in duration.',
         'These are archival personal accounts. Transcripts and translations may contain errors. The workshop pages include context and independent sources for health claims.',
         '## Collection',
+        '- [English lecture archive](' + origin + 'en/lectures/index.md) · [machine-readable catalog](' + origin + 'en/lectures/catalog.json). Historical workshops, Q&A and talks with source credits and paragraph links.',
         '- [Recording catalog](' +
           origin +
           'catalog.json): Dates, languages, audio, transcript URLs and chapter offsets in seconds.',
@@ -250,5 +258,5 @@ Sitemap: ${origin}sitemap.xml`,
     if (process.argv.includes('--update-dates'))
       writeFileSync(historyFile, JSON.stringify(history, null, 2) + '\n');
   }
-  return { add, finish };
+  return { add, finish, record };
 }

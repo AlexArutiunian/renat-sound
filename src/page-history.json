@@ -1,146 +1,706 @@
 {
   "https://renatsound.github.io/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "9713ea790be1b91e1ee803d2c02fabdb6e9d87acaa4a30af59d7a6524886b16b"
+    "lastmod": "2026-12-24",
+    "fingerprint": "d316411d6e1afb2702b45188310a54ac59a5f674c8a3a2f54567d947f22c8ccf"
   },
   "https://renatsound.github.io/aajonus-vonderplanitz/seminar-54/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "e221e76af33db1c8472bc64dd13eb828d4d23ae74ef8c24eba28e8e50260dfde"
+    "lastmod": "2026-12-24",
+    "fingerprint": "d1d48984b873662fa0e51fbffa75799ed8c8a173075109105fa59b496eba42c6"
   },
   "https://renatsound.github.io/aajonus-vonderplanitz/seminar-1/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "2a0054b0142661f38b35c5eead6bd0777e5502377491fa68f3cd2b00e3401064"
+    "lastmod": "2026-12-24",
+    "fingerprint": "372f0c18ca7b642a1f8601909f12ec8ad8f3f3291adbc553afb3287ea10553b9"
   },
   "https://renatsound.github.io/en/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "d6d4462f8ba4b4558bb38ccd5ed7225df9beddfbd76850e99398dcdb595dd606"
+    "lastmod": "2026-12-24",
+    "fingerprint": "0e0d5325c7ecb218b45d935c07611d486d0df90abca8afb4edaaefd794c5d9f2"
   },
   "https://renatsound.github.io/en/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "361aa5e0896c8ebc6f3541ff7986c688aec927d066e14c2da19d65f384aa2967"
+    "lastmod": "2026-12-24",
+    "fingerprint": "a74245486c7cf584c2dfb858498155b0a465664dc14e499769769419eac078ed"
   },
   "https://renatsound.github.io/en/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "4961e02bb1163ef0fb56cc2c3f6a0ce0cb233db8c9c58281f3d21b4b8dae48d8"
+    "lastmod": "2026-12-24",
+    "fingerprint": "06e72ae02db1a6bfe1ef87761825d992f65714328c7ec96d8c7351e357430f12"
   },
   "https://renatsound.github.io/ar/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "94d0d488ca07285d7c090182d512b215480cb50f49571083ae556ad99931205e"
+    "lastmod": "2026-12-24",
+    "fingerprint": "5e80533264b21c4a7bb79ad22b0121990cfeeac4ae657cda93d95aa5aa530916"
   },
   "https://renatsound.github.io/ar/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "696ddf12c2b29d87466afe5b3c1f4da2b8c75532643eb6269a14f84c0efb9bf1"
+    "lastmod": "2026-12-24",
+    "fingerprint": "55548decc172260beb95488ecb77444e40572bf177b7102db286eb53a36422d5"
   },
   "https://renatsound.github.io/ar/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "f1fbb3f5ac2546b6b783397262f2409666832edd5df4c76ebaa8dfffc65e920a"
+    "lastmod": "2026-12-24",
+    "fingerprint": "53c88e5e3798d5c3ff21194e621b9ae92f0c973bbb875c9a3839e659aa46aaa8"
   },
   "https://renatsound.github.io/zh/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "ad2a9ab0e2501936f78204d700d17fd82751732fca84d4bd6f86fa900ca1acef"
+    "lastmod": "2026-12-24",
+    "fingerprint": "5551783e54996739a22b6ed4442bd43cb5a51e457a86d1cd3c2bf689fc17f29c"
   },
   "https://renatsound.github.io/zh/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "0434ee9a89c26274abc5ad959d6231e80df3976d9ad7ae76a327daefa850bb08"
+    "lastmod": "2026-12-24",
+    "fingerprint": "17e523820135a495b1a8229ef6854081a33931b86705f811196bbdf966d5ccc7"
   },
   "https://renatsound.github.io/zh/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "bdc732ff256bb760cb05f52944fb20ce08f349ee1455d72f7ccf579809348b8b"
+    "lastmod": "2026-12-24",
+    "fingerprint": "7c554936ed653962f4b6d567c855b09b76029e1dbc4f040805c4b83ea190310f"
   },
   "https://renatsound.github.io/hr/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "6a5a9681ff0d47186bff03f74462e1b6f7097de2107811748ad8e30e26e3359c"
+    "lastmod": "2026-12-24",
+    "fingerprint": "ae84cd91728ecce87fefbd87de39abd1fcc9dfa7da34452f28b0e9ec816d7308"
   },
   "https://renatsound.github.io/hr/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "217708bab17d4cbfe2ca5b2aaf8f13c242c4bcd36284b27a18241d45974df897"
+    "lastmod": "2026-12-24",
+    "fingerprint": "54cd5b7045629d613e60bb0160d3f25ce2694e116ddecadd8f89e19e66d063c4"
   },
   "https://renatsound.github.io/hr/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "376769f6a89f614bc8ffd8a0cc6996f5b2c56b10736d364df281bccdb91dc221"
+    "lastmod": "2026-12-24",
+    "fingerprint": "3f9fe143124875a41a5036cee3a7b7066fff6797a6d98ec7c62e47ad91509d3f"
   },
   "https://renatsound.github.io/fr/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "dc857f15da3fc5e7805811a8110d7cd9b315b94161ab4f1e2177a7d3d7562688"
+    "lastmod": "2026-12-24",
+    "fingerprint": "89713b5d066ca04b3e78867f3b84bc27b581bc1a18dfa688c6d45d113b3fad55"
   },
   "https://renatsound.github.io/fr/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "a8066ead593b1a2ee6d554dd8582dfbfc85d237e9688c04635b91870cb3394e6"
+    "lastmod": "2026-12-24",
+    "fingerprint": "5b64899478e8443caa717b77c09040b24f1f4412dedfab3887dca8bd4366e4fe"
   },
   "https://renatsound.github.io/fr/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "600323dc058cce6453dfa241d8f7a787b6a201090e748848b856eb7b83205e4f"
+    "lastmod": "2026-12-24",
+    "fingerprint": "9ad67ff4bcb4897ec78bb1b637af13b88b4d9015793283200346a7810ca33a4a"
   },
   "https://renatsound.github.io/de/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "e9bb137481b3e74ad3620113830859a59824ded663a137a6477e0b0d75bac7aa"
+    "lastmod": "2026-12-24",
+    "fingerprint": "6d7adf40d612ab06f8c265e5dae216636263551042a1fcca20ca28ad3bbdd361"
   },
   "https://renatsound.github.io/de/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "e901b044793b827624706d12a28d97322d785c05968c18c42a016c41dbf2e745"
+    "lastmod": "2026-12-24",
+    "fingerprint": "ca4b3bd09f2db8b15695e224a54e4d7d6a3585a2a001432267513e452de94ad0"
   },
   "https://renatsound.github.io/de/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-17",
-    "fingerprint": "20f8c095b6a623a1bf7ec30876d0a473c8a5456406ed56a2d1d1d8a5d27de893"
+    "lastmod": "2026-12-24",
+    "fingerprint": "ae3c63953fac739c96df74b54b35508f2f321b6bd952108ee55c47c8011976dd"
   },
   "https://renatsound.github.io/hi/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "d4ff4ca5e964c98cb9b3e9553ada69747102a45d98bb25a2dcefdd68a1175b29"
+    "lastmod": "2026-12-24",
+    "fingerprint": "13e6683c37bdd3aaf772877bcd9aa0525392dd52df02614f47a628ed8fbc85d7"
   },
   "https://renatsound.github.io/hi/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "c37817ac4320abe27205ec20bd00335bc078d31aa88d471eec64cce1b32307ab"
+    "lastmod": "2026-12-24",
+    "fingerprint": "4730075d7f77d090c2f2e1756b6b5b0e4de3f203d691e6427bf02c6db26e067c"
   },
   "https://renatsound.github.io/hi/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "b0dd3313d4b3c5856516d8cf520d314f5648257617c73aa898bb3bb1c11f8c06"
+    "lastmod": "2026-12-24",
+    "fingerprint": "0f95d6728f76e5b9e7f66b2e03b4f169afc349a46703bbb7f27964a5a348b44a"
   },
   "https://renatsound.github.io/no/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "3b230c9483520e5d5eac12a660cefad8bae1118e9619dabdbe2a33188939881f"
+    "lastmod": "2026-12-24",
+    "fingerprint": "88b8e912dd07dc8a7176cc7a1df37099c7d697962a0704038b531d7a66b0cb89"
   },
   "https://renatsound.github.io/no/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "8edf60dd508104e1e11ab7229afad9d6aef78d0f2b43b3aad61f48717f427cf8"
+    "lastmod": "2026-12-24",
+    "fingerprint": "6dc306f67780e51ba8662f28447473209790767412feed96898e1656bd069eac"
   },
   "https://renatsound.github.io/no/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "4f9d4cf730eec78556a4f49108603573675771ca42b862b98e0fc8ac6d19c6d2"
+    "lastmod": "2026-12-24",
+    "fingerprint": "f8f401a785271452298b8a64925d1f080b3786e7b182fbab6e2d899ec8f9714f"
   },
   "https://renatsound.github.io/pt/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "863aea78ee38f8861209fecbd57a5f4db1c89f677f1a816c808e22b43e4f9877"
+    "lastmod": "2026-12-24",
+    "fingerprint": "45c1f651947be45fcb00daf97f8d69ed0a47eaab8bf8d34e46b712d41f6730b3"
   },
   "https://renatsound.github.io/pt/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "c49a7b9b97e834c59ae8608575d8ea076ea13aa933af974a2f256e6094e3cf65"
+    "lastmod": "2026-12-24",
+    "fingerprint": "35286a7a531d481be7d32f02fcbafd5a43549635a286eeabf0aea7e756847cb0"
   },
   "https://renatsound.github.io/pt/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "52e4b6afec124df092714285ca82af45398f217d0e87a70d8b17030f9d3d9d0c"
+    "lastmod": "2026-12-24",
+    "fingerprint": "da2caa18d43f5f3e6af08f29b97fc8ae945748baec710a5d47af5d468a25ec0c"
   },
   "https://renatsound.github.io/sk/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "bc8357a817c785a6849e518c6ade4ea214b2741fb6a0ddd8a40d40e4bbce9055"
+    "lastmod": "2026-12-24",
+    "fingerprint": "55ad82af0d6ca124261f9bd3097a2b4d2944a942dbc899b241ae1216a1b8b950"
   },
   "https://renatsound.github.io/sk/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "6cd70b2666809f019b368f641fc2df5eff116e868b19ac3cb6c09be56d3d3744"
+    "lastmod": "2026-12-24",
+    "fingerprint": "fe9d6a6f62c6616e5c4767aabb2e9faaada566dd6dbcea7f29c976f32dbd003d"
   },
   "https://renatsound.github.io/sk/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "e2278b9c9064162730ed133e2704b344393b08a40c94a3ff072b81712a090114"
+    "lastmod": "2026-12-24",
+    "fingerprint": "e60836cea0fd22704fce6ef80e641d092aad2491e6f62b5c486474c9168ec174"
   },
   "https://renatsound.github.io/es/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "036b2c75c1bd97f74752903c4668ed9470c78c0b3eb98cc46a2c54b729d72f42"
+    "lastmod": "2026-12-24",
+    "fingerprint": "8452b3248a35c162abd379bf712919700d4b3722db533841776d8414d6c6c698"
   },
   "https://renatsound.github.io/es/aajonus-vonderplanitz/workshop-54/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "f8f7d014de3ba19e1e6d23a1029be751098b431bb0ccbad237fd25e2cc2de12c"
+    "lastmod": "2026-12-24",
+    "fingerprint": "8a9d7c72716d4b7eb5ca093e0c860579c7ffa041da104bc3170f9ffb4d2094d0"
   },
   "https://renatsound.github.io/es/aajonus-vonderplanitz/workshop-1/": {
-    "lastmod": "2026-12-16",
-    "fingerprint": "d17a3cb701c714a826c14c8a71a839e9a49a78f3c11dbc1cc34259bd80c2e900"
+    "lastmod": "2026-12-24",
+    "fingerprint": "8548704cb6fad4c348aea79f06eae09a6c57c0569a42b0d2f0e161fad0533870"
+  },
+  "https://renatsound.github.io/en/lectures/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2724fc55831a48e1b19c0f19a60b4502c95c3c5463af6d55a01d2a62f48a5d6c"
+  },
+  "https://renatsound.github.io/en/lectures/2013-06-22/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "34ae72414cb5597c77348ae45f5ea251bc1498adaa776090f4fcf4a83aff2445"
+  },
+  "https://renatsound.github.io/en/lectures/2013-06-16/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "492df29a85226763dc71da3724008262e17210d5c643ac9dc8dfd06c5810cfee"
+  },
+  "https://renatsound.github.io/en/lectures/2013-06-01/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "a0858d168c9a24e3710bf6d257317971856298c749476ed5be71eb062fe6d7f4"
+  },
+  "https://renatsound.github.io/en/lectures/2013-05-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "120afef1504fb5434ff6b3d7ffca820dcad25572fe56dab3e9e37a774e1b4e34"
+  },
+  "https://renatsound.github.io/en/lectures/2013-04-27/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "65dc49117bc196d7ed7779240ce6e9c742e75122ed71c33412c8e5bceb46aee3"
+  },
+  "https://renatsound.github.io/en/lectures/2013-03-09/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "1015373dc1509172e1530c5d5729a26f5e0e594e635881e4ddf7f99b5f154fd1"
+  },
+  "https://renatsound.github.io/en/lectures/2013-03-02/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "e9d92c97afd5ba56fffd3ee84f2eb31088225a00f09eb13bb3fd76da693f83c4"
+  },
+  "https://renatsound.github.io/en/lectures/2013-02-03/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "ad1d44f9adcfb9e33cada4cce8333e1508833c8120ea84df96ae720f05c68498"
+  },
+  "https://renatsound.github.io/en/lectures/2013-01-27/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "f0279eba140a0b9e71fe48efef562305d752e35236314c47255201f39b857be0"
+  },
+  "https://renatsound.github.io/en/lectures/2012-11-18/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "1de0fb3462fff2bb5bf0f93e52d7b2e6f69b108aff2fc7b1af83a36f152058bd"
+  },
+  "https://renatsound.github.io/en/lectures/2012-11-10/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "a914286a88c357fc8038c94a53ae2f207f9279e6113e56da665955e2d9eeb4d4"
+  },
+  "https://renatsound.github.io/en/lectures/2012-10-14/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "52e8b28ae4227e88edf99d0f46608ae4ddd751f4c5ce23ba1ac5aa91b2755d88"
+  },
+  "https://renatsound.github.io/en/lectures/2012-06-02/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "644c942b51f3ba47fad60b78130c8db3a566cdc9b54bb9a32f7e5dece71ddfd6"
+  },
+  "https://renatsound.github.io/en/lectures/2012-05-27/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "5d62d8ea57d43d62918a54d82a1241631ac00fd23f443df798a1040531137d6f"
+  },
+  "https://renatsound.github.io/en/lectures/2012-05-20/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9e9941488568736deef586736e715bcb29becbb7549afccd0f8cf571e612f556"
+  },
+  "https://renatsound.github.io/en/lectures/2012-04-21/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "64ec6cfe6bc4bffbcabcc7063d53dfcc116bf6c0b6224da7106463de3c58457c"
+  },
+  "https://renatsound.github.io/en/lectures/2012-04-07/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "5057396c2677872d9d0d6280722b81f2c8872186cd59f57697a034416cb3169c"
+  },
+  "https://renatsound.github.io/en/lectures/2012-03-31/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "527f84ad8f307e621ea4cdcf69a61fc8163430780ed65ed69a7d5eda25616ced"
+  },
+  "https://renatsound.github.io/en/lectures/2012-03-18/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "0f54c0051903022cec4ac3848d838df7874ef15d3ab3821f8a53e1eab2a92ddf"
+  },
+  "https://renatsound.github.io/en/lectures/2012-03-11/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "7ad6d9fd0298310407cb4315366d742b2ac97372e12a62edc90a1a9e38164316"
+  },
+  "https://renatsound.github.io/en/lectures/2011-11-12/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "175a1087eebf6084da6f3930241d86e97e2b24ed1a0973c2a3ad4b22b9233802"
+  },
+  "https://renatsound.github.io/en/lectures/2011-09-11/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "954caaaa0c4b6a5d63adad6b7900c405bec9801a70fbf3530e1e90ae8e5ddcdf"
+  },
+  "https://renatsound.github.io/en/lectures/2011-09-05/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "42c4d799a57056f1ef3a69f7b6d2900ea261b51a1c7a5268c4033386e0494eb2"
+  },
+  "https://renatsound.github.io/en/lectures/2011-08-28/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "07d7891d2b66038d4710a9927ddf63167ac6c1f243ce809350c7c0abb2fd3111"
+  },
+  "https://renatsound.github.io/en/lectures/2011-08-22/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "029ca3817a6bae4d7e21bae9cdef7aaa560a02487fa6b7bdd0d4ec6987f63e25"
+  },
+  "https://renatsound.github.io/en/lectures/2011-08-13/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9c60b6d0925205013280cf1cf7ec9c6382051685b7e8f199d039e13ad43107f6"
+  },
+  "https://renatsound.github.io/en/lectures/2011-07-10/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "f33c0fe5ca37d72c1cf9eb3f9644a1711af2677e28bddfd4e8e078e81fc0e64b"
+  },
+  "https://renatsound.github.io/en/lectures/2011-06-18/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "b3331c598f6fd5f73b8fcbd2046037f6bed42d32cd583cc47315233312ff4074"
+  },
+  "https://renatsound.github.io/en/lectures/2011-06-11/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "50bfdbee8197d388f62176a63fbefae09a883029aae5b130dae75ebd4a865a93"
+  },
+  "https://renatsound.github.io/en/lectures/2011-06-04/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "a50758e9ffaec46b2e25554729213bfa79a0215223fd99aed130ba7e67fa832c"
+  },
+  "https://renatsound.github.io/en/lectures/2011-05-29/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9487ea68d733e59c92ba2ed2ee62faff9bdb731c33ac12aba44ce8e3a968fbbc"
+  },
+  "https://renatsound.github.io/en/lectures/2011-01-09/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "930ec69f0e903402ac8c5866c81a23bf8c6605f4c4460fb7fefbf69b1ec0d898"
+  },
+  "https://renatsound.github.io/en/lectures/2011-01-02/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "43d4713b7014c02044909b50c7b10d48ac294bc1420905e2fc477bf8375572da"
+  },
+  "https://renatsound.github.io/en/lectures/2010-10-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d96a3ef1d6cd62b0e0382df68e02c58fd21d905e8e562007b561116229a3b742"
+  },
+  "https://renatsound.github.io/en/lectures/2010-10-16/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "962d1814627d7fc5b14255cf4dbb7852fffa9b995d0af3b10dbcf116901d2c21"
+  },
+  "https://renatsound.github.io/en/lectures/2010-10-02/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "825848ebfe06a9fcb5dcf1e1a930e8d51c4d42554e264f438a23fe3b702a0b31"
+  },
+  "https://renatsound.github.io/en/lectures/2010-09-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2d6dab28bc2c4e7899de6d4abfa78b472fde55ef977231b281481a800e9c3826"
+  },
+  "https://renatsound.github.io/en/lectures/2010-05-30/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "fcdb393b38a3e960dd95a7ea299701b87c95eb19fc41dde6b7f80b518c3c38c9"
+  },
+  "https://renatsound.github.io/en/lectures/2010-05-23/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "86c346625e1ae9dab67be0001da41d185b3e574b80965623ffc616cc871c9bed"
+  },
+  "https://renatsound.github.io/en/lectures/2010-04-25/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "55494a0e555c10317069fe742d6b8f3d3f778dd9fc1419ee2a9336eb210e3e7d"
+  },
+  "https://renatsound.github.io/en/lectures/2010-04-10/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2cdf3837da1c2899605761d06eb5ac4fa535b2953fc805fbd563f6362f25486e"
+  },
+  "https://renatsound.github.io/en/lectures/2010-04-04/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "88e2e41a11aa6b7b14e1a7b7cf08f2df090f57dbe73d9061dcd3ef0db4f5a36d"
+  },
+  "https://renatsound.github.io/en/lectures/2009-11-14/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "a843d888bb1ffeb2d964c26715bcc016842b6c56659f99971464f0314eb0139a"
+  },
+  "https://renatsound.github.io/en/lectures/2009-11-01/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "5d939f6649951e2f4ba5caf0631eab4c008b501c4cf45436ac6c7f0955081679"
+  },
+  "https://renatsound.github.io/en/lectures/2009-10-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d5d282303a3e0b08a1b757b4c579792509eeaa1cb619a404b6ea85c3d5483426"
+  },
+  "https://renatsound.github.io/en/lectures/2009-10-03/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "4964dd59ac6797fafd5689bd4c9755f8ce78fe6f6aa628e8a46bb9efa097f305"
+  },
+  "https://renatsound.github.io/en/lectures/2009-09-13/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "082513a4ce7c63b62a924eecb49e851f8ac2a764260afe49b6c270d11f8d0301"
+  },
+  "https://renatsound.github.io/en/lectures/2009-06-07/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "8712984367c94c88481caa9324e78ea9279d2678815e1b480bba63da911b5785"
+  },
+  "https://renatsound.github.io/en/lectures/2009-05-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "3c06c7850984d43afd0c450cb338a699fbf00af1dec3d57397420b26f6df7573"
+  },
+  "https://renatsound.github.io/en/lectures/2009-05-09/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "8d775a9ee54e7034f52cb4102725ba079140130664ed6b587c717a3e2c61f677"
+  },
+  "https://renatsound.github.io/en/lectures/2009-04-25/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2b290b3894f549e8544d7d7ece56e1ce9867d77b5274a55cfc7c54593a820f27"
+  },
+  "https://renatsound.github.io/en/lectures/2009-02-22/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "89e828d58c0ea189554af91e9f5b3636a9b23480346c7a78e71d74e6a9cd4f4f"
+  },
+  "https://renatsound.github.io/en/lectures/2009-02-01/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "453a6227e0202b974a9fe21e04f79391cd6c894cb30750b18bbd4bfe79d2c406"
+  },
+  "https://renatsound.github.io/en/lectures/2008-12-14/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "eaf2436d8ef89287290857f98a5baeab2dba1d52d8e70b86bb3ec444a0cfe71f"
+  },
+  "https://renatsound.github.io/en/lectures/2008-12-07/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "a99e0fa30dccdcd274925c7e1458d1ce86e7f47fc86dff1efcf28f281cd9bf67"
+  },
+  "https://renatsound.github.io/en/lectures/2008-11-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "58ea45f869b5550bf351919a09871f96e56787f26b96c410ccba52e0a8f9e33e"
+  },
+  "https://renatsound.github.io/en/lectures/2008-09-20/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "4abf18d24c80aa9bf8c1ad3442bdd2eb9e828717ad92e166624d68915068deb7"
+  },
+  "https://renatsound.github.io/en/lectures/2008-08-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "702a93f0a002fe249ea475d36ff01612ac729403cd88c6636ccdcbb469db1158"
+  },
+  "https://renatsound.github.io/en/lectures/2008-07-20/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "3a586055cc6bac7e00b8f239470e81eea2c3d671a8d3b033d2da7785f9cfdf70"
+  },
+  "https://renatsound.github.io/en/lectures/2008-06-29/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "329f91cd83c9654f18fdd78931fad3ff9ddacde3132bc4f68ec0c5eb79bd3e56"
+  },
+  "https://renatsound.github.io/en/lectures/2008-06-21/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "5d648cb0909de993bbd9b68dc89cfbb93aebf8ec7a6f8953d0a10e6ecef326a0"
+  },
+  "https://renatsound.github.io/en/lectures/2008-04-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "8be64c7a2e65e6441c5dc4c8f6430fa20c348f6e948ddb1b4dc10f1000b79724"
+  },
+  "https://renatsound.github.io/en/lectures/2008-04-06/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "0fde87afa92872a065f61778eafb886c67f2e45b2be6f69fda6a342b0aca7ce7"
+  },
+  "https://renatsound.github.io/en/lectures/2008-03-16/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d038d172620d8f6ee8a13b8c6131939d7df7a136fd6b8b6a55a78b7c8962ed28"
+  },
+  "https://renatsound.github.io/en/lectures/2007-11-18/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "43690c7dd071e6a6f5299fc861ef2413fa3c1b92589ee398ffa1a11e664f805a"
+  },
+  "https://renatsound.github.io/en/lectures/2007-11-11/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9333bb7745a9eaeb7e152d6082e6b40bf3366a9f6b6beafdb1cb480061f8a0c6"
+  },
+  "https://renatsound.github.io/en/lectures/2007-10-21/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "ae412ff9cc597ebad190215e24ef946580bf2452000cd14143f0196927500012"
+  },
+  "https://renatsound.github.io/en/lectures/2007-09-29/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "4a542a7e13658da31922cbb28e7d2609b18a40136dc514983e07aee389a93bd9"
+  },
+  "https://renatsound.github.io/en/lectures/2007-09-09/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "df86bfdd36e425ab45b6df6828c58c60ff584cfec1171f80fdc204f731bf279d"
+  },
+  "https://renatsound.github.io/en/lectures/2007-08-19/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "755f0db17bfb41b8a4aa055f0690f9f06dc8444172d868e54abbd2e84c45ae5c"
+  },
+  "https://renatsound.github.io/en/lectures/2007-07-21/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "402441133365d3ca1d89265c9f11da6f3ebbe2f1849f4a6e4b48a5027a055563"
+  },
+  "https://renatsound.github.io/en/lectures/2007-06-10/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "1eca2a298fd541b742e21b4b1eefe6dfa845e00349a4a26a984a626f4118de07"
+  },
+  "https://renatsound.github.io/en/lectures/2007-06-03/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "92cdcb273b24d9202921cb5570e528ae1d75b71d1d21220a1738fe2d8ada474f"
+  },
+  "https://renatsound.github.io/en/lectures/2007-05-19/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "6b08a96d9207e5373fe5005df266a5eaeaa057d5f503ccda8ec0b4f83ae9e000"
+  },
+  "https://renatsound.github.io/en/lectures/2007-05-12/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "e2d9e4eeafd3cf5df831637726d09f7519f450bdf1c0e760e06f6c435ad3da0e"
+  },
+  "https://renatsound.github.io/en/lectures/2007-02-25/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "0cb795f0174880fd9848cc41bd4888f0c7fddbcfdde8dcc5541fe8349cae4acc"
+  },
+  "https://renatsound.github.io/en/lectures/2007-02-18/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "cb2c0c1821b580d1034952a815aa90df50d07de3c180369e0052e923a3664941"
+  },
+  "https://renatsound.github.io/en/lectures/2007-02-10/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2c867478f2aff6bc18c1451f2ee3f263c0028f3db00602739faa064336d71e76"
+  },
+  "https://renatsound.github.io/en/lectures/2007-01-28/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "ffa1d99b93891417a0f586806d8d7835bee73025ccb984b91c864ee5cee75561"
+  },
+  "https://renatsound.github.io/en/lectures/2007-01-13/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "b56c64e8192681d254132454a1211eaa75426c8744ff04713440ea2abc166502"
+  },
+  "https://renatsound.github.io/en/lectures/2006-12-17/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "aaf819a4995eb1b2e0041139ff5aea6a5d730bccceaa3ad0c1ac69fb66e3dbf3"
+  },
+  "https://renatsound.github.io/en/lectures/2006-11-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "99b339927c1a56685e11401d6e2c0edca8f59afe4cdf4fc741382489bfc09359"
+  },
+  "https://renatsound.github.io/en/lectures/2006-11-11/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2d20e6ee51eddd3f00aed6575143b62eb2020b328beb1ccf9c82b3c6b8aec57b"
+  },
+  "https://renatsound.github.io/en/lectures/2006-10-29/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "6cac870f1611e374fa84d5331c905d4d52f83a049c130cd3bc9c2304407d0311"
+  },
+  "https://renatsound.github.io/en/lectures/2006-09-10/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "c7c3c3d6d794e2dd304314d75c3c382f0d6460544d59949dd233c1e38d8acd70"
+  },
+  "https://renatsound.github.io/en/lectures/2006-08-20/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "a5733931cb074cd72c4b0c151051a9deb8d0e471dfafbb1c95c0f3da0f83f60d"
+  },
+  "https://renatsound.github.io/en/lectures/2006-05-27/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "c4896012eb54fc0d61bf0e0419c16f6ca83c54874f4bf5927763864fa971c21f"
+  },
+  "https://renatsound.github.io/en/lectures/2006-05-20/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "e2314b33c6848de08b34de28766c89279a59c9fa83eeb3e1c0adbcbd7200f207"
+  },
+  "https://renatsound.github.io/en/lectures/2006-05-07/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d6327df5a3ac3ab4ff0ffc38b28034371ab6913d87c9639f1377e370aabe726a"
+  },
+  "https://renatsound.github.io/en/lectures/2006-04-29/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "280e3b286b9e31de49cfcca54c8fb12f2938c3f064664f1e43155c46a657fad4"
+  },
+  "https://renatsound.github.io/en/lectures/2006-04-22/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "b3740ec55eb24891ee69fb1b628f688d17419629013b861d0ab1ebb7f54cb737"
+  },
+  "https://renatsound.github.io/en/lectures/2006-04-16/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "13331a6fd51db589c065a921288322a485b0c79a47132238c2ecae8c9fa58c35"
+  },
+  "https://renatsound.github.io/en/lectures/2006-03-19/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d4b54b60b2c4949016f79aa7550e0971bcd64fe7b3040feddec5b989eb7e39ba"
+  },
+  "https://renatsound.github.io/en/lectures/2006-02-12/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "4ae5cf4d0cab430c3ac26c4cbb71828f2ab0afd43b537fc82dce766415edf3cc"
+  },
+  "https://renatsound.github.io/en/lectures/2006-01-29/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "89b923c53451ec67b68300ff65c156c059cb68cc5ae65c668478441689110800"
+  },
+  "https://renatsound.github.io/en/lectures/2005-11-27/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9c3964a3f341a91090f38c400576f4a45ab8915a54d61adbb3dbb32affdfd3da"
+  },
+  "https://renatsound.github.io/en/lectures/2005-11-13/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "ff8214c460027a86dee150ee156f29703a9c6fbc479d3fccad5c77adcb49914e"
+  },
+  "https://renatsound.github.io/en/lectures/2005-10-08/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9ee8229f55c16c73eb575c0a9beb7186aba8a329143aee74a3bdfdec01176684"
+  },
+  "https://renatsound.github.io/en/lectures/2005-09-12/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "247d4fc7679c5630b7e469604ecf3daee0e3b3a3abb26beb53385c7996ec3241"
+  },
+  "https://renatsound.github.io/en/lectures/2005-07-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "96b67b645426f1fa614e399a65c4f85ec6fad19259f635448c1e2579502fc5d0"
+  },
+  "https://renatsound.github.io/en/lectures/2005-07-16/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d446bd9ac81b7961825b1c29f60a4e8f7961ecdf5cdcda31caee3013b1cb486b"
+  },
+  "https://renatsound.github.io/en/lectures/2005-04-17/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "34d0b2d84a16367b16ee168aeb05675c981074fefef9cf013a31f6e3e4c5e88e"
+  },
+  "https://renatsound.github.io/en/lectures/2005-02-20/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "bd52e3a16262362a94a5c66b98a5912c3cf78af18668a6b69dcd164857c268da"
+  },
+  "https://renatsound.github.io/en/lectures/2005-02-12/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "f88df083b47d109260fad323533440f45296c40634f3794319cc27cbd0865416"
+  },
+  "https://renatsound.github.io/en/lectures/2004-11-14/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "0047c97eb90e6a352c17f3c4660171f66364d641459a7fa6e214dc97f190c871"
+  },
+  "https://renatsound.github.io/en/lectures/2004-09-12/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "251153e2a39ac889cded3ddfccec09591a05a407c451162b2eeea536e44e8cb1"
+  },
+  "https://renatsound.github.io/en/lectures/2004-06-06/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d94655c30c67ce2b4fd34186958c264203e4aaa1dd89a92f87249d2cbfaa1baa"
+  },
+  "https://renatsound.github.io/en/lectures/2004-05-22/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "785ea79e14e34499e741a5ed12742bc0fc41d045da3f6d0279b679f2f394a026"
+  },
+  "https://renatsound.github.io/en/lectures/2004-05-02/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "fc511f79bb2a24403c6e8dc6efd4d9f9a7620ca0b9ef1fd514ec6d3dac9d192b"
+  },
+  "https://renatsound.github.io/en/lectures/2004-04-11/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9db43c87d50417392d6dab12e1426d2add54dd5901d5fff3e886adf03e9a29a2"
+  },
+  "https://renatsound.github.io/en/lectures/2004-02-01/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "e89a50dc0c2c1cfe8abd4b612765aaf9f98b5750cffaffc335c00485d2e70c8e"
+  },
+  "https://renatsound.github.io/en/lectures/2003-12-07/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2105549f11db57a53965efdf43c4155b9a72c000b97ecc4dc9b4d201590bf7fd"
+  },
+  "https://renatsound.github.io/en/lectures/2003-10-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "9762371fd13903195ddfddae1b049b28692b132162355181e66c00e795d8809c"
+  },
+  "https://renatsound.github.io/en/lectures/2003-10-18/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "13721c3ba175516ebbc88daac47847b6cf7add6d7e11318c058820c437f2627c"
+  },
+  "https://renatsound.github.io/en/lectures/2003-09-14/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "c8c4bd4409a1941d79ce27d0d31621a315d9aad77221449aa945103139e12f80"
+  },
+  "https://renatsound.github.io/en/lectures/2003-08-17/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "1e1437171d8962e695173028be3abf10ed077e9ee0d3403dc0fe9f47f9b9b6ef"
+  },
+  "https://renatsound.github.io/en/lectures/2003-06-22/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "c052ddca302543fec4980391c4eebd5fee59c25c5ff0fba1fd586d89bfe55e78"
+  },
+  "https://renatsound.github.io/en/lectures/2003-06-08/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "b0af5ee12d3bfcb4224b023451c8fef27f9dddf2b9ffe1a453c3e97cf0414dd8"
+  },
+  "https://renatsound.github.io/en/lectures/2003-04-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "91c8353ba457cbca8db458d7f22ada6002fd5fba319d9f50d0ea5a4d7cafc1f4"
+  },
+  "https://renatsound.github.io/en/lectures/2003-02-09/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "5455b8f04b08b8fdb004dd922ba32f0ca8659221f4c6f16094ae1b69f9d10d19"
+  },
+  "https://renatsound.github.io/en/lectures/2002-12-08/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "c06b6f8c65e746136e220de10f7377afd04a88f9ba2695417b3107c5ab01233d"
+  },
+  "https://renatsound.github.io/en/lectures/2002-10-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2bc7d52c52f2bfbba557d2d9736712d889ce693dac8d893ecad3c614abf88e8f"
+  },
+  "https://renatsound.github.io/en/lectures/2002-04-14/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "906b66d192a04e9db6055250f50ef4c62f39783aea3789a17eb5fb4b33af7f21"
+  },
+  "https://renatsound.github.io/en/lectures/2002-04-06/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "1ae685ebfbc4dbd4448b00b8ea825a6d42c45aaf907e6f65c79cfe40ae1b4616"
+  },
+  "https://renatsound.github.io/en/lectures/2002-03-17/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "7e363014d4e51ca8360948a12be4b2425a0b78a76b5a21fc19cfbc001a09674b"
+  },
+  "https://renatsound.github.io/en/lectures/2001-07-08/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "aa6062a6bd2d5f8825fa0d14a7cb33308df98a0c5812ffeac8d9e23a9c7ae196"
+  },
+  "https://renatsound.github.io/en/lectures/2001-05-27/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "3dec6a87fd8d7bf53b5a2288795e0b3c2490bd1183dfbfa21d2d55075d8cac1e"
+  },
+  "https://renatsound.github.io/en/lectures/2001-02-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "88eb6e2acd99d21e707eba1922809fdd682f55e6e129e9ad4392d7dd47f4078b"
+  },
+  "https://renatsound.github.io/en/lectures/2000-11-17/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d2f5cf0ac99d3574fd65186c14ab41da8bba2110f0c877e876b3690f5733b438"
+  },
+  "https://renatsound.github.io/en/lectures/2000-09-19/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "a46c05cf6261183c0749c73824f7db23e94bc51f8df48a0785ab22e183b0473f"
+  },
+  "https://renatsound.github.io/en/lectures/2000-09-02/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "d44c079a33dbfb79dddf227ac41086d8d4faa77f41cb29c006e4183ef929c0aa"
+  },
+  "https://renatsound.github.io/en/lectures/2000-05-21/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "4e8a4811eecb924cbab279786b68d080b17c0cd30010187961012e221e6e57a0"
+  },
+  "https://renatsound.github.io/en/lectures/2000-05-06/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "1c64c0b467b50a43c58424e61396b80087ea42c5e4cafd1cf9d20f1c0e84947f"
+  },
+  "https://renatsound.github.io/en/lectures/2000-03-26/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "08940df3514d032ddcd0336999be06425c99a661b667415420aade442a589868"
+  },
+  "https://renatsound.github.io/en/lectures/2000-01-22/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "2fd808a54a2e36d92942528e4468c7afe02e84447e2f2a96af5c3209360016b1"
+  },
+  "https://renatsound.github.io/en/lectures/1999-11-07/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "855a37a4fc7d1801d5ccf3183ef57724b5dd67a3fe7cda7fde61bd4793bef97b"
+  },
+  "https://renatsound.github.io/en/lectures/1999-01-24/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "e1a957bce36aaff3990c57173c11c65d4786800cfa7488cf6e63ade20e56f307"
+  },
+  "https://renatsound.github.io/en/lectures/1998-06-27/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "3d8111a6d6ba1f84e02e9bdf8f647d1a4816b4d4133cbfc3cfe73aa44d4c1fc1"
+  },
+  "https://renatsound.github.io/en/lectures/1997-09-07/": {
+    "lastmod": "2026-12-24",
+    "fingerprint": "6c421a66440d52dd54fcc255d1c4c719efe70e0c9990fd947174d787245b749e"
   }
 }

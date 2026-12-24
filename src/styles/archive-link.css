@@ -1,0 +1,66 @@
+.entry-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: clamp(16px, 3.4svh, 36px);
+}
+.entry-actions .explore {
+  margin: 0;
+}
+.read-archive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #823519;
+  font-size: 15px;
+  font-weight: 720;
+  text-decoration: none;
+  padding: 14px 21px;
+  border-radius: 32px;
+  border: 1px solid #dcbba6;
+}
+.read-archive:hover {
+  background: #f7ecdf;
+  border-color: #b9451c;
+}
+.read-archive small {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.workshop .read-archive {
+  margin: 12px 0;
+}
+@media (max-width: 600px) {
+  .entry-actions {
+    gap: 7px;
+  }
+  .entry-actions :is(.explore, .read-archive) {
+    padding: 12px 14px;
+    gap: 6px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+}
+
+.entry-actions .rs-open {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .entry-actions .rs-open {
+    font-size: 13px;
+    border: 0;
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  .entry-actions {
+    gap: 4px 8px;
+  }
+}
+@media (max-width: 374px) {
+  .entry-actions :is(.explore, .read-archive) {
+    min-width: 190px;
+  }
+}

@@ -7,7 +7,7 @@ const host = process.argv[2] || 'http://127.0.0.1:19891/';
 const screenshot = process.env.SHOTS;
 const paths = [
   ...fs.readFileSync(join(__dirname, '../dist/sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g),
-].map((m) => m[1]);
+].map((m) => m[1]).filter((url) => !url.includes("/en/lectures/"));
 const local = (url) => url.replace(origin, host);
 const toMain = (url) => url.replace(host, origin);
 (async () => {
@@ -71,6 +71,10 @@ const toMain = (url) => url.replace(host, origin);
           )) {
             if (!link.startsWith(host)) continue;
             if (/\.(mp3|md|xml)$/.test(link)) continue;
+            if (link.includes('/en/lectures/')) {
+              assert(fs.existsSync(join(__dirname, '../dist', new URL(link).pathname, 'index.html')));
+              continue;
+            }
             assert(paths.includes(toMain(link)), link);
             links.add(toMain(link));
           }

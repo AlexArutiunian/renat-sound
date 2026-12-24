@@ -39,13 +39,9 @@
   const launch = document.createElement('button');
   launch.className = 'rs-open';
   launch.innerHTML = wave + title;
-  const explore = $('.explore');
-  if (explore) {
-    const row = document.createElement('div');
-    row.className = 'rs-actions';
-    explore.before(row);
-    row.append(explore, launch);
-  } else $('.workshop .format').after(launch);
+  const actions = $('.entry-actions');
+  if (actions) actions.append(launch);
+  else $('.workshop .format').after(launch);
   const panel = document.createElement('dialog');
   panel.className = 'rs-panel';
   panel.setAttribute('aria-labelledby', 'rs-title');

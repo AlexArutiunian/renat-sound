@@ -3,10 +3,13 @@
       <p class="status">{{library}}</p>
       <h1 lang="en">Renat <em>Sound</em></h1>
       <p class="description">{{tagline}}<br>{{intro}}</p>
-      <a class="explore" href="#collection">
-        <span class="listen-label">{{open}}</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
-      </a>
+      <div class="entry-actions">
+        <a class="explore" href="#collection">
+          <span class="listen-label">{{open}}</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+        </a>
+        {{lectureLink}}
+      </div>
     </div>
     <a class="wave" href="#collection" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
   </main>

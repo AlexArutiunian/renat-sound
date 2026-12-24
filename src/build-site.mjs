@@ -11,6 +11,7 @@ import {
   durations,
   recordings,
 } from './content.mjs';
+import { archivePath, lecturePath, buildLectures } from './lectures.mjs';
 import { discovery } from './discovery.mjs';
 import { guide } from './guide.mjs';
 import { contact, curatorLinks } from './contact.mjs';
@@ -186,6 +187,9 @@ function build(lang, id) {
     seconds = durations[active][lang];
   const sibling = ids.find((n) => n !== id);
   const links = contact(lang);
+  const lectureLink = `<a class="read-archive" href="${rel}${id ? lecturePath(id) : archivePath}" hreflang="en">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+    ${esc(id ? c.originalText : c.archive)}${lang === 'en' ? '' : ' <small>EN</small>'}</a>`;
   const info = guide(lang, id, lines, durations, url);
   const meta = metadata(lang, id, title, desc, image, info);
   const graph = JSON.stringify({
@@ -239,7 +243,7 @@ function build(lang, id) {
     .join('\n        ');
   const home = `<div id="home">
   ${header}
-${fill('hero', { ...c, ...links })}  </div>
+${fill('hero', { ...c, ...links, lectureLink })}  </div>
   <section id="collection" aria-labelledby="artist" tabindex="-1">
     <div class="catalog">
       <div class="catalog-head">
@@ -263,6 +267,7 @@ ${fill('hero', { ...c, ...links })}  </div>
       <h1><span class="eyebrow">${c.author}</span> ${label(lang, id)} <span class="theme">${c[id].theme}</span></h1>
       <p class="abstract">${c[id].summary}</p>
       <p class="format">${c.format || c.preview + ' · ' + voiceLabel(c, id, lang)}${lang === 'en' ? '' : ` · <a href="${href('en', id)}" hreflang="en">${info.original}</a>`}</p>
+      ${lectureLink}
       ${chapters}`;
   const foot = id
     ? `<div class="next-record">
@@ -332,6 +337,7 @@ ${fill('hero', { ...c, ...links })}  </div>
   <link rel="icon" href="${rel}mark.svg" type="image/svg+xml">
   <link rel="preload" href="${rel}fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${rel}${asset('style.css')}">
+  <link rel="stylesheet" href="${rel}${asset('archive-link.css')}">
   <link rel="stylesheet" href="${rel}${asset('voice.css')}">
   <link rel="stylesheet" href="${rel}${asset('shelf.css')}">
   <script type="application/json" id="ui">${JSON.stringify(ui).replaceAll('<', '\\u003c')}</script>
@@ -373,5 +379,6 @@ ${fill('player', { ...c, ...links, versions, seconds, duration: stamp(Math.round
   return page;
 }
 const pages = languages.flatMap((lang) => [null, ...ids].map((id) => build(lang, id)));
+buildLectures({root,origin,esc,asset,record:publish.record,site,speaker,curator});
 publish.finish();
 console.log(pages.join('\n'));
